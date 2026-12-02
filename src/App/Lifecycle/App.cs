@@ -4,7 +4,7 @@ namespace XGameApp
     {
         public const string DisplayName = "XGAME AUTO";
 
-        public const string Version = "3.3.2.0";
+        public const string Version = "1.0.0.0";
 
         public const string Author = "bdth";
 
