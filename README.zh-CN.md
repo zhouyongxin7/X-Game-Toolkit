@@ -1,153 +1,158 @@
 <div align="center">
 
-<img src="docs/icon.png" width="88" height="88" alt="XGame 标志">
+<img src="docs/icon.png" width="88" height="88" alt="XGame logo">
 
 # XGame
 
-**简体中文** · [English](README.md)
+[简体中文](README.md) · **English**
 
-### 把资源留给游戏。
+### Keep resources for your game.
 
-**开源、免费的 Windows 游戏运行时资源编排器。**<br>
-以游戏时智能压制后台为核心，让现有硬件的性能更充分地用于当前对局。
+**A free, open-source runtime resource orchestrator for Windows games.**<br>
+Intelligent background suppression during play helps your existing hardware devote more of its performance to the current game.
 
-**源码版本 1.0 · 智能后台 · 游戏配置 · 诊断日志**
+**Source version 1.0 · Intelligent background · Game configuration · Diagnostic logs**
 
 </div>
 
-## 为什么是运行时资源编排器
+## Why runtime resource orchestration?
 
-XGame 是一款开源、免费的 **Windows 游戏运行时资源编排器**。它以对局期间的智能后台压制为核心，协同游戏核心调度、关键线程、性能优先级与对局电源，为当前游戏编排资源。它的定位是运行时资源编排，而非传统的“一键优化”。
+XGame is a free, open-source **runtime resource orchestrator for Windows games**. Built around intelligent background suppression during play, it coordinates CPU placement, critical threads, performance priorities, and power policies for the current game.
 
-**XGame 关注游戏运行时，资源如何被分配和使用。** 系统整洁程度只是运行环境的一部分，游戏自身的线程分布、核心选择、电源状态与资源竞争同样值得管理。通过逐游戏配置、执行核验与退局恢复，XGame 让玩家掌握专业的运行时调度能力，充分发挥现有硬件的游戏性能。
+**XGame focuses on how resources are allocated and used while a game is running.** Game-thread placement, CPU selection, power states, and competing workloads all shape the gaming experience. Per-game configuration, execution checks, and restoration after play give players control over runtime scheduling and help them get more from the hardware they already own.
 
-我们希望，**让每一位玩家都能免费获得专业的 Windows 游戏运行时资源管理，享受更流畅、稳定的游戏体验。** 玩家不应为了用好自己已有的硬件，而不得不购买昂贵的优化软件。这也是 XGame 坚持开源与免费的初衷：让实现可以被查阅，让技术能够被验证，让更好的游戏体验触手可及。
+Our goal is to make **professional Windows gaming resource management freely available to every player, for a smoother and more consistent gaming experience.** Players should not need expensive optimization software to make good use of their own hardware. That is why XGame remains free and open source: its implementation can be read, its behavior can be checked, and its tools are available to everyone.
 
-## 核心：对局时智能压制后台
+## At its core: intelligent background suppression
 
-**XGame 的核心，是在对局时智能压制后台、减少资源争抢，让硬件原有的性能更充分地释放到游戏中。** 浏览器、启动器、更新任务与其他后台活动会与游戏共享 CPU、磁盘和 GPU 等资源。XGame 根据使用场景与负载管理符合条件的后台，为游戏争取更充裕、稳定的运行空间。
+**XGame reduces competition from background activity during play, leaving more of your hardware's existing performance available to the game.** Browsers, launchers, updaters, and other background applications share CPU, disk, and GPU resources with your game. XGame manages eligible background workloads according to the selected mode and current load.
 
-开启守护并识别到游戏后，XGame 会按你的设置：
+Once the guard is enabled and a game is detected, XGame can, according to your settings:
 
-- **首次把符合条件的后台 CPU 优先级设为 Idle，并封计时器。**持续核对效率模式、磁盘 I/O 优先级 0 和内存优先级 1。
-- **随场景调整压制范围**：智能场景结合前台状态与持续负载动态调整；竞技场景在对局期间持续压制，切出游戏后仍保留治理。
-- **保护需要的程序**：常规后台治理保护游戏本体、必要依赖与手工白名单。语音、直播等需要保留资源的软件可加入白名单。
-- **退局后按归属恢复本局临时改动。**诊断日志记录压制和恢复情况。
+- **Make eligible background work yield** by setting CPU priority to Idle and suppressing timer requests on the first pass. Keep efficiency mode, disk I/O priority 0 and memory-page priority 1 in effect.
+- **Adjust to the situation:** Smart mode adapts to foreground status and sustained load; Competitive mode keeps background governance active throughout the game session, including when you switch away.
+- **Protect applications you need:** ordinary background governance protects the game, essential dependencies, and allowlisted applications. Add voice chat, streaming tools, and other applications that need their resources to the whitelist.
+- **Restore owned changes after play.** The diagnostic log records suppression and restoration results.
 
-CPU 调度、线程协同、电源与图形设置可与后台压制配合，把更多资源留给当前游戏；各模块均可按本机情况和逐游戏需求选择。
+CPU scheduling, thread coordination, power, and graphics settings can work alongside background suppression. Choose each module according to your PC and the needs of each game.
 
-## 使用前请了解
+## Before you start
 
-**软件绝大部分功能仅在对局中生效，退局后自动恢复；不支持退局恢复的功能均已单独标注。** 长期项目按各自说明关闭或恢复，部分操作需要重启。文件删除和缓存清理不属于可恢复的设置改动。
+**Most features apply only during a game session and restore their changes afterward. Features that do not restore on game exit are marked separately.** Persistent settings have their own disable or restore actions, and some require a restart. Deleted files and cleared caches are not reversible setting changes.
 
-**请勿与其他修改进程优先级或 CPU 亲和性的调度软件同时使用**，避免双方反复覆盖设置。
+**Avoid running XGame alongside other tools that manage process priorities or CPU affinity**, as they may repeatedly overwrite each other's settings.
 
-**安全软件提示与白名单：** XGame 按所选功能执行进程调度、服务管理、电源与注册表设置等敏感操作，部分功能会调用 PowerShell，可能触发杀毒或安全软件的检测、拦截或报毒。请从官方渠道获取程序，核验来源后将 XGame 程序加入所用安全软件的白名单，避免相关操作被拦截。**如对这些操作有安全顾虑，请先查阅本仓库公开源码，也可自行构建，再决定是否运行和授予管理员权限。**
+**Security software and allowlisting:** depending on the features you select, XGame changes process scheduling, services, power settings, and registry values; some actions use PowerShell. Security software may detect, block, or flag these operations. Download from an official source and verify its origin before adding XGame to your security software's allowlist. **If you have concerns about these operations, review the public source code or build it yourself before deciding whether to run it with administrator privileges.**
 
-优化收益取决于游戏、硬件、驱动与后台负载，可在固定场景中对照观察流畅度、卡顿与操作响应。
+Results depend on the game, hardware, drivers, and background load. Compare smoothness, stutter, and responsiveness in a repeatable scene.
 
-## 从源码构建
+## Build from source
 
-构建使用系统自带的 .NET Framework C# 编译器和 Windows PowerShell，以及 Visual Studio 生成工具（MSVC x64 生成工具和 Windows SDK）提供的 `link.exe`、`lib.exe` 与 `rc.exe`。脚本通过 vswhere 自动查找工具，也可通过 `XGAME_MSVC_ENV` 指定环境脚本。ETW 和 CPUID 的目标文件由 Zig 预先编译，分别保存在 `src/Interop/NativeEtwImage.cs` 和 `src/Interop/NativeCpuImage.cs`。正式构建直接把它们链进 `XGame.exe`，无需安装 Zig。目录布局与构建入口见[源码指南](docs/SOURCE-GUIDE.md)。
+Use the .NET Framework C# compiler and Windows PowerShell included with Windows, plus `link.exe`, `lib.exe` and `rc.exe` from Visual Studio Build Tools (MSVC x64 tools and a Windows SDK). The build script finds these tools with vswhere, or you can point `XGAME_MSVC_ENV` at your own environment script. The ETW and CPUID object files are precompiled with Zig and stored in `src/Interop/NativeEtwImage.cs` and `src/Interop/NativeCpuImage.cs`. The standard build links them into `XGame.exe` without requiring Zig. The [source guide](docs/SOURCE-GUIDE.md) maps the current directories and build entry points.
 
 ```bat
 build.cmd -b prod
 ```
 
-生成文件为 `build\XGame.exe`，只导入 KERNEL32 和 mscoree，不依赖 VC 运行库；构建过程会核验实现和版本标识。`build.cmd -b dev <输出路径> --il-only` 生成同源的纯 IL 副本，供需要按程序集加载程序的测试和发布核验使用，不用于发布。
+The output is `build\XGame.exe`. It imports only KERNEL32 and mscoree and needs no VC runtime; the build checks the implementation and version identity. `build.cmd -b dev <output> --il-only` builds a pure IL twin from the same sources for tests and release checks that load the program as an assembly; it is not for release.
 
-## 全部功能清单
+## Complete feature list
 
-以下按当前 1.0 源码列出功能名称及子项。各项按系统、硬件、驱动与游戏支持情况提供，操作说明见[使用教程](https://pavise.club/docs/v3/)。
+The following lists the features and sub-capabilities in the current 1.0 source. Availability depends on Windows, hardware, drivers, and the game. See the [user guide](https://pavise.club/en/docs/v3/) for instructions.
 
-| 分组 | 功能名称 |
+<details>
+<summary>View the complete feature list</summary>
+
+| Group | Features |
 | --- | --- |
-| **守护与概览** | 守护总开关、运行模式（智能模式／竞技模式）、游戏与守护状态、概览硬件／占用监控、CPU／GPU／内存实时读数、本局已压制进程统计、本局已暂停服务统计。 |
-| **智能后台压制（核心）** | 后台治理开关、动态负载扩围、重点压制、后台 CPU 优先级让路、后台磁盘 I/O 优先级让路、后台内存页优先级让路、后台效率模式（EcoQoS）、后台封计时器、传递优化下载让路、对局自动维护限制、游戏本体与必要依赖保护、切屏释放／保留治理、退局恢复。 |
-| **游戏库与识别** | 游戏本体识别、EXE 添加、运行中游戏添加、最小化／托盘游戏选择、Steam／WeGame 平台扫描、自动入库、忽略名单、撤销忽略、游戏搜索、游戏重命名、封面更换／还原、移除游戏。 |
-| **逐游戏调优** | 逐游戏配置、逐游戏强制触发优化、逐游戏禁用全屏优化、逐游戏关闭 CFG、逐游戏 NVIDIA ReBAR、逐游戏 NVIDIA 低延迟、深度调优按「CPU／其他」分组并在行内显示当前配置；游戏核心范围（核心选择／核心隔离）、渲染线程亲和性（独立启停开关；弹窗提供自动双核／手动，可开启整核避让）、逐游戏关掉性能优先级或游戏线程提优。 |
-| **压制家族进程（英雄联盟）** | 游戏库需登记 League of Legends.exe，并在对局中观测到渲染。开启后对局期间按普通后台规则调整符合条件的关联程序和启动器，退局恢复。游戏、白名单与平台保护仍生效。 |
-| **核心调度与隔离** | 全部核心选择、P 核／E 核选择、CCD／缓存域选择、逻辑处理器手动选择、保留单线程／补全 SMT、后台整核避让、核心范围草案与显式保存、核心范围恢复。 |
-| **性能优先级、线程提优与渲染线程亲和性** | 深度调优中有两个默认开启的逐游戏开关。性能优先级提高游戏进程、磁盘和显卡的优先级并锁定高性能 QoS。游戏线程提优通过轻量采样提高画面提交线程的优先级，识别额度用完时改提最忙线程。逐游戏的渲染线程亲和性负责核心放置。自动双核把渲染线程固定到最合适的两颗物理核，手动固定到所选 CPU。保存下局生效，关闭、退局与程序退出按归属恢复。游戏内存优先级调整及其旧版恢复路径均已移除。 |
-| **对局电源** | 对局电源计划（不切换／由软件调度／指定已有计划）、托管电源、托管电源动态参数、AC／DC 参数分流、CPU 拓扑匹配、核心停泊／EPP／睿频协同、计划与参数核验、对局电源计划守护、原电源计划恢复、笔记本厂商性能模式、联想 SmartFan／ASUS G-Helper 联动、厂商原档恢复、掌机电源兼容、对局保持唤醒。 |
-| **计时器** | 全局计时器分辨率、对局高精度计时器请求、计时器读回／重启核验、计时器状态恢复。 |
-| **内存与缓存** | 在「环境」页开关待机内存清理，通过「设置参数」选择默认、保守、激进或自定义策略，调整待机列表大小阈值、可用内存阈值和轮询间隔。另有手动极限清理、局内自身内存回收、可用物理内存变化显示。 |
-| **图形与呈现** | NVIDIA 最高性能偏好、NVIDIA 着色器缓存容量、关闭后台游戏录制。 |
-| **系统性能** | 「系统增强」通过「调整」弹窗逐项开关 VBS、内存完整性、Hypervisor 启动、CPU 基础与扩展软件缓解、交流供电下的音频保持唤醒和五项多媒体调度，共 11 项。扩展缓解只在支持的处理器上可开，升级保留已有选择。开启会降低防护，可能影响 Hyper-V 和 WSL2，应用或恢复后需重启电脑。另可单独在开局暂停 Windows 更新服务，退局时恢复。 |
-| **音频** | 交流供电下音频保持唤醒、音频原值恢复。 |
-| **性能实验室** | EPP 功耗让路、GPU 频率锁最大值（支持的 AMD 独显提高频率下限，NVIDIA 请求锁频）、GPU 功耗墙拉满（支持的 AMD 和 NVIDIA 独显）、CPU 空闲策略（跟随原策略／提高空闲门槛）、实验室状态核验与恢复。 |
-| **显卡伪装** | 在「环境」页从列表选择显卡型号，修改符合条件的 PCI 独显在 Windows 中的名称。型号按显卡厂商和机型匹配，Intel 独显使用 NVIDIA 型号，笔记本和掌机用笔记本型号，台式机和未知机型用台式型号。卡片显示每张独显的真实名称和当前看到的名称。所有程序都能看到新名称。直接切换型号或选择「不伪装」恢复原名，确认后重启显卡驱动。游戏准备或运行时禁用选择。名称待生效时可以重试，Windows 要求重启电脑时需先重启。更新显卡驱动可能恢复原名。 |
-| **反作弊压制与保护** | 游戏库「ACE 反作弊压制」按游戏开启，默认关闭。只在该游戏对局中压制符合条件的 ACE 进程，通过 Job 锁定 Idle 优先级和一个逻辑处理器，退局恢复。EasyAntiCheat、BattlEye、Vanguard 和游戏目录自带的组件仅保护。其余反作弊仅保护或仅记录。反作弊不纳入普通后台治理。 |
-| **白名单与依赖保护** | 运行进程／服务／EXE／拖放添加、路径／家族保护、名称搜索、保护范围查看、白名单移除、平台／预设名单恢复、Windows 系统进程保护、网游加速器保护、显卡驱动与硬件功耗散热控制保护、反作弊与游戏保护组件保护（标明仅保护／仅记录）、进程访问受限历史查看／清空、输入音频与外设驱动链保护、直播与推流工具保护。可查看已识别的键盘、鼠标和耳机及连接状态，对局中自动放行已核实的外设后台程序。 |
-| **英雄联盟与 WeGame** | 英雄联盟独立增强、LOL 附属进程清理／恢复、立即清理／恢复、LOL 无头客户端、大厅界面恢复、LOL 插件检查／删除、附加层清理提示、登录链与更新依赖保护。 |
-| **系统体检** | 体检采样、取消体检、重新体检、问题结论、证据等级、操作入口、恢复记录、一键修复。 |
-| **体检·平台与 CPU** | 平台能力检测、显卡清单、NVIDIA 接口检测、CPU Sets 分区检测、EcoQoS 能力检测、Windows 版本检测、3D V-Cache 驱动检测、Windows 游戏模式检测、CPU／后台负载检测、CPU 拓扑检测、近七天降频事件、后台占用前三、灯效常驻软件检测。 |
-| **体检·内存** | 内存检测、内存容量／使用率／余量、页面文件检测、内存频率、条数／通道布局、内存压缩检测、页面合并检测。 |
-| **体检·显示与图形** | 显示／图形检测、主屏／多屏刷新率检测、NVIDIA 降频标记、ReBAR 检测、HAGS 检测、MPO 检测、Game DVR 检测。 |
-| **体检·电源与系统** | 电源／系统检测、当前电源计划检测、节能模式检测、供电状态检测、核心停泊检测、无输入降级检测、Ryzen 分支预测优化系统版本提示、前台时间片检查／恢复 XGame 留下的记录。 |
-| **体检·输入链** | 输入链检测、键鼠连接类型／蓝牙检测、筛选键检测、辅助功能热键拦截检测、第三方 ThreadDpcEnable 改动检测。 |
-| **体检·存储与网络** | 存储／网络检测、DirectStorage／BypassIO 检测、直通阻塞原因、网络链路检测、默认路由检测、网络限流值检测。 |
-| **体检·显卡中断与驱动** | 显卡中断检查、ISR／DPC 落点与 P99 采样、显卡中断放置、重启后验证、退化回滚、恢复显卡中断配置、显卡 MSI 中断修复、恢复显卡 MSI 配置、驱动延迟诊断、驱动最大耗时／P99 与设备线索。 |
-| **体检·修复与恢复** | 内存压缩修复／恢复、网络限流值修复／恢复、有线优先修复／恢复、容错堆 FTH 修复／恢复。 |
-| **常规与维护** | 开机启动、入局自动隐藏、退出宽限（0／2／5／8／15／30 秒）、着色器缓存清理、重置设置、恢复记录保护、异常退出后下次启动自动恢复。 |
-| **窗口与外观** | 外观页顶部可调整界面缩放。支持语言切换、明暗主题、智能／竞技独立配色、背景浓度、窗口拖动／最小化、托盘打开／隐藏／退出。 |
-| **5 款界面动效** | 在外观页通过静态缩略图为智能和竞技模式分别选择动效，选中即应用，也可恢复默认。可选原生智能、原生竞技、原生极限、星海游鲸和黑洞星空。 |
-| **日志与 AI 调优** | 诊断日志的「异常」页显示警告和错误，「普通信息」页显示信息和成功记录。可开关日志写入、刷新或清空日志、复制所选记录，也可从任一页选择保存位置和文件名，导出完整原始日志。记录涵盖调度角色识别、实际落核、提优核验和恢复结果。AI 调优提示词汇总本机硬件、全部功能与当前设置，支持填写调优目标、预览和复制。 |
-| **更新、关于与支持** | 版本信息、版本说明、官网／源码入口、捐赠支持、软件内更新、检查更新、签名校验、下载／校验／安装进度、取消检查／下载、失败回滚、手动更新、GitHub／夸克备用下载、更新保留个人数据、恢复并卸载。 |
+| **Guard and overview** | Guard switch, Smart and Competitive modes, game and guard status, hardware and utilization monitoring, live CPU, GPU, and memory readings, and session counters for suppressed processes and paused services. |
+| **Intelligent background suppression (core)** | Background governance switch, dynamic scope expansion under load, focused suppression, background CPU, disk I/O and memory-page priority reduction, efficiency mode (EcoQoS), timer request suppression, Delivery Optimization download yielding, automatic maintenance limits during play, game and essential dependency protection, and restoration after play. |
+| **Game library and detection** | Game executable detection; adding an EXE or a running game; selecting minimized or tray games; Steam and WeGame scanning; automatic library additions; ignore list and undo; search; renaming games; replacing or restoring covers; removing games. |
+| **Per-game tuning** | Per-game configuration; forced optimization trigger; disabling fullscreen optimizations; disabling CFG per game; NVIDIA ReBAR; NVIDIA low latency; advanced tuning grouped into CPU and Other with saved values shown inline; game core range and isolation; a separate render-thread affinity switch with Auto dual core and Manual modes and optional whole-core avoidance; per-game opt-out of Performance priority and Game thread boost. |
+| **Suppress family processes (LoL)** | Add League of Legends.exe to the library and enter a match so XGame can observe rendering. Once enabled, eligible related apps and launchers follow ordinary background rules during matches and are restored afterward. Game, whitelist, and platform protection still apply. |
+| **CPU placement and isolation** | All-core, P-core, E-core, CCD, and cache-domain selection; manual logical processor selection; keeping one thread per core or including SMT siblings; whole-core background avoidance; draft CPU selections with Save and Reload saved; CPU-range restoration. |
+| **Performance priority, thread boost, and render thread affinity** | Advanced tuning offers two per-game switches that are on by default. Performance priority raises the game's process, disk and GPU priorities and locks high-performance QoS. Game thread boost uses lightweight presentation sampling to raise the frame-submitting thread, with a busiest-thread fallback when the identification budget is exhausted. Auto dual core pins the render thread to the two best physical cores, and Manual pins it to chosen CPUs. Changes apply next session and owned changes are restored when it is turned off, the game ends, or the app exits. Game memory priority adjustment and its legacy recovery path have been removed. |
+| **In-game power** | No-switch, managed, or existing power plans; managed power and dynamic parameters; separate AC and DC settings; CPU-topology matching; core parking, EPP, and boost coordination; plan and parameter verification; an in-game power-plan guard; original-plan restoration; laptop vendor performance modes; Lenovo SmartFan and ASUS G-Helper integration; original vendor-mode restoration; handheld compatibility; keeping the system awake during play. |
+| **Timers** | Global timer resolution; high-resolution timer requests during play; timer readback and post-restart verification; timer-state restoration. |
+| **Memory and caches** | Turn Standby memory cleanup on or off in Environment. Open Parameters to choose Default, Conservative, Aggressive, or Custom and adjust the standby-list size threshold, available-memory threshold, and polling interval. Other features include manual deep cleanup, reclaiming XGame's own memory during play, and a display of changes in available physical memory. |
+| **Graphics and presentation** | NVIDIA maximum-performance preference and shader-cache size; disabling background game recording. |
+| **System performance** | System enhancements opens an Adjust dialog with 11 individual switches: VBS, memory integrity, hypervisor launch, basic and extended CPU software mitigations, keeping audio awake on AC power, and five multimedia scheduling items. Extended mitigations are available only on supported processors. Upgrading preserves existing choices. Enabling it reduces protection and can affect Hyper-V and WSL2. Restart Windows after applying or restoring these settings. Windows Update services can be paused separately when a match begins and are restored when the session ends. |
+| **Audio** | Keeping audio awake on AC power; original audio setting restoration. |
+| **Performance laboratory** | EPP power yielding, maximum GPU clock requests (raise the clock floor on supported AMD GPUs or request a clock lock on NVIDIA), maximum power limits on supported AMD and NVIDIA discrete GPUs, CPU idle policy (original policy or higher idle threshold), and laboratory-state checks and restoration. |
+| **GPU spoofing** | In Environment, choose a GPU model from the list to change the names of eligible discrete PCI GPUs in Windows. The model names depend on the GPU vendor and device type. Intel discrete GPUs use NVIDIA names. Laptops and handhelds use laptop names. Desktops and unknown device types use desktop names. The card shows the original and visible names for each GPU. All apps can see the new names. Confirm to restart the graphics drivers when switching models or choosing No spoofing to restore the original names. The selection is disabled while a game is preparing or running. Pending changes offer Retry unless Windows requires a PC restart. A driver update may restore the original names. |
+| **Anti-cheat suppression and protection** | The per-game ACE suppression switch in the Library is off by default. It applies to eligible ACE processes during matches, using a Job to lock Idle priority and one logical processor, and restores settings when the match ends. EasyAntiCheat, BattlEye, Vanguard and game-bundled components receive protection only. Other anti-cheat software is protected or recorded. Anti-cheat software stays outside ordinary background governance. |
+| **Whitelist and dependency protection** | Adding running processes, services, EXEs, or files by drag and drop; path and family protection; name search; scope inspection; removal; restoring platform and preset lists; protection for Windows system processes, gaming network accelerators, GPU drivers, hardware power and cooling tools, anti-cheat and game-protection components (marked protection only or record only), input/audio/peripheral driver chains, and streaming tools; viewing and clearing the process access restriction history. View detected keyboards, mice, and headsets with their connection state. Verified peripheral background programs are exempt during games. |
+| **League of Legends and WeGame** | Dedicated LoL enhancements; auxiliary-process cleanup and restoration; immediate cleanup or restore; headless LoL client; lobby restoration; LoL add-on inspection and removal; overlay-cleanup notices; login and update dependency protection. |
+| **System checkup** | Sampling; cancellation and rerun; findings, evidence levels, and action links; restoration records; one-click repair. |
+| **Checkup: platform and CPU** | Platform capabilities; GPU inventory; NVIDIA interfaces; CPU Sets partitioning; EcoQoS; Windows version; 3D V-Cache driver; Windows Game Mode; CPU and background load; CPU topology; throttling events from the last seven days; top three background consumers; resident RGB software detection. |
+| **Checkup: memory** | Capacity, usage, and remaining memory; page file; memory speed; module count and channel layout; memory compression; page combining. |
+| **Checkup: display and graphics** | Primary and multiple-display refresh rates; NVIDIA throttle flags; ReBAR; HAGS; MPO; Game DVR. |
+| **Checkup: power and system** | Current power plan; energy-saving mode; AC or battery status; core parking; input-idle demotion; Windows-version guidance for Ryzen branch-prediction improvements; foreground time-slice inspection and restoring records left by XGame. |
+| **Checkup: input chain** | Keyboard and mouse connection types, including Bluetooth; Filter Keys; accessibility hotkey interception; third-party ThreadDpcEnable changes. |
+| **Checkup: storage and network** | DirectStorage and BypassIO; reasons passthrough is blocked; network links; default route; network throttling settings. |
+| **Checkup: GPU interrupts and drivers** | GPU interrupt inspection; ISR/DPC placement and P99 sampling; interrupt placement; post-restart verification; rollback on regression; original GPU interrupt configuration restoration; separate GPU MSI repair and restoration; driver latency diagnosis; maximum duration, P99, and device clues. |
+| **Checkup: repair and restoration** | Memory compression; network throttling; wired-network preference; Fault Tolerant Heap (FTH); separate repair and restore actions. |
+| **General and maintenance** | Startup at sign-in; automatic hiding when a game begins; exit grace period (0, 2, 5, 8, 15, or 30 seconds); shader-cache cleanup; settings reset; restoration-record protection; automatic restoration on the next start after an abnormal exit. |
+| **Window and appearance** | Adjust UI scale at the top of Appearance. Choose the language, light or dark theme, separate Smart and Competitive colors, and background intensity. Drag or minimize the window, or open, hide, or exit from the tray. |
+| **5 interface animations** | Choose a static thumbnail for each mode in Appearance to apply it immediately, or restore the default. Choices include Original Smart, Original Esports, Original Extreme, Astral Whale, and Event Horizon. |
+| **Logs and AI tuning** | In the diagnostic log, **Issues** shows warnings and errors. **Information** shows informational and success entries. Refresh or clear the log, copy selected entries, or choose a location and filename to export the complete raw log from either tab. Entries cover scheduling role identification, actual CPU placement, priority verification, and restoration. Log writing can be switched off. The AI tuning prompt summarizes this PC's hardware, features, and current settings. You can enter a tuning goal, preview the prompt, and copy it. |
+| **Updates, about, and support** | Version information and release notes; website and source links; voluntary donations; in-app update checks; signature verification; download, verification, and installation progress; cancelling checks or downloads; rollback on failure; manual updates; GitHub and Quark alternatives; preserving personal data during upgrades; restore and uninstall. |
 
-**性能优先级**和**游戏线程提优**是游戏库 → 深度调优里的两个逐游戏开关，每款游戏默认开启，没有全局开关；不想要的游戏单独关掉，下局生效。
+</details>
 
-- 性能优先级：对局中游戏进程设为高优先级（原本为实时时保留原类别），磁盘 I/O 与显卡调度同时提优，并锁定高性能 QoS，游戏没焦点或被遮挡时不会被降到能效核。原值单独记录，关闭、退局时恢复，其他程序的后续改动保留。
-- **游戏线程提优**在渲染进程运行约 3 秒后、游戏处于前台时，轻量采样约 1.6 秒，识别画面提交线程并设为 TIME_CRITICAL。XGame 启动时会为此功能预留一个 Windows 采样会话。切出会作废已开始的采样，切回并稳定 5 秒后才重试。每个阶段最多 5 次未成功采样，用完后由备用提优把最忙线程提高两档（掌机场景不启用）。被提优的线程每 5 秒核验一次，游戏改回或线程退出时归还本方设置。CPU 满载时，语音、直播、录屏等其他程序可能变慢。
+**Performance priority** and **Game thread boost** are two per-game switches in Library → Advanced tuning, on by default for every game; there is no global switch. Turn either off for a game that does not need it; the change applies next session.
 
-游戏库 → 深度调优 → **渲染线程亲和性**是逐游戏开关，默认关闭，开启前会提示效果因游戏和硬件而异。它只决定线程在哪些核心上跑，不改线程和进程优先级。调整窗口提供两种模式。开启时沿用已保存的有效模式，没有有效模式时预选自动双核。
+- Performance priority: during matches the game process runs at High (an existing Realtime category is kept), disk I/O and GPU scheduling priority are raised, and high-performance QoS is locked so the game is not moved to efficiency cores when unfocused or covered. Original values are recorded and restored when it is turned off or the game ends; later changes by other programs are preserved.
+- **Game thread boost** samples frame presentations for about 1.6 seconds once the renderer has run for about 3 seconds and the game is in the foreground. It sets the identified frame-submitting thread to TIME_CRITICAL. XGame reserves one Windows trace session at startup for this feature. Switching away discards a capture in progress. A retry starts after the game has been back in the foreground for 5 seconds. After at most 5 unsuccessful captures per phase, a fallback raises the busiest thread two levels (unavailable in Handheld). XGame checks boosted threads every 5 seconds and releases them if the game changes their priority or they exit. Other apps such as voice, streaming, or recording may slow down when the CPU is saturated.
 
-| 模式 | 做什么 |
+**Render thread affinity** in Library → Advanced tuning is a per-game switch, off by default, with a warning that results vary by game and hardware. It only decides which cores threads run on and never changes thread or process priority. The dialog offers two modes. Enabling affinity uses the saved mode. If there is no supported saved mode, it defaults to Auto dual core.
+
+| Mode | What it does |
 | --- | --- |
-| **自动双核** | 把已识别的渲染线程固定到两颗最合适的物理核（开了超线程就是 4 个逻辑 CPU），可选整核避让。可用物理核不足三颗时不固定。不看负载，GPU 瓶颈的游戏也会固定。 |
-| **手动** | 在核心格子里选一到四个逻辑 CPU，渲染线程只在这些 CPU 上运行，可选整核避让。处理器或游戏核心范围变化后需要重新选择。 |
+| **Auto dual core** | Pins the identified render thread to the two most suitable physical cores (four logical CPUs with SMT), with optional whole-core avoidance. Nothing is pinned with fewer than three usable physical cores. It does not depend on load, so it also pins in GPU-bound games. |
+| **Manual** | Choose one to four logical CPUs in the core grid; the render thread runs only on them, with optional whole-core avoidance. Choose again after changing the processor or the game's CPU range. |
 
-自动双核与手动均通过轻量采样从画面提交事件识别渲染线程。自动双核优先性能核（大小核），其次是系统首选核（X3D 优先带 3D 缓存的一组），同等条件下避开 CPU 0，再按编号选出两颗核。整核避让只约束已覆盖的游戏线程，其余线程至少保留两颗物理核；系统任务仍可能使用这些核，不能视为系统级独占。游戏新开的线程每 3 秒检查一次，覆盖不完整时 2 秒后补扫，最多连续两次。
+Auto dual core and Manual identify the render thread by lightly sampling frame presentation events. Auto dual core prioritizes performance cores on hybrid CPUs, then cores preferred by Windows (the 3D V-Cache CCD on X3D CPUs). Among otherwise equal cores, it avoids CPU 0 and picks the lowest-numbered cores, two in total. Whole-core avoidance only constrains covered game threads and leaves at least two physical cores for them; system tasks can still use those cores, so it is not system-wide exclusivity. New game threads are checked every 3 seconds, with a rescan 2 seconds later (at most twice in a row) when coverage is incomplete.
 
-原先只调优先级的方案（游戏优先、渲染优先、依赖协同）改由上面两个逐游戏开关负责，存档按关闭处理。旧自动模式及其前身「多核协同」的配置按关闭处理。旧渲染专核按自动双核运行，专核强化额外启用整核避让。保存下局生效，关闭立即撤销写入资格并按归属恢复。实际帧时间收益需要在固定场景对照 1% low 判断，不能由设置读回推定。
+Strategies that only adjusted priority (Game priority, Render priority, Dependency coordination) are now handled by the two per-game switches and their saved rules run as off. Rules saved under either name, Automatic or Multicore coordination, are treated as off. Dedicated rendering runs as Auto dual core, and Enhanced dedicated rendering also enables whole-core avoidance. Changes apply next session; turning it off revokes write eligibility at once and restores owned changes. Real frame-time gains must be judged by comparing 1% lows in a fixed scene, not inferred from setting readback.
 
-自动双核与手动每次采集约 1.6 秒，识别失败后每 30 秒重试，直到识别成功；只在游戏处于前台时采集，切出游戏打断的采集不计失败。系统采样名额被占用时等名额恢复再采。退局或关闭亲和性时取消等待中的重试。关键角色确认退出后，先按归属恢复原计划（包括其他线程的避让限制），再重新识别替代角色。
+Auto dual core and Manual capture for about 1.6 seconds at a time and retry every 30 seconds after a failed identification until it succeeds. Captures run only while the game is in the foreground, and a capture interrupted by switching away does not count as a failure. When system capture slots are taken, XGame waits for a free slot. Leaving the match or disabling affinity cancels pending retries. When a critical role exits, XGame restores the original plan, including any avoidance limits on other threads, and then identifies the replacement role.
 
-## 后台治理
+## Background governance
 
-在策略设置中开启或关闭**后台治理**。智能／竞技决定何时管理后台及治理范围。普通后台治理保护游戏、手工白名单和必要依赖。
+Turn **Background governance** on or off in Strategy settings. Smart and Competitive determine when and how broadly it applies. Ordinary background governance protects games, manually allowlisted applications, and essential dependencies.
 
-| 场景 | 行为 |
+| Mode | Behavior |
 | --- | --- |
-| **智能** | 游戏在前台时按负载调整治理范围，持续高负载时扩大范围，负载回落后收回；切出游戏释放后台治理，对局电源与亲和性继续保留。 |
-| **竞技** | 对局期间持续按较广范围治理，合格软件切到前台仍受治理。切出时保留后台治理、对局电源、亲和性和线程调度，已生效的更新服务暂停、自动维护阻止和后台下载暂停继续保持。 |
+| **Smart** | Adjusts governance scope according to load while the game is in the foreground, expands it under sustained high load, and contracts it as load falls. Switching away releases background governance while retaining the session's power plan and affinity. |
+| **Competitive** | Keeps wider governance active throughout the session. Bringing an eligible application to the foreground does not exempt it. Switching away retains background governance, the power plan, affinity and thread scheduling. Any active Windows Update pause, automatic maintenance block and background download pause also continue. |
 
-普通后台逐进程核对并补写 EcoQoS、I/O 优先级 0 和内存页优先级 1，不设 CPU 或磁盘速率上限。每局首次压制进程时将 CPU 优先级设为 Idle，并忽略计时器精度请求。之后保留程序对这两项的改动。智能切回时只重写切出时已恢复的设置。
+Ordinary governance verifies and reapplies EcoQoS, I/O priority 0 and memory page priority 1 per process, with no CPU or disk rate caps. It sets Idle CPU priority and suppresses timer resolution requests on the first pass per process each game. It preserves later app changes to those two settings. Returning in Smart reapplies only the settings restored when switching away.
 
-**重点压制**位于进程规则页，名单默认空，后台治理开启时生效。按进程名和可执行文件路径匹配，重启后的新进程也适用。每个程序可归组的进程共享一个 Job，CPU 时间硬上限为整机的 0.01%，CPU 优先级锁定 Idle。XGame 为每个 Job 请求 10 MiB/s 的磁盘限额。合并失败的进程分别使用相同限额，名单标为「按进程限额」。只有 1 或 2 个逻辑核的电脑也使用同一限额。手工加入的游戏本体或子孙进程也按名单限额。白名单和平台客户端等独立保护仍有效。受保护的程序无法加入，名单中的程序后来命中保护规则时会显示「本局不生效」。移出名单、关闭治理、退局或智能切出都会释放限额。音乐播放器等程序加入后可能卡顿。
+**Focused suppression** in Process rules starts empty and applies when background governance is on. It matches selected programs by process name and executable path, including new instances after restart. Grouped processes share a Job with a hard cap of 0.01% of total system CPU time and locked Idle priority. XGame requests a 10 MiB/s disk cap per Job. Processes that cannot join get the same limits individually, and the entry shows Per-process limits. The same cap applies on PCs with one or two logical cores. These limits also apply if you manually add a game or one of its descendants. The whitelist, platform-client protection, and other independent protections still apply. They prevent a protected program from being added and mark an existing entry inactive if it later qualifies for protection. Removing an entry, turning governance off, leaving the game or switching away in Smart clears the Job limits. Music players and similar apps may stutter after being added.
 
-游戏库深度调优中的「ACE 反作弊压制」按游戏开启，默认关闭。它只在本游戏对局中作用于 位于 Program Files\AntiCheatExpert 下的合格 ACE 服务及已核验客户端。压制使用最低 CPU 和磁盘 I/O 优先级、内存优先级 1、效率模式，并忽略计时器精度请求。使用每进程 Job 锁定 Idle 优先级和最后一个可用逻辑处理器，无法入 Job 时退回逐进程设置。不限 CPU、磁盘速率，进程保持运行。退局、游戏退出或关闭开关时恢复设置，XGame 异常退出后在下次启动时恢复。EasyAntiCheat、BattlEye、Vanguard、游戏目录自带的组件以及路径读不到的组件仅保护。反作弊均不纳入普通后台治理。WeGame 主进程即使启动英雄联盟，也按普通后台治理。
+Background governance leaves system services and system components in the Windows folder alone: session 0 processes that host services such as diagnostics and search indexing are not governed, and wide scope only adds apps with visible windows, never the Windows folder.
 
-后台治理不碰系统服务和 Windows 目录下的系统组件：诊断、搜索索引等服务所在的会话 0 进程不纳管，后台扩围时也只是把有可见窗口的应用一并纳入，不会扩到 Windows 目录。
+Advanced tuning in the Library offers a per-game ACE suppression switch, off by default. During matches it applies only to eligible ACE services and their verified clients installed in the standard location under Program Files\AntiCheatExpert. It uses the lowest CPU and I/O priorities, memory priority 1, efficiency mode, and ignores timer resolution requests. A separate Job for each process locks Idle priority and the last available logical processor, with per-process settings as fallback when Job assignment fails. The feature runs without CPU or disk caps and keeps processes running. Settings are restored when the match ends, the game exits or the switch is turned off, and at the next start after an abnormal exit. EasyAntiCheat, BattlEye, Vanguard, game-bundled components and components with unreadable paths receive protection only. Anti-cheat software stays outside ordinary background governance. The WeGame main process follows ordinary background governance even when it launches League of Legends.
 
-清核会在确认普通游戏线程退出、并核验恢复账本更新后回收该线程记录，让后续新线程继续使用空出的容量。存活、身份未知或尚需恢复的记录仍保留，回收不会补充失败重试次数；当前可维护容量和新线程扫描间隔仍可能造成覆盖缺口。
+Clear core reclaims a normal game thread's record only after verifying its exit and the updated restoration ledger. New threads can use the released capacity without refilling failure budgets. Live threads, unknown identities, and records with pending restoration are retained. Capacity limits and scan intervals can still leave coverage gaps.
 
-**核心范围需点击保存。** 选核和隔离先保留为草案，离开页面或切换游戏不会自动保存。启停由深度调优中的独立开关管理。刷新、切换主题和缩放保留草案，保存失败保留选择；“恢复已保存”可重新载入配置。全选且不隔离时不额外限制游戏核心范围，省去相应的 Job、守护和周期核验。保留游戏已有范围并继续处理恢复待办，渲染调度和清核仍按实际允许范围核验。
+Game CPU selections and isolation remain drafts until Save is clicked. Their separate enable switch is in Advanced tuning. Leaving the editing page or switching games does not save the draft. Refreshes, theme changes, and scaling preserve it; a failed save keeps it, and Reload saved loads the stored configuration. Selecting all logical CPUs without isolation adds no extra game CPU-range constraint, avoiding the corresponding Job, guardian, and periodic audit. Existing game ranges and pending restoration obligations remain respected, including checks for render placement and clear core.
 
-**渲染线程亲和性和整核避让遵守游戏核心范围。** 自动双核与手动模式都会避开其他功能预留的物理核。未开启游戏核心范围时不额外收紧可选范围，仍尊重游戏原有的进程范围。普通策略保存与核心范围调整下局生效；显式开启按上述当前目标及策略的识别阶段判断，关闭立即停止纠正并按归属恢复本方设置。线程固定不等于整核独占，系统中断和受保护进程仍受 Windows 管理。
+Render placement and whole-core avoidance stay within the game's allowed CPU range and avoid physical cores reserved by other features. With game core range disabled, XGame adds no selection limit but still respects the game's existing process range. Ordinary strategy saves and CPU-range changes apply in the next session; explicit enable follows the discovery-phase rules above. Disabling immediately stops correction and restores owned changes. Pinning a thread is not whole-core exclusivity; system interrupts and protected processes remain under Windows control.
 
-## 电源
+## Power
 
-智能与竞技共用电源参数。软件托管时，笔记本沿用旧策略，台式机按 CPU 匹配预置；高性能模板缺失时，可核验后复制原计划作为候选。识别到支持名单中的掌机时，由系统和厂商软件管理电源。
+Smart and Competitive share power parameters. With managed power, laptops retain the previous policy and desktops use CPU-matched presets. If a high-performance template is missing, the original plan can be checked and copied as a candidate. Supported handhelds leave power management to Windows and vendor software.
 
-对局持有电源计划期间，守护持续核验活动计划和托管参数，并写回外部改动；不会因外部反复修改而自动改成“不切换”。核验和写回串行执行，反复冲突时反应间隔放慢至最多 15 秒，日志限频。首次接管、计划创建、写入失败、监视登记失败和退局恢复仍有明确次数上限；退局恢复保留外部后写值。旧版曾自动改成“不切换”的设置，需重新选择电源计划。
+While a game session owns a power plan, the guard keeps verifying the active plan and managed parameters and writes back external changes. Repeated external edits do not change the user's choice to No switching. Checks and writes are serial; repeated conflicts slow the response interval to at most 15 seconds, with rate-limited logs. Initial acquisition, plan creation, write failures, monitor-registration failures, and restoration retain finite retry budgets. Restoration preserves later external changes. Reselect the power plan if an older version changed it to No switching.
 
-## 软件架构
+## Software architecture
 
-主程序负责配置、游戏识别与会话编排；CPU、后台、电源及系统模块按条件执行。异常退出时已施加的改动按恢复记录在下次启动时恢复，本地配置、恢复记录与日志分别保存。
+The main application handles configuration, game detection, and session coordination. CPU, background, power, and system modules act when their conditions are met. After an abnormal exit, applied changes are restored from the restoration records on the next start. Configuration, restoration records, and logs are stored locally and separately.
 
-## 游戏优化执行流程
+## Game optimization execution flow
 
-识别游戏 → 建立会话与配置快照 → 按条件执行 → 核验并记录 → 退局恢复。每项功能按自身开关与能力条件运行。
+Detect the game → establish a session and configuration snapshot → apply eligible actions → verify and log → restore after play. Each feature follows its own switch and capability requirements.
 
-首次采集、接管、写入失败和恢复重试均有执行上限。已接管字段的运行期纠偏及对局电源计划守护按各自规则持续核验，身份或合法范围未知时暂停相关写入。恢复预算耗尽后停止主动尝试，保留恢复记录与持有资源，日志显示实际恢复状态。
+Initial discovery, acquisition, write failures, and restoration retries have execution limits. Acquired fields and the in-game power-plan guard follow their ongoing verification rules; uncertain identity or legal ranges pause the affected writes. Once a recovery budget is exhausted, active attempts stop while restoration records and held resources are retained. Logs report the actual restoration state.
