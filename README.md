@@ -1,7 +1,3 @@
-> **XGame** is a derivative of [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game) by dulaiduwang003, licensed GPL-3.0-only. Original attribution is preserved; see LICENSE and NOTICE.
->
-> XGame — black-and-gold X style. Functionality is kept from Pavise-Game; name, UI, background and icon are rebranded to XGame.
-
 <div align="center">
 
 <a href="https://pavise.club/en/">
