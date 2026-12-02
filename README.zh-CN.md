@@ -9,8 +9,11 @@
 ### Keep resources for your game. -Yongxin
 
 This project is a free, open-source runtime resource orchestrator for Windows games.
+
 Intelligent background suppression during play helps your existing hardware devote more of its performance to the current game.
-Author: Zhou Yongxin  
+
+Author: Zhou Yongxin
+
 Contact: zhouyongxin777@gmail.com
 
 **Source version 1.0 · Intelligent background · Game configuration · Diagnostic logs**
