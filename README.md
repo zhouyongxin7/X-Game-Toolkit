@@ -1,12 +1,10 @@
 <div align="center">
 
-<a href="https://pavise.club/en/">
-  <img src="docs/icon.svg" width="88" height="88" alt="XGame logo">
-</a>
+<img src="docs/icon.png" width="88" height="88" alt="XGame logo">
 
 # XGame
 
-**English** · [简体中文](README.zh-CN.md) · [Guia em português](README.pt-BR.md)
+**English** · [简体中文](README.zh-CN.md)
 
 ### Keep resources for your game.
 
@@ -14,13 +12,6 @@
 Intelligent background suppression during play helps your existing hardware devote more of its performance to the current game.
 
 **Source version 3.3.2.0 · Intelligent background suppression · Per-game configuration · Diagnostic logs**
-
-[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0-d6b451?style=flat-square&labelColor=171a21)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/dulaiduwang003/Pavise-Game?style=flat-square&labelColor=171a21&color=d6b451)](https://github.com/dulaiduwang003/Pavise-Game/releases/latest)
-[![GitHub downloads](https://img.shields.io/github/downloads/dulaiduwang003/Pavise-Game/total?style=flat-square&labelColor=171a21&color=d6b451)](https://github.com/dulaiduwang003/Pavise-Game/releases)
-[![GitHub stars](https://img.shields.io/github/stars/dulaiduwang003/Pavise-Game?style=flat-square&labelColor=171a21&color=d6b451)](https://github.com/dulaiduwang003/Pavise-Game)
-
-**[Website](https://pavise.club/en/) · [Download and updates](https://github.com/dulaiduwang003/Pavise-Game/releases/latest) · [User guide](https://pavise.club/en/docs/v3/) · [Report an issue](https://github.com/dulaiduwang003/Pavise-Game/issues)**
 
 </div>
 
