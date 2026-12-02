@@ -15,8 +15,6 @@ Intelligent background suppression during play helps your existing hardware devo
 
 </div>
 
-> This repository provides **XGame source code, build instructions, and runnable regression tests**. The current source version is 3.3.2.0. Available downloads and published release notes are listed on the [releases page](https://github.com/dulaiduwang003/Pavise-Game/releases/latest).
-
 ## Why runtime resource orchestration?
 
 XGame is a free, open-source **runtime resource orchestrator for Windows games**. Built around intelligent background suppression during play, it coordinates CPU placement, critical threads, performance priorities, and power policies for the current game.
@@ -294,11 +292,3 @@ The main application handles configuration, game detection, and session coordina
 Detect the game → establish a session and configuration snapshot → apply eligible actions → verify and log → restore after play. Each feature follows its own switch and capability requirements.
 
 Initial discovery, acquisition, write failures, and restoration retries have execution limits. Acquired fields and the in-game power-plan guard follow their ongoing verification rules; uncertain identity or legal ranges pause the affected writes. Once a recovery budget is exhausted, active attempts stop while restoration records and held resources are retained. Logs report the actual restoration state.
-
-Created and maintained by **[bdth](https://github.com/dulaiduwang003)**. XGame remains free, and donations are entirely voluntary. Bug reports and constructive discussion are welcome.
-
-Brazilian Portuguese localization was contributed by **Psyducks2**. [GitHub profile](https://github.com/Psyducks2) · [PR #35](https://github.com/dulaiduwang003/Pavise-Game/pull/35)
-
-[Support development](https://pavise.club/en/support/) · [Author's profile](https://github.com/dulaiduwang003)
-
-Licensed under [GNU GPL v3 only](LICENSE) (`GPL-3.0-only`). See [NOTICE](NOTICE) for distribution and copyright information.
