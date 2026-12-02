@@ -1,4 +1,4 @@
-﻿# 把托管代码和原生组件链成一个 x64 exe 原生代码直接在 exe 里 不写出 DLL
+# 把托管代码和原生组件链成一个 x64 exe 原生代码直接在 exe 里 不写出 DLL
 #   csc 编成 netmodule  从内嵌镜像取出 Zig 编好的目标文件  rc 生成图标 清单和版本资源  link.exe 链接
 # 需要 MSVC 的 link.exe lib.exe 和 Windows SDK 的 rc.exe kernel32.lib 按下面的顺序找
 #   XGAME_MSVC_ENV 指向的环境脚本  vswhere 找到的 vcvars64.bat  已经在 PATH 里的 MSVC 工具
@@ -38,8 +38,19 @@ function Invoke-Tool([string]$program, [string[]]$arguments, [string]$label) {
     try {
         $stdout = $process.StandardOutput.ReadToEndAsync(); $stderr = $process.StandardError.ReadToEndAsync()
         $process.WaitForExit()
-        $text = ($stdout.Result + $stderr.Result).Trim()
-        if ($process.ExitCode -ne 0) { if ($text) { Write-Output $text }; throw ($label + ' failed with exit code ' + $process.ExitCode) }
+        $outText = $stdout.Result; $errText = $stderr.Result
+        $text = ($outText + $errText).Trim()
+        # 诊断用：把每次调用的完整输出写进工作目录，失败时再完整打印出来，
+        # 避免编译器报错被吞掉（之前 csc 以 exit 1 退出却没有任何诊断信息）。
+        $logPath = Join-Path $work ($label + '.log')
+        [IO.File]::WriteAllText($logPath, ('COMMAND: ' + $program + ' ' + $info.Arguments + "`r`nEXIT: " + $process.ExitCode + "`r`n--- stdout ---`r`n" + $outText + "`r`n--- stderr ---`r`n" + $errText), $utf8)
+        if ($process.ExitCode -ne 0) {
+            Write-Output ('COMMAND: ' + $program + ' ' + $info.Arguments)
+            Write-Output '--- stdout ---'; if ($outText) { Write-Output $outText } else { Write-Output '(empty)' }
+            Write-Output '--- stderr ---'; if ($errText) { Write-Output $errText } else { Write-Output '(empty)' }
+            Write-Output '--- end ---'
+            throw ($label + ' failed with exit code ' + $process.ExitCode)
+        }
         return $text
     } finally { $process.Dispose() }
 }
@@ -225,11 +236,14 @@ try {
     if (-not (Test-Path -LiteralPath $csc)) { throw 'csc.exe not found - install .NET Framework 4.x' }
     $module = Join-Path $work 'XGame.netmodule'
     $defines = @('XGAME_EMBEDDED_NATIVE') + $Define
+    # 诊断用：先确认 csc 本身能启动、能输出；如果连 csc /? 都静默失败，就是 Runner 环境问题，不是源码问题
+    $null = Invoke-Tool $csc @('/?') 'csc-smoke'
     # netmodule 必须是 anycpu link.exe 只接受这种 最终映像由 /MACHINE:X64 决定
     $cscArguments = @('-nologo', '-target:module', '-platform:anycpu', '-optimize+', '-codepage:65001', '-unsafe+',
         ('-define:' + ($defines -join ';')), ('-out:' + $module),
         '-reference:System.dll', '-reference:System.Drawing.dll', '-reference:System.Windows.Forms.dll', '-reference:System.Core.dll',
         '-reference:System.Management.dll', '-reference:System.Xml.dll', '-reference:System.Security.dll', ('-recurse:' + (Join-Path $sourceRoot 'src\*.cs'))) + $ExtraSources
+    Write-Output ('csc args: ' + ($cscArguments -join ' '))
     $null = Invoke-Tool $csc $cscArguments 'csc'
 
     $objects = @()
