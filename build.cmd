@@ -1,1 +1,115 @@
-QGVjaG8gb2ZmCmlmIGRlZmluZWQgWEdBTUVfQ1BfT1dORUQgZ290byBjcHJlYWR5CmZvciAvZiAidG9rZW5zPTIgZGVsaW1zPToiICUlYSBpbiAoJ2NoY3AnKSBkbyBzZXQgIlhHQU1FX09MRENQPSUlYSIKc2V0ICJYR0FNRV9PTERDUD0lWEdBTUVfT0xEQ1A6ID0lIgpjaGNwIDY1MDAxID5udWwKOmNwcmVhZHkKc2V0bG9jYWwKY2QgL2QgIiV+ZHAwIgppZiBub3QgZXhpc3QgYnVpbGQgbWtkaXIgYnVpbGQKCmlmIC9pIG5vdCAiJX4xIj09Ii1iIiBnb3RvIHVzYWdlCmlmIC9pICIlfjIiPT0iZGV2IiBnb3RvIGRldgppZiAvaSAiJX4yIj09InByb2QiIGdvdG8gZGV2CmdvdG8gdXNhZ2UKCjpkZXYKc2V0IENTQz0lV0lORElSJVxNaWNyb3NvZnQuTkVUXEZyYW1ld29yazY0XHY0LjAuMzAzMTlcY3NjLmV4ZQppZiBub3QgZXhpc3QgIiVDU0MlIiBzZXQgQ1NDPSVXSU5ESVIlXE1pY3Jvc29mdC5ORVRcRnJhbWV3b3JrXHY0LjAuMzAzMTlcY3NjLmV4ZQppZiBub3QgZXhpc3QgIiVDU0MlIiAoCiAgICBlY2hvIGNzYy5leGUgbm90IGZvdW5kIC0gaW5zdGFsbCAuTkVUIEZyYW1ld29yayA0LngKICAgIGV4aXQgL2IgMQopCgpzZXQgUkVGUz0tdW5zYWZlKyAtcmVmZXJlbmNlOlN5c3RlbS5kbGwgLXJlZmVyZW5jZTpTeXN0ZW0uRHJhd2luZy5kbGwgLXJlZmVyZW5jZTpTeXN0ZW0uV2luZG93cy5Gb3Jtcy5kbGwgLXJlZmVyZW5jZTpTeXN0ZW0uQ29yZS5kbGwgLXJlZmVyZW5jZTpTeXN0ZW0uTWFuYWdlbWVudC5kbGwgLXJlZmVyZW5jZTpTeXN0ZW0uWG1sLmRsbCAtcmVmZXJlbmNlOlN5c3RlbS5TZWN1cml0eS5kbGwKc2V0IFBPV0VSX1JFU09VUkNFX1JTUD1idWlsZFxQb3dlclBsYW5zLnJlc291cmNlcy5yc3AKPiAiJVBPV0VSX1JFU09VUkNFX1JTUCUiIChmb3IgJSVQIGluIChzcmNcQXNzZXRzXFBvd2VyUGxhbnNcKi5wb3cpIGRvIEBlY2hvIC1yZXNvdXJjZToiJSVQIixYR2FtZS5Qb3dlclBsYW5zLiUlfm54UCkKc2V0IE9VVD1idWlsZFxYR2FtZS5leGUKaWYgbm90ICIlfjMiPT0iIiBzZXQgT1VUPSV+MwppZiAvaSAiJX40Ij09Ii0tc2VsZnRlc3QiIGdvdG8gc2VsZnRlc3QKCmlmIG5vdCBleGlzdCBzcmNcQXNzZXRzXFhHYW1lLmljbyAoCiAgICBlY2hvIFRoZSB2ZXJpZmllZCBhcHBsaWNhdGlvbiBpY29uIGlzIG1pc3NpbmcgZnJvbSBzcmNcQXNzZXRzLgogICAgZ290byBlcnIKKQoKZWNobyBbMS8yXSBjb21waWxpbmcgdGhlIFhHYW1lIHdvcmtzcGFjZS4uLgpzZXQgTUFOSUZFU1Q9YnVpbGRcWEdhbWUubWFuaWZlc3QudG1wCj4gICIlTUFOSUZFU1QlIiBlY2hvIF48P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCIgc3RhbmRhbG9uZT0ieWVzIj9ePgo+PiAiJU1BTklGRVNUJSIgZWNobyBePGFzc2VtYmx5IHhtbG5zPSJ1cm46c2NoZW1hcy1taWNyb3NvZnQtY29tOmFzbS52MSIgbWFuaWZlc3RWZXJzaW9uPSIxLjAiXj4KPj4gIiVNQU5JRkVTVCUiIGVjaG8gICBePHRydXN0SW5mbyB4bWxucz0idXJuOnNjaGVtYXMtbWljcm9zb2Z0LWNvbTphc20udjMiXj4KPj4gIiVNQU5JRkVTVCUiIGVjaG8gICAgIF48c2VjdXJpdHlePgo+PiAiJU1BTklGRVNUJSIgZWNobyAgICAgICBePHJlcXVlc3RlZFByaXZpbGVnZXNePgo+PiAiJU1BTklGRVNUJSIgZWNobyAgICAgICAgIF48cmVxdWVzdGVkRXhlY3V0aW9uTGV2ZWwgbGV2ZWw9InJlcXVpcmVBZG1pbmlzdHJhdG9yIiB1aUFjY2Vzcz0iZmFsc2UiL14+Cj4+ICIlTUFOSUZFU1QlIiBlY2hvICAgICAgIF48L3JlcXVlc3RlZFByaXZpbGVnZXNePgo+PiAiJU1BTklGRVNUJSIgZWNobyAgICAgXjwvc2VjdXJpdHlePgo+PiAiJU1BTklGRVNUJSIgZWNobyAgIF48L3RydXN0SW5mb14+Cj4+ICIlTUFOSUZFU1QlIiBlY2hvICAgXjxhcHBsaWNhdGlvbiB4bWxucz0idXJuOnNjaGVtYXMtbWljcm9zb2Z0LWNvbTphc20udjMiXj4KPj4gIiVNQU5JRkVTVCUiIGVjaG8gICAgIF48d2luZG93c1NldHRpbmdzXj4KPj4gIiVNQU5JRkVTVCUiIGVjaG8gICAgICAgXjxkcGlBd2FyZSB4bWxucz0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9TTUkvMjAwNS9XaW5kb3dzU2V0dGluZ3MiXj50cnVlL3BtXjwvZHBpQXdhcmVePgo+PiAiJU1BTklGRVNUJSIgZWNobyAgICAgICBePGRwaUF3YXJlbmVzcyB4bWxucz0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9TTUkvMjAxNi9XaW5kb3dzU2V0dGluZ3MiXj5QZXJNb25pdG9yVjJePC9kcGlBd2FyZW5lc3NePgo+PiAiJU1BTklGRVNUJSIgZWNobyAgICAgXjwvd2luZG93c1NldHRpbmdzXj4KPj4gIiVNQU5JRkVTVCUiIGVjaG8gICBePC9hcHBsaWNhdGlvbl4+Cj4+ICIlTUFOSUZFU1QlIiBlY2hvICAgXjxjb21wYXRpYmlsaXR5IHhtbG5zPSJ1cm46c2NoZW1hcy1taWNyb3NvZnQtY29tOmNvbXBhdGliaWxpdHkudjEiXj4KPj4gIiVNQU5JRkVTVCUiIGVjaG8gICAgIF48YXBwbGljYXRpb25ePl48c3VwcG9ydGVkT1MgSWQ9Ins4ZTBmN2ExMi1iZmIzLTRmZTgtYjlhNS00OGZkNTBhMTVhOWF9IiAvXj5ePC9hcHBsaWNhdGlvbl4+Cj4+ICIlTUFOSUZFU1QlIiBlY2hvICAgXjwvY29tcGF0aWJpbGl0eV4+Cj4+ICIlTUFOSUZFU1QlIiBlY2hvIF48L2Fzc2VtYmx5Xj4KaWYgL2kgIiV+NCI9PSItLWlsLW9ubHkiIGdvdG8gaWxvbmx5CnJlbSDljp/nlJ/ku6PnoIHnm7TmjqXpk77ov5sgZXhlIOmcgOimgSBNU1ZDIOeahCBsaW5rLmV4ZSDlkowgV2luZG93cyBTREsg57uG6IqC6KeBIHRvb2xzXEJ1aWxkLU1peGVkRXhlLnBzMQpwb3dlcnNoZWxsLmV4ZSAtTm9Qcm9maWxlIC1FeGVjdXRpb25Qb2xpY3kgQnlwYXNzIC1GaWxlICIlfmRwMHRvb2xzXEJ1aWxkLU1peGVkRXhlLnBzMSIgLU91dHB1dCAiJU9VVCUiIC1NYW5pZmVzdCAiJU1BTklGRVNUJSIgLUljb24gc3JjXEFzc2V0c1xYR2FtZS5pY28gLURlZmluZSBYR0FNRV9TVEFCSUxJVFlfQ09NUEFSSVNPTiAtUHJvZHVjdFJlc291cmNlcwppZiBlcnJvcmxldmVsIDEgZ290byBlcnIKZ290byBpZGVudGl0eQo6aWxvbmx5CnJlbSDlkIzkuIDku73mupDnoIHnvJblh7rnmoTnuq8gSUwg54mI5pysIOWOn+eUn+S7o+eggeS7jiBETEwg6ZWc5YOP5Yqg6L29IOWPque7meimgeeUqOWPjeWwhOWKoOi9veeoi+W6j+eahOa1i+ivleWSjOWPkeW4g+ajgOafpeeUqAoiJUNTQyUiIC1ub2xvZ28gLXRhcmdldDp3aW5leGUgLW9wdGltaXplKyAtY29kZXBhZ2U6NjUwMDEgLWRlZmluZTpYR0FNRV9TVEFCSUxJVFlfQ09NUEFSSVNPTiAtd2luMzJpY29uOnNyY1xBc3NldHNcWEdhbWUuaWNvIC13aW4zMm1hbmlmZXN0OiIlTUFOSUZFU1QlIiAtb3V0OiIlT1VUJSIgJVJFRlMlIC1yZXNvdXJjZToidG9vbHNcVW5pbnN0YWxsLVJ0c3MucHMxIixYR2FtZS5MZWdhY3lDbGVhbnVwLlJ0c3NVbmluc3RhbGwucHMxIEAiJVBPV0VSX1JFU09VUkNFX1JTUCUiIC1yZWN1cnNlOnNyY1wqLmNzCmlmIGVycm9ybGV2ZWwgMSBnb3RvIGVycgo6aWRlbnRpdHkKZWNobyBbMi8yXSBjaGVja2luZyBpbXBsZW1lbnRhdGlvbiBhbmQgdmVyc2lvbiBpZGVudGl0eS4uLgpwb3dlcnNoZWxsLmV4ZSAtTm9Qcm9maWxlIC1FeGVjdXRpb25Qb2xpY3kgQnlwYXNzIC1GaWxlICIlfmRwMHRvb2xzXFZlcmlmeS1CdWlsZElkZW50aXR5LnBzMSIgLUV4ZWN1dGFibGUgIiVPVVQlIgppZiBlcnJvcmxldmVsIDEgZ290byBlcnIKCmNvcHkgL3kgIlhHYW1lLmV4ZS5jb25maWciICIlT1VUJS5jb25maWciID5udWwKaWYgZXJyb3JsZXZlbCAxIGdvdG8gZXJyCmRlbCBidWlsZFxYR2FtZS50bXAuZXhlICIlTUFOSUZFU1QlIiA+bnVsIDI+JjEKZWNoby4KZm9yICUlRiBpbiAoIiVPVVQlIikgZG8gc2V0ICJYR0FNRV9PVVRQVVRfRElSPSUlfmRwRiIKaWYgL2kgbm90ICIlWEdBTUVfT1VUUFVUX0RJUiUiPT0iJUNEJVwiICgKICAgIGNvcHkgL3kgIkxJQ0VOU0UiICIlWEdBTUVfT1VUUFVUX0RJUiVMSUNFTlNFIiA+bnVsCiAgICBpZiBlcnJvcmxldmVsIDEgZ290byBlcnIKICAgIGNvcHkgL3kgIk5PVElDRSIgIiVYR0FNRV9PVVRQVVRfRElSJU5PVElDRSIgPm51bAogICAgaWYgZXJyb3JsZXZlbCAxIGdvdG8gZXJyCiAgICBjb3B5IC95ICJ0b29sc1xVbmluc3RhbGwtUnRzcy5wczEiICIlWEdBTUVfT1VUUFVUX0RJUiVVbmluc3RhbGwtUnRzcy5wczEiID5udWwKICAgIGlmIGVycm9ybGV2ZWwgMSBnb3RvIGVycgopCmVjaG8gQnVpbGQgT0sgLV4+ICVPVVQlCmNhbGwgOnJlc3RvcmVjcApnb3RvIDplb2YKCjpzZWxmdGVzdAppZiAiJX4zIj09IiIgc2V0IE9VVD1idWlsZFxYR2FtZS5zZWxmdGVzdC5leGUKZWNobyBbc2VsZnRlc3RdIGNvbXBpbGluZyBpc29sYXRlZCByZWdyZXNzaW9uIHJ1bm5lci4uLgoiJUNTQyUiIC1ub2xvZ28gLXRhcmdldDpleGUgLXBsYXRmb3JtOng2NCAtb3B0aW1pemUrIC1jb2RlcGFnZTo2NTAwMSAtbWFpbjpYR2FtZUFwcC5PZmZpY2lhbEJ1aWxkQ29udHJhY3RDaGVja3MgLW91dDoiJU9VVCUiICVSRUZTJSAtcmVzb3VyY2U6InRvb2xzXFVuaW5zdGFsbC1SdHNzLnBzMSIsWEdhbWUuTGVnYWN5Q2xlYW51cC5SdHNzVW5pbnN0YWxsLnBzMSBAIiVQT1dFUl9SRVNPVVJDRV9SU1AlIiAtcmVjdXJzZTpzcmNcKi5jcyB0ZXN0c1xPZmZpY2lhbDMxMDZcQnVpbGRDb250cmFjdENoZWNrcy5jcwpzZXQgQlVJTERfRVhJVD0lRVJST1JMRVZFTCUKY2FsbCA6cmVzdG9yZWNwCmV4aXQgL2IgJUJVSUxEX0VYSVQlCgo6ZXJyCmVjaG8gQnVpbGQgZmFpbGVkCmRlbCBidWlsZFxYR2FtZS50bXAuZXhlICIlTUFOSUZFU1QlIiA+bnVsIDI+JjEKY2FsbCA6cmVzdG9yZWNwCmV4aXQgL2IgMQoKOnVzYWdlCmVjaG8gVXNhZ2U6IGJ1aWxkLmNtZCAtYiBkZXYgW291dHB1dC5leGVdIFstLXNlbGZ0ZXN0IF58IC0taWwtb25seV0KZWNobyAgICAgICAgcHJvZCBpcyB0aGUgc2FtZSBidWlsZCB0aGUgZXhlIGlzIHNoaXBwZWQgYXMgY29tcGlsZWQKZWNobyAgICAgICAgQnVpbGRzIHVzZSBzcmNcQXNzZXRzXFhHYW1lLmljbyBhbmQgbmV2ZXIgcnVuIGFuIFhHYW1lIGVudHJ5IHBvaW50LgplY2hvICAgICAgICBUaGUgZGVmYXVsdCBidWlsZCBsaW5rcyBuYXRpdmUgY29kZSBpbnRvIHRoZSBleGUgYW5kIG5lZWRzIE1TVkMgbGluay5leGUKZWNobyAgICAgICAgKFZpc3VhbCBTdHVkaW8gQnVpbGQgVG9vbHMsIG9yIFhHQU1FX01TVkNfRU5WIHBvaW50aW5nIGF0IGFuIGVudmlyb25tZW50IHNjcmlwdCkuCmVjaG8gICAgICAgIC0taWwtb25seSBidWlsZHMgdGhlIHB1cmUgSUwgdHdpbiB0aGF0IGxvYWRzIHRoZSBuYXRpdmUgY29kZSBmcm9tIGl0cyBETEwgaW1hZ2UuCmNhbGwgOnJlc3RvcmVjcApleGl0IC9iIDIKCjpyZXN0b3JlY3AKaWYgZGVmaW5lZCBYR0FNRV9DUF9PV05FRCBnb3RvIDplb2YKaWYgZGVmaW5lZCBYR0FNRV9PTERDUCBjaGNwICVYR0FNRV9PTERDUCUgPm51bCAyPiYxCmdvdG8gOmVvZgo=
+@echo off
+if defined XGAME_CP_OWNED goto cpready
+for /f "tokens=2 delims=:" %%a in ('chcp') do set "XGAME_OLDCP=%%a"
+set "XGAME_OLDCP=%XGAME_OLDCP: =%"
+chcp 65001 >nul
+:cpready
+setlocal
+cd /d "%~dp0"
+if not exist build mkdir build
+
+if /i not "%~1"=="-b" goto usage
+if /i "%~2"=="dev" goto dev
+if /i "%~2"=="prod" goto dev
+goto usage
+
+:dev
+set CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+if not exist "%CSC%" set CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe
+if not exist "%CSC%" (
+    echo csc.exe not found - install .NET Framework 4.x
+    exit /b 1
+)
+
+set REFS=-unsafe+ -reference:System.dll -reference:System.Drawing.dll -reference:System.Windows.Forms.dll -reference:System.Core.dll -reference:System.Management.dll -reference:System.Xml.dll -reference:System.Security.dll
+set POWER_RESOURCE_RSP=build\PowerPlans.resources.rsp
+> "%POWER_RESOURCE_RSP%" (for %%P in (src\Assets\PowerPlans\*.pow) do @echo -resource:"%%P",XGame.PowerPlans.%%~nxP)
+set OUT=build\XGame.exe
+if not "%~3"=="" set OUT=%~3
+if /i "%~4"=="--selftest" goto selftest
+
+if not exist src\Assets\XGame.ico (
+    echo The verified application icon is missing from src\Assets.
+    goto err
+)
+
+echo [1/2] compiling the XGame workspace...
+set MANIFEST=build\XGame.manifest.tmp
+>  "%MANIFEST%" echo ^<?xml version="1.0" encoding="UTF-8" standalone="yes"?^>
+>> "%MANIFEST%" echo ^<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"^>
+>> "%MANIFEST%" echo   ^<trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"^>
+>> "%MANIFEST%" echo     ^<security^>
+>> "%MANIFEST%" echo       ^<requestedPrivileges^>
+>> "%MANIFEST%" echo         ^<requestedExecutionLevel level="requireAdministrator" uiAccess="false"/^>
+>> "%MANIFEST%" echo       ^</requestedPrivileges^>
+>> "%MANIFEST%" echo     ^</security^>
+>> "%MANIFEST%" echo   ^</trustInfo^>
+>> "%MANIFEST%" echo   ^<application xmlns="urn:schemas-microsoft-com:asm.v3"^>
+>> "%MANIFEST%" echo     ^<windowsSettings^>
+>> "%MANIFEST%" echo       ^<dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings"^>true/pm^</dpiAware^>
+>> "%MANIFEST%" echo       ^<dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings"^>PerMonitorV2^</dpiAwareness^>
+>> "%MANIFEST%" echo     ^</windowsSettings^>
+>> "%MANIFEST%" echo   ^</application^>
+>> "%MANIFEST%" echo   ^<compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1"^>
+>> "%MANIFEST%" echo     ^<application^>^<supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" /^>^</application^>
+>> "%MANIFEST%" echo   ^</compatibility^>
+>> "%MANIFEST%" echo ^</assembly^>
+if /i "%~4"=="--il-only" goto ilonly
+rem 原生代码直接链进 exe 需要 MSVC 的 link.exe 和 Windows SDK 细节见 tools\Build-MixedExe.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Build-MixedExe.ps1" -Output "%OUT%" -Manifest "%MANIFEST%" -Icon src\Assets\XGame.ico -Define XGAME_STABILITY_COMPARISON -ProductResources
+if errorlevel 1 goto err
+goto identity
+:ilonly
+rem 同一份源码编出的纯 IL 版本 原生代码从 DLL 镜像加载 只给要用反射加载程序的测试和发布检查用
+"%CSC%" -nologo -target:winexe -optimize+ -codepage:65001 -define:XGAME_STABILITY_COMPARISON -win32icon:src\Assets\XGame.ico -win32manifest:"%MANIFEST%" -out:"%OUT%" %REFS% -resource:"tools\Uninstall-Rtss.ps1",XGame.LegacyCleanup.RtssUninstall.ps1 @"%POWER_RESOURCE_RSP%" -recurse:src\*.cs
+if errorlevel 1 goto err
+:identity
+echo [2/2] checking implementation and version identity...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Verify-BuildIdentity.ps1" -Executable "%OUT%"
+if errorlevel 1 goto err
+
+copy /y "XGame.exe.config" "%OUT%.config" >nul
+if errorlevel 1 goto err
+del build\XGame.tmp.exe "%MANIFEST%" >nul 2>&1
+echo.
+for %%F in ("%OUT%") do set "XGAME_OUTPUT_DIR=%%~dpF"
+if /i not "%XGAME_OUTPUT_DIR%"=="%CD%\" (
+    copy /y "LICENSE" "%XGAME_OUTPUT_DIR%LICENSE" >nul
+    if errorlevel 1 goto err
+    copy /y "NOTICE" "%XGAME_OUTPUT_DIR%NOTICE" >nul
+    if errorlevel 1 goto err
+    copy /y "tools\Uninstall-Rtss.ps1" "%XGAME_OUTPUT_DIR%Uninstall-Rtss.ps1" >nul
+    if errorlevel 1 goto err
+)
+echo Build OK -^> %OUT%
+call :restorecp
+goto :eof
+
+:selftest
+if "%~3"=="" set OUT=build\XGame.selftest.exe
+echo [selftest] compiling isolated regression runner...
+"%CSC%" -nologo -target:exe -platform:x64 -optimize+ -codepage:65001 -main:XGameApp.OfficialBuildContractChecks -out:"%OUT%" %REFS% -resource:"tools\Uninstall-Rtss.ps1",XGame.LegacyCleanup.RtssUninstall.ps1 @"%POWER_RESOURCE_RSP%" -recurse:src\*.cs tests\Official3106\BuildContractChecks.cs
+set BUILD_EXIT=%ERRORLEVEL%
+call :restorecp
+exit /b %BUILD_EXIT%
+
+:err
+echo Build failed
+del build\XGame.tmp.exe "%MANIFEST%" >nul 2>&1
+call :restorecp
+exit /b 1
+
+:usage
+echo Usage: build.cmd -b dev [output.exe] [--selftest ^| --il-only]
+echo        prod is the same build the exe is shipped as compiled
+echo        Builds use src\Assets\XGame.ico and never run an XGame entry point.
+echo        The default build links native code into the exe and needs MSVC link.exe
+echo        (Visual Studio Build Tools, or XGAME_MSVC_ENV pointing at an environment script).
+echo        --il-only builds the pure IL twin that loads the native code from its DLL image.
+call :restorecp
+exit /b 2
+
+:restorecp
+if defined XGAME_CP_OWNED goto :eof
+if defined XGAME_OLDCP chcp %XGAME_OLDCP% >nul 2>&1
+goto :eof
