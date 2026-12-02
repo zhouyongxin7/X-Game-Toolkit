@@ -15,8 +15,6 @@
 
 </div>
 
-> 本仓库提供 **XGame 源码、构建方法与可运行的回归测试**。当前源码版本为 **3.3.2.0**，正式下载版本和已发布更新记录以[发布页](https://github.com/dulaiduwang003/Pavise-Game/releases/latest)为准。
-
 ## 为什么是运行时资源编排器
 
 XGame 是一款开源、免费的 **Windows 游戏运行时资源编排器**。它以对局期间的智能后台压制为核心，协同游戏核心调度、关键线程、性能优先级与对局电源，为当前游戏编排资源。它的定位是运行时资源编排，而非传统的“一键优化”。
@@ -289,11 +287,3 @@ build.cmd -b prod
 识别游戏 → 建立会话与配置快照 → 按条件执行 → 核验并记录 → 退局恢复。每项功能按自身开关与能力条件运行。
 
 首次采集、接管、写入失败和恢复重试均有执行上限。已接管字段的运行期纠偏及对局电源计划守护按各自规则持续核验，身份或合法范围未知时暂停相关写入。恢复预算耗尽后停止主动尝试，保留恢复记录与持有资源，日志显示实际恢复状态。
-
-由 **[bdth](https://github.com/dulaiduwang003)** 创建并维护。XGame 永久免费，打赏完全自愿。欢迎反馈问题和友好交流。
-
-巴西葡萄牙语本地化由 **Psyducks2** 贡献。 [GitHub 主页](https://github.com/Psyducks2) · [PR #35](https://github.com/dulaiduwang003/Pavise-Game/pull/35)
-
-[自愿打赏](https://pavise.club/support/) · [作者主页](https://github.com/dulaiduwang003)
-
-项目使用 [GNU GPL v3](LICENSE)，分发与版权说明见 [NOTICE](NOTICE)。
