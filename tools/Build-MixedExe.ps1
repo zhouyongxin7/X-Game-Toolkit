@@ -45,10 +45,12 @@ function Invoke-Tool([string]$program, [string[]]$arguments, [string]$label) {
         $logPath = Join-Path $work ($label + '.log')
         [IO.File]::WriteAllText($logPath, ('COMMAND: ' + $program + ' ' + $info.Arguments + "`r`nEXIT: " + $process.ExitCode + "`r`n--- stdout ---`r`n" + $outText + "`r`n--- stderr ---`r`n" + $errText), $utf8)
         if ($process.ExitCode -ne 0) {
-            Write-Output ('COMMAND: ' + $program + ' ' + $info.Arguments)
-            Write-Output '--- stdout ---'; if ($outText) { Write-Output $outText } else { Write-Output '(empty)' }
-            Write-Output '--- stderr ---'; if ($errText) { Write-Output $errText } else { Write-Output '(empty)' }
-            Write-Output '--- end ---'
+            # 注意：这里必须用 Write-Host，不能用 Write-Output——调用处都是 `$null = Invoke-Tool ...`，
+            # Write-Output 会被赋值吞掉，这就是之前 csc 报错一个字都没进日志的原因。
+            Write-Host ('COMMAND: ' + $program + ' ' + $info.Arguments)
+            Write-Host '--- stdout ---'; if ($outText) { Write-Host $outText } else { Write-Host '(empty)' }
+            Write-Host '--- stderr ---'; if ($errText) { Write-Host $errText } else { Write-Host '(empty)' }
+            Write-Host '--- end ---'
             throw ($label + ' failed with exit code ' + $process.ExitCode)
         }
         return $text
@@ -237,7 +239,8 @@ try {
     $module = Join-Path $work 'XGame.netmodule'
     $defines = @('XGAME_EMBEDDED_NATIVE') + $Define
     # 诊断用：先确认 csc 本身能启动、能输出；如果连 csc /? 都静默失败，就是 Runner 环境问题，不是源码问题
-    $null = Invoke-Tool $csc @('/?') 'csc-smoke'
+    $smokeText = Invoke-Tool $csc @('/?') 'csc-smoke'
+    Write-Host ('csc smoke OK: ' + (($smokeText -split "`n") | Select-Object -First 1))
     # netmodule 必须是 anycpu link.exe 只接受这种 最终映像由 /MACHINE:X64 决定
     $cscArguments = @('-nologo', '-target:module', '-platform:anycpu', '-optimize+', '-codepage:65001', '-unsafe+',
         ('-define:' + ($defines -join ';')), ('-out:' + $module),
