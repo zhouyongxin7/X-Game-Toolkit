@@ -1,1 +1,35 @@
-dXNpbmcgU3lzdGVtOwp1c2luZyBTeXN0ZW0uRHJhd2luZzsKdXNpbmcgU3lzdGVtLkRyYXdpbmcuRHJhd2luZzJEOwoKbmFtZXNwYWNlIFhHYW1lQXBwCnsKICAgIGludGVybmFsIHN0YXRpYyBjbGFzcyBYR2FtZVdvcmRtYXJrCiAgICB7CiAgICAgICAgaW50ZXJuYWwgc3RhdGljIEdyYXBoaWNzUGF0aCBDcmVhdGUoUmVjdGFuZ2xlIGJvdW5kcykKICAgICAgICB7CiAgICAgICAgICAgIEdyYXBoaWNzUGF0aCBncmFwaGljc1BhdGggPSBuZXcgR3JhcGhpY3NQYXRoKEZpbGxNb2RlLkFsdGVybmF0ZSk7CiAgICAgICAgICAgIC8vIFNpbmdsZSBib2xkICJYIiB3b3JkbWFyayAoYmxhY2stYW5kLWdvbGQgWCBicmFuZCkuCiAgICAgICAgICAgIC8vIE9uZSAxMi1wb2ludCBvdXRsaW5lIHBvbHlnb24gb24gdGhlIHNhbWUgMTM2IHggMjQgY2FudmFzIGFzIHRoZQogICAgICAgICAgICAvLyBvbGQgUEFWSVNFIGxldHRlcmluZywgc28gdGhlIHNjYWxpbmcgbWF0aCBiZWxvdyBpcyB1bmNoYW5nZWQ6CiAgICAgICAgICAgIC8vIHRoZSBYIHNwYW5zIHggPSA1Mi4uODQgKGNlbnRyZWQgb24gNjgpLCB5ID0gMC4uMjQuCiAgICAgICAgICAgIEFkZChncmFwaGljc1BhdGgsIDBmLCA1MmYsIDBmLCA2MGYsIDBmLCA2NmYsIDlmLCA3NGYsIDBmLCA4NGYsIDBmLCA2OGYsIDEyZiwgODRmLCAyNGYsIDc0ZiwgMjRmLCA2NmYsIDE1ZiwgNjBmLCAyNGYsIDUyZiwgMjRmLCA2NGYsIDEyZik7CiAgICAgICAgICAgIGZsb2F0IG1pbkxpbWl0ID0gTWF0aC5NYXgoMC4wMDFmLCBNYXRoLk1pbigoZmxvYXQpTWF0aC5NaW4oVGhlbWUuUygyMSksIGJvdW5kcy5IZWlnaHQpIC8gMjRmLCAoZmxvYXQpTWF0aC5NYXgoMSwgYm91bmRzLldpZHRoIC0gMSkgLyAxMzZmKSk7CiAgICAgICAgICAgIHVzaW5nIChNYXRyaXggbWF0cml4ID0gbmV3IE1hdHJpeChtaW5MaW1pdCwgMGYsIC0wLjJmICogbWluTGltaXQsIG1pbkxpbWl0LCAoZmxvYXQpYm91bmRzLkxlZnQgKyA0LjhmICogbWluTGltaXQsIChmbG9hdClib3VuZHMuVG9wICsgKChmbG9hdClib3VuZHMuSGVpZ2h0IC0gMjRmICogbWluTGltaXQpIC8gMmYpKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBncmFwaGljc1BhdGguVHJhbnNmb3JtKG1hdHJpeCk7CiAgICAgICAgICAgICAgICByZXR1cm4gZ3JhcGhpY3NQYXRoOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBwcml2YXRlIHN0YXRpYyB2b2lkIEFkZChHcmFwaGljc1BhdGggcGF0aCwgZmxvYXQgbGVmdCwgcGFyYW1zIGZsb2F0W10gY29vcmRpbmF0ZXMpCiAgICAgICAgewogICAgICAgICAgICBQb2ludEZbXSBwb2ludEZJdGVtcyA9IG5ldyBQb2ludEZbY29vcmRpbmF0ZXMuTGVuZ3RoIC8gMl07CiAgICAgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgcG9pbnRGSXRlbXMuTGVuZ3RoOyBpKyspCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIHBvaW50Rkl0ZW1zW2ldID0gbmV3IFBvaW50RihsZWZ0ICsgY29vcmRpbmF0ZXNbaSAqIDJdLCBjb29yZGluYXRlc1tpICogMiArIDFdKTsKICAgICAgICAgICAgfQogICAgICAgICAgICBwYXRoLkFkZFBvbHlnb24ocG9pbnRGSXRlbXMpOwogICAgICAgIH0KICAgIH0KfQo=
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+
+namespace XGameApp
+{
+    internal static class XGameWordmark
+    {
+        internal static GraphicsPath Create(Rectangle bounds)
+        {
+            GraphicsPath graphicsPath = new GraphicsPath(FillMode.Alternate);
+            // Single bold "X" wordmark (black-and-gold X brand).
+            // One 12-point outline polygon on the same 136 x 24 canvas as the
+            // old PAVISE lettering, so the scaling math below is unchanged:
+            // the X spans x = 52..84 (centred on 68), y = 0..24.
+            Add(graphicsPath, 0f, 52f, 0f, 60f, 0f, 66f, 9f, 74f, 0f, 84f, 0f, 68f, 12f, 84f, 24f, 74f, 24f, 66f, 15f, 60f, 24f, 52f, 24f, 64f, 12f);
+            float minLimit = Math.Max(0.001f, Math.Min((float)Math.Min(Theme.S(21), bounds.Height) / 24f, (float)Math.Max(1, bounds.Width - 1) / 136f));
+            using (Matrix matrix = new Matrix(minLimit, 0f, -0.2f * minLimit, minLimit, (float)bounds.Left + 4.8f * minLimit, (float)bounds.Top + ((float)bounds.Height - 24f * minLimit) / 2f))
+            {
+                graphicsPath.Transform(matrix);
+                return graphicsPath;
+            }
+        }
+
+        private static void Add(GraphicsPath path, float left, params float[] coordinates)
+        {
+            PointF[] pointFItems = new PointF[coordinates.Length / 2];
+            for (int i = 0; i < pointFItems.Length; i++)
+            {
+                pointFItems[i] = new PointF(left + coordinates[i * 2], coordinates[i * 2 + 1]);
+            }
+            path.AddPolygon(pointFItems);
+        }
+    }
+}
