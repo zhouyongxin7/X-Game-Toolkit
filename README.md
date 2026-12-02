@@ -61,23 +61,6 @@ CPU scheduling, thread coordination, power, and graphics settings can work along
 
 Results depend on the game, hardware, drivers, and background load. Compare smoothness, stutter, and responsiveness in a repeatable scene.
 
-## Download and get started
-
-Requirements: **Windows 10 version 2004 (build 19041) or later, .NET Framework 4.7.2 or later, and administrator privileges.** Features are available according to the capabilities of your PC.
-
-| Download option | Link |
-| --- | --- |
-| Website | [Download and updates](https://pavise.club/en/changelog/#latest) |
-| GitHub | [Releases and downloads](https://github.com/dulaiduwang003/Pavise-Game/releases/latest) |
-| Quark cloud drive | [Alternative download; check the version](https://pan.quark.cn/s/3c8c986b3ea4) |
-
-1. Download to a permanent folder. If using the complete ZIP, extract all accompanying files together.
-2. Run as administrator, add the actual game EXE, and review the whitelist and per-game settings.
-3. Select the features you want, choose Smart or Competitive mode and the background governance level, then enable the guard and start your game.
-4. After leaving the game, check the restoration status. For troubleshooting, export the complete diagnostic log from **Settings → General → Diagnostic log**.
-
-Before upgrading, exit the game and close the old version normally. In-app updates are under **About → Check for updates** and preserve your personal data.
-
 ## Build from source
 
 Use the .NET Framework C# compiler and Windows PowerShell included with Windows, plus `link.exe`, `lib.exe` and `rc.exe` from Visual Studio Build Tools (MSVC x64 tools and a Windows SDK). The build script finds these tools with vswhere, or you can point `XGAME_MSVC_ENV` at your own environment script. The ETW and CPUID object files are precompiled with Zig and stored in `src/Interop/NativeEtwImage.cs` and `src/Interop/NativeCpuImage.cs`. The standard build links them into `XGame.exe` without requiring Zig. The [source guide](docs/SOURCE-GUIDE.md) maps the current directories and build entry points.
@@ -87,18 +70,6 @@ build.cmd -b prod
 ```
 
 The output is `build\XGame.exe`. It imports only KERNEL32 and mscoree and needs no VC runtime; the build checks the implementation and version identity. `build.cmd -b dev <output> --il-only` builds a pure IL twin from the same sources for tests and release checks that load the program as an assembly; it is not for release.
-
-## Tests and benchmarks
-
-This repository includes runnable regression tests for the current source, covering intelligent background governance, configuration reads, session and configuration identity, bounded retries, restoration ownership, timers, and security software detection. Run the published suites with:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Run-PublicTests.ps1
-```
-
-Tests use in-memory settings, controlled interfaces, or their own processes. Test windows stay hidden, and the XGame application entry point is not started. The independent CPU and memory benchmark also provides capability probes, measurement checks, and controlled background CPU-placement experiments. See the [test documentation](tests/README.md) for requirements, isolation boundaries, and measurement limits.
-
-Development experiments on Microsoft background governance, Job limits, recovery, CPU topology, runtime overhead, and independent benchmarks are collected in [Experiments and validation](https://github.com/dulaiduwang003/Pavise-Game/blob/pavise3x/docs/experiments/README.md). Each topic includes methods, data, and test conditions. The linked records cover measurements from November 7–10, 2026 on the 3.3.0.8 development snapshot.
 
 ## Complete feature list
 
@@ -327,65 +298,6 @@ While a game session owns a power plan, the guard keeps verifying the active pla
 - Microsoft background governance is now a one-time operation: limits are applied and read back once at match start, are no longer re-verified every cycle, and no longer start a separate guardian process per target (previously 5 to 7 per match at about 25 MB each, staying resident after the match). XGame itself restores them after the match. If XGame exits abnormally, the limits remain until the affected service or the PC restarts, and the next start logs a notice.
 - Desktop compositor scheduling has been removed. Measurements showed it raised the compositor threads to real-time priority most of the time but dropped them below game threads for part of every period, which can delay composition under full CPU load; no benefit was established. The old switch is cleared automatically, and the request only lived as long as the XGame process, so nothing is left in the system.
 
-## 3.3.1.0 full release notes
-
-These notes cover the complete update from the published 3.3.0.8 release to 3.3.1.0.
-
-I never expected so many players to take an interest in XGame and use it. XGame is a game runtime resource orchestrator. Its core job is to coordinate resource use between games and background tasks during play; it isn't a traditional one-click optimizer. I started this project because I didn't want players who had already paid for their hardware to have to buy performance optimization software just to make better use of their own PCs. Those who can contribute code or share their experience can help improve it, and everyone else can use those contributions for free. Thank you for using XGame, sharing it and sending feedback. I'll keep maintaining XGame, keep it open source and free, and work on compatibility, stability and the gaming experience.
-
-### New game-thread scheduling
-
-- Introduced a complete per-game render-thread scheduling system with six strategies: Game priority, Render priority, Dedicated rendering, Multicore coordination, Dependency coordination, and Enhanced dedicated rendering. It is off by default for each game, with a notice that performance may drop or stutter and results need your own comparison. Game priority is the default without a saved valid strategy; existing selections are kept.
-- Game priority raises game-process CPU priority and pins and prioritizes the identified render thread. Whole-process boosting is specific to this strategy and independent of the GPU/disk resource switch; an existing Realtime process class is preserved.
-- Clear core can be enabled separately for the five strategies other than Dependency coordination, moving covered game threads away from critical physical cores. Placement respects the game's valid CPU range; incomplete coverage is not reported as exclusivity.
-- Multicore coordination uses total thread load, observed capacity by core type, and task relationships to place critical roles and workers. Eligible threads in High-priority processes can be boosted, with each setting verified separately.
-- Acquired thread settings are continually verified and corrected. Temporary read failures back off, while unknown identity or ranges pause writes. Critical-role exits restore the old plan before bounded re-evaluation using the remaining budget. Without reserved main/secondary cores, one ordinary boosted member exiting leaves the others active.
-
-### Per-game settings and CPU ranges
-
-- Game CPU ranges now require Save after selecting cores and isolation, with an option to restore the saved selection. Deep tuning retains a separate enable switch. Selecting all CPUs without isolation avoids extra constraints and audits while retaining existing ranges and restoration ownership.
-- GPU and disk I/O resource priority move into the render-scheduling dialog and are saved with the strategy for the next session. Saving does not change the enable switch; disabling immediately restores owned changes. Game memory-page priority and high-performance GPU preselection are removed; existing Windows GPU preferences remain editable in system Graphics settings.
-- Deep tuning is reorganized into Scheduling and priority / Other, with inline CPU-range, isolation, and strategy summaries. Help buttons are no longer covered by the row-wide toggle.
-- Author and Extreme presets no longer change scheduling, core selection, or resource priority in game cards. Bulk presets and per-game choices are maintained separately.
-
-### Background governance and anti-cheat
-
-- Added built-in governance for verified Microsoft diagnostic services, search indexing, Widgets, and their WebView2 processes. Normal gives each built-in target a 0.01% Job CPU quota and at most two background physical cores. Aggressive uses the same quota, at most one core, and lower CPU/I/O priority. Manual allowlists and family protection remain effective.
-- Simplified ordinary background CPU-range handling to reduce per-process guardian overhead. Background placement avoids verified critical game cores; when spare cores run out, owned affinity limits are released while resource governance remains. Suppression counts and restoration status are corrected.
-- Protected verified AMD Noise Suppression components and restored earlier background restrictions from their records.
-- Updated ACE suppression and ongoing correction of acquired settings for ACE, EAC, and BattlEye. Failures back off and logs are rate-limited; initial acquisition, new threads, and restoration retain bounded budgets.
-- Fixed SGuard64 placement when Job assignment is refused by using direct affinity with recorded restoration ownership. Anti-cheat placement prefers cores outside the game range, including parked cores when needed; render placement leaves nonconflicting anti-cheat ranges unchanged.
-
-### Game detection and capture
-
-- Automatic session entry now requires stable rendering evidence. Adding a game to the library or bringing its window forward no longer starts a session by itself; per-game forced triggering remains available.
-- Improved launcher-to-game handover so confirmed games are not replaced by launchers. Better browser, chat, and creative-app recognition reduces false library entries; entry source is diagnostic only.
-- Fixed 0% GPU readings in some DX12 games by including Graphics/Compute rendering load in game detection.
-- Improved channel coordination and event handling between render detection and thread-relationship capture. Original capture errors and unfinished-cleanup recovery records are retained.
-- Bounded repeated League of Legends client credential lookups while preserving established sessions and restoration records when further lookup is unavailable.
-
-### Session power and original-value restoration
-
-- Added a session power-plan guard that continually verifies the active plan and managed parameters and corrects external changes. Persistent conflicts slow responses to at most a 15-second interval instead of switching the preference to No switching. Reselect a plan if an older version changed that preference.
-- Improved independent recovery guardian startup under Job constraints and on Modern Standby devices by verifying WMI origin and cross-session identity without requiring the desktop shell in the same Job. Startup-failure retries remain bounded.
-- Fixed game and background GPU priority restoration. Readback failures keep recovery records, and later external writes are preserved during restoration.
-- Supported original NTFS QWORD values, preserving their type, full value, and later external changes during restoration.
-- Fixed service-restoration waits, transitional start/stop states, and failure-budget handling. Unfinished restoration retains its records and ownership, and unverified states are not reported as successful.
-
-### Interface and feature changes
-
-- Combined performance and background settings, grouped controls by whether a PC restart is required, and simplified descriptions and status messages.
-- Removed AI tuning suggestions and prompt generation. Removed the Steam/WeGame platform filter from the game library while retaining game search and platform scanning.
-- Reworked several interface animations and added Original Extreme, bringing the selection to 17 while preserving saved choices.
-- Updated the anti-cheat page with monochrome brand marks for ACE, Easy Anti-Cheat, and BattlEye.
-
-### Logging and runtime overhead
-
-- Consolidated repeated thread diagnostics while retaining state changes, field evidence, and restoration results. Fixed truncated paths/CPU ranges, false pending-timer failures, and successful corrections logged as warnings. Added failure stages and error codes for thread restoration, anti-cheat, NVIDIA, and independent recovery guardians.
-- The scheduling dialog now shows and logs pre-placement queueing, CPU use, and migration readings from the latest session. These are for comparison only and remain until the app exits.
-- Stopped continuous main-window redraws while unfocused in the background. Failed overview GPU queries retain backoff across pages, and confirmed launchers reduce repeated probes to 30, 60, and 120-second intervals.
-- Reduced thread and background-range query access and verified process, thread, and GPU permissions separately. Service enumeration is skipped without anti-cheat targets. Unowned handles are released promptly, while acquired objects retain handles and ownership until restoration completes.
-
 ## Software architecture
 
 The main application handles configuration, game detection, and session coordination. CPU, background, power, and system modules act when their conditions are met. After an abnormal exit, applied changes are restored from the restoration records on the next start. Configuration, restoration records, and logs are stored locally and separately.
@@ -395,16 +307,6 @@ The main application handles configuration, game detection, and session coordina
 Detect the game → establish a session and configuration snapshot → apply eligible actions → verify and log → restore after play. Each feature follows its own switch and capability requirements.
 
 Initial discovery, acquisition, write failures, and restoration retries have execution limits. Acquired fields and the in-game power-plan guard follow their ongoing verification rules; uncertain identity or legal ranges pause the affected writes. Once a recovery budget is exhausted, active attempts stop while restoration records and held resources are retained. Logs report the actual restoration state.
-
-## Feedback and support
-
-The chat groups are currently full. You can also find me on Douyin by searching for ID **44601770838** to report problems or share your experience.
-
-Include **the XGame version, Windows version, CPU and GPU, game name, relevant settings, and reproduction steps** in a report. To include the events surrounding a warning or error, export the complete diagnostic log from **Settings → General → Diagnostic log**.
-
-For frame drops, stutter, or latency, compare the same scene with and without XGame, and mention recent Windows, game, or driver updates.
-
-[Report an issue](https://github.com/dulaiduwang003/Pavise-Game/issues) · [User guide](https://pavise.club/en/docs/v3/) · [Changelog](https://pavise.club/en/changelog/)
 
 Created and maintained by **[bdth](https://github.com/dulaiduwang003)**. XGame remains free, and donations are entirely voluntary. Bug reports and constructive discussion are welcome.
 
