@@ -11,7 +11,7 @@
 **A free, open-source runtime resource orchestrator for Windows games.**<br>
 Intelligent background suppression during play helps your existing hardware devote more of its performance to the current game.
 
-**Source version 3.3.2.0 · Intelligent background suppression · Per-game configuration · Diagnostic logs**
+**Source version 1.0 · Intelligent background suppression · Per-game configuration · Diagnostic logs**
 
 </div>
 
@@ -58,7 +58,7 @@ The output is `build\XGame.exe`. It imports only KERNEL32 and mscoree and needs 
 
 ## Complete feature list
 
-The following lists the features and sub-capabilities in the current 3.3.2.0 source. Availability depends on Windows, hardware, drivers, and the game. See the [user guide](https://pavise.club/en/docs/v3/) for instructions.
+The following lists the features and sub-capabilities in the current 1.0 source. Availability depends on Windows, hardware, drivers, and the game. See the [user guide](https://pavise.club/en/docs/v3/) for instructions.
 
 <details>
 <summary>View the complete feature list</summary>
