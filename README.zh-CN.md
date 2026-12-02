@@ -1,7 +1,3 @@
-> **XGame** 是 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game) （作者 dulaiduwang003，GPL-3.0-only）的衍生版本。原作者署名已保留，详见 LICENSE 与 NOTICE。
->
-> XGame —— 黑金 X 风格。功能与 Pavise-Game 保持一致；名称、界面、背景与图标已换成 XGame。
-
 <div align="center">
 
 <a href="https://pavise.club/">
