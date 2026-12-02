@@ -1,10 +1,14 @@
+> **XGame** 是 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game) （作者 dulaiduwang003，GPL-3.0-only）的衍生版本。原作者署名已保留，详见 LICENSE 与 NOTICE。
+>
+> XGame —— 黑金 X 风格。功能与 Pavise-Game 保持一致；名称、界面、背景与图标已换成 XGame。
+
 <div align="center">
 
 <a href="https://pavise.club/">
-  <img src="docs/icon.png" width="88" height="88" alt="XGame 标志">
+  <img src="docs/icon.svg" width="88" height="88" alt="XGame 标志">
 </a>
 
-# XGAME
+# XGame
 
 [English](README.md) · **简体中文** · [Guia em português](README.pt-BR.md)
 
@@ -94,7 +98,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Run-PublicTests.ps
 
 测试使用内存设置、受控接口或自有进程，窗口保持隐藏，不启动 XGame 应用入口。独立 CPU／内存台架还提供能力探测、计量验证及受控的后台落核实验。运行环境、各套检查的隔离范围和测量边界见[测试说明](tests/README.md)。
 
-开源库中的[实验与验证](https://github.com/dulaiduwang003/Pavise-Game/blob/xgame3x/docs/experiments/README.md)收录后台治理、Job 限额、异常恢复、CPU 拓扑、运行开销对照及独立台架方法。现有数据记录于 2026-11-07 至 2026-11-10，对应 3.3.0.8 开发快照；当前源码的验证结果以对应快照的测试输出为准。
+开源库中的[实验与验证](https://github.com/dulaiduwang003/Pavise-Game/blob/pavise3x/docs/experiments/README.md)收录后台治理、Job 限额、异常恢复、CPU 拓扑、运行开销对照及独立台架方法。现有数据记录于 2026-11-07 至 2026-11-10，对应 3.3.0.8 开发快照；当前源码的验证结果以对应快照的测试输出为准。
 
 ## 全部功能清单
 

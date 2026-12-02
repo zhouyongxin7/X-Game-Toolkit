@@ -5,10 +5,10 @@
 <div align="center">
 
 <a href="https://pavise.club/en/">
-  <img src="docs/icon.png" width="88" height="88" alt="XGame logo">
+  <img src="docs/icon.svg" width="88" height="88" alt="XGame logo">
 </a>
 
-# XGAME
+# XGame
 
 **English** · [简体中文](README.zh-CN.md) · [Guia em português](README.pt-BR.md)
 
@@ -98,7 +98,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Run-PublicTests.ps
 
 Tests use in-memory settings, controlled interfaces, or their own processes. Test windows stay hidden, and the XGame application entry point is not started. The independent CPU and memory benchmark also provides capability probes, measurement checks, and controlled background CPU-placement experiments. See the [test documentation](tests/README.md) for requirements, isolation boundaries, and measurement limits.
 
-Development experiments on Microsoft background governance, Job limits, recovery, CPU topology, runtime overhead, and independent benchmarks are collected in [Experiments and validation](https://github.com/dulaiduwang003/Pavise-Game/blob/xgame3x/docs/experiments/README.md). Each topic includes methods, data, and test conditions. The linked records cover measurements from November 7–10, 2026 on the 3.3.0.8 development snapshot.
+Development experiments on Microsoft background governance, Job limits, recovery, CPU topology, runtime overhead, and independent benchmarks are collected in [Experiments and validation](https://github.com/dulaiduwang003/Pavise-Game/blob/pavise3x/docs/experiments/README.md). Each topic includes methods, data, and test conditions. The linked records cover measurements from November 7–10, 2026 on the 3.3.0.8 development snapshot.
 
 ## Complete feature list
 
