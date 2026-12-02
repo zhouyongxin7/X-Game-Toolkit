@@ -1,12 +1,10 @@
 <div align="center">
 
-<a href="https://pavise.club/">
-  <img src="docs/icon.svg" width="88" height="88" alt="XGame 标志">
-</a>
+<img src="docs/icon.png" width="88" height="88" alt="XGame 标志">
 
 # XGame
 
-[English](README.md) · **简体中文** · [Guia em português](README.pt-BR.md)
+[English](README.md) · **简体中文**
 
 ### 把资源留给游戏。
 
@@ -14,13 +12,6 @@
 以游戏时智能压制后台为核心，让现有硬件的性能更充分地用于当前对局。
 
 **源码版本 3.3.2.0 · 智能后台压制 · 逐游戏配置 · 诊断日志**
-
-[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0-d6b451?style=flat-square&labelColor=171a21)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/dulaiduwang003/Pavise-Game?style=flat-square&labelColor=171a21&color=d6b451)](https://github.com/dulaiduwang003/Pavise-Game/releases/latest)
-[![GitHub downloads](https://img.shields.io/github/downloads/dulaiduwang003/Pavise-Game/total?style=flat-square&labelColor=171a21&color=d6b451)](https://github.com/dulaiduwang003/Pavise-Game/releases)
-[![GitHub stars](https://img.shields.io/github/stars/dulaiduwang003/Pavise-Game?style=flat-square&labelColor=171a21&color=d6b451)](https://github.com/dulaiduwang003/Pavise-Game)
-
-**[官网](https://pavise.club/) · [下载与更新](https://github.com/dulaiduwang003/Pavise-Game/releases/latest) · [使用教程](https://pavise.club/docs/) · [问题反馈](https://github.com/dulaiduwang003/Pavise-Game/issues)**
 
 </div>
 
