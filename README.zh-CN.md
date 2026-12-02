@@ -309,9 +309,4 @@ build.cmd -b prod
 
 [自愿打赏](https://pavise.club/support/) · [作者主页](https://github.com/dulaiduwang003)
 
-<p align="center">
-  <img src="docs/wechat.png" width="220" alt="作者微信打赏二维码">
-  <img src="docs/alipay.png" width="220" alt="作者支付宝打赏二维码">
-</p>
-
 项目使用 [GNU GPL v3](LICENSE)，分发与版权说明见 [NOTICE](NOTICE)。
