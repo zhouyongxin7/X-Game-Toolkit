@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace PaviseApp
+namespace XGameApp
 {
     internal static partial class Lang
     {
