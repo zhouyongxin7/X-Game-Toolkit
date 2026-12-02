@@ -1,0 +1,25 @@
+name: Regenerate native images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.15.2
+      - name: Regenerate native images
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\Build-Native.ps1
+      - name: Commit regenerated images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/Interop/NativeEtwImage.cs src/Interop/NativeCpuImage.cs
+          git diff --cached --quiet && echo "no changes" || git commit -m "XGame: regenerate native images from current sources — GPL-3.0"
+          git push
