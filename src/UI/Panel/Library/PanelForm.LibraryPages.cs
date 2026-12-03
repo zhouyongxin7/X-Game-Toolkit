@@ -898,6 +898,10 @@ namespace XGameToolkitApp
             {
                 gameMode.AutoAddFullscreen = !gameMode.AutoAddFullscreen;
                 swAutoAdd.Checked = gameMode.AutoAddFullscreen;
+                if (gameMode.AutoAddFullscreen)
+                {
+                    gameMode.ScanInstalledGamesNow();
+                }
             };
             libraryAutoSettings = new SettingsButton(Lang.T("v15.library.autoadd.settings"), Lang.T("autoignore.title"))
             {

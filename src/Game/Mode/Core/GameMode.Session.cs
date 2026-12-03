@@ -256,6 +256,58 @@ namespace XGameToolkitApp
             }
             return processedCount;
         }
+        private int installedScanRunning;
+        public void ScanInstalledGamesNow()
+        {
+            if (stopping || Interlocked.CompareExchange(ref installedScanRunning, 1, 0) != 0)
+            {
+                return;
+            }
+            Thread thread = new Thread((ThreadStart)delegate
+            {
+                try
+                {
+                    List<ScanHit> hits = GameScan.RunManifests(null);
+                    List<ScanHit> filtered = new List<ScanHit>();
+                    HashSet<string> ignored = new HashSet<string>(GetAutoAddIgnoredPaths(), StringComparer.OrdinalIgnoreCase);
+                    foreach (ScanHit hit in hits)
+                    {
+                        if (hit == null || string.IsNullOrEmpty(hit.Exe) || hit.NeedsChoice)
+                        {
+                            continue;
+                        }
+                        if (ignored.Contains(hit.Exe))
+                        {
+                            continue;
+                        }
+                        if (!GameSessionDetector.IsLibraryCandidate(hit.Name, hit.Exe, windowsPrefix))
+                        {
+                            continue;
+                        }
+                        filtered.Add(hit);
+                    }
+                    string lastError;
+                    int added = AddScannedGames(filtered, out lastError);
+                    if (added > 0)
+                    {
+                        Logger.Success(() => string.Format(Lang.T("scan.added"), added));
+                    }
+                    else
+                    {
+                        Logger.Log(() => "自动入库扫描完成，未发现新游戏。");
+                    }
+                }
+                catch
+                {
+                }
+                finally
+                {
+                    Volatile.Write(ref installedScanRunning, 0);
+                }
+            });
+            thread.IsBackground = true;
+            thread.Start();
+        }
         public void Start()
         {
             shutdownWritersStopped = false;
