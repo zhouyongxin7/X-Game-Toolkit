@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Build without starting XGame
+      - name: Build without starting X Game Toolkit
         shell: cmd
         run: build.cmd -b prod
       - name: Run isolated regression checks
