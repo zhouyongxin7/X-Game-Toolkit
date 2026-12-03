@@ -122,8 +122,6 @@ namespace XGameToolkitApp
                 card.Controls["aboutIdentityDivider" + index].SetBounds(pad, rowBottom, inner, Math.Max(1, Theme.S(1)));
                 top = Math.Max(top + Theme.S(38), rowBottom + Theme.S(6));
             }
-            top = LayoutAboutText(card, "aboutFree", pad, top + Theme.S(8), inner, Theme.S(22));
-            top = LayoutAboutText(card, "aboutRefund", pad, top + Theme.S(6), inner, Theme.S(20));
             top = LayoutAboutText(card, "aboutContact", pad, top + Theme.S(8), inner, Theme.S(20));
             return top + Theme.S(14);
         }
@@ -769,7 +767,7 @@ namespace XGameToolkitApp
             SettingsWorkspaceTile[] grid = {
                 SettingsTile(panel, "SettingsStartup"), SettingsTile(panel, "SettingsExitGrace"),
                 SettingsTile(panel, "SettingsAutoHide"), SettingsTile(panel, "SettingsLanguage"),
-                SettingsTile(panel, "SettingsUpdateOff"), SettingsTile(panel, "SettingsLogs"),
+                SettingsTile(panel, "SettingsLogs"),
                 SettingsTile(panel, "SettingsShader"), SettingsTile(panel, "SettingsReset")
             };
             SettingsWorkspaceTile aiTuning = SettingsTile(panel, "SettingsAiTuning");
@@ -790,11 +788,20 @@ namespace XGameToolkitApp
             {
                 if (twoColumns)
                 {
-                    int height = Math.Max(grid[i].MeasureHeight(column), grid[i + 1].MeasureHeight(width - column - gap));
-                    grid[i].SetBounds(0, top, column, height);
-                    grid[i + 1].SetBounds(column + gap, top, width - column - gap, height);
-                    top += height;
-                    i += 2;
+                    if (i + 1 < grid.Length)
+                    {
+                        int height = Math.Max(grid[i].MeasureHeight(column), grid[i + 1].MeasureHeight(width - column - gap));
+                        grid[i].SetBounds(0, top, column, height);
+                        grid[i + 1].SetBounds(column + gap, top, width - column - gap, height);
+                        top += height;
+                        i += 2;
+                    }
+                    else
+                    {
+                        grid[i].SetBounds(0, top, width, grid[i].MeasureHeight(width));
+                        top = grid[i].Bottom;
+                        i++;
+                    }
                 }
                 else
                 {

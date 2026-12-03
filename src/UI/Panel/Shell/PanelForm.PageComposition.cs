@@ -52,7 +52,7 @@ namespace XGameToolkitApp
             string[] textEntries = new string[3] { "about.author", "about.repo", "about.lic" };
             string[] textEntries2 = new string[3]
             {
-                PerformancePolicy.Text("永鑫 zhouyongxin777@gmail.com", "Zhou Yongxin zhouyongxin777@gmail.com"),
+                PerformancePolicy.Text("永鑫", "Zhou Yongxin"),
                 "github.com/zhouyongxin7/X-Game-Toolkit",
                 Lang.T("about.lic.value")
             };
@@ -70,12 +70,6 @@ namespace XGameToolkitApp
                     };
                 }
             }
-            Label freeLabel = CardLabel(roundPanel, Lang.T("about.free"), 20, 231, aboutPageValue3 - 40, 22, 9.5f, true, Theme.Green);
-            freeLabel.Name = "aboutFree";
-            freeLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            Label refundHint = CardLabel(roundPanel, Lang.T("about.refund.hint"), 20, 258, aboutPageValue3 - 40, 44, 7.8f, false, Theme.Fg);
-            refundHint.Name = "aboutRefund";
-            refundHint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Label label4 = CardLabel(roundPanel, Lang.T("about.contact.hint"), 20, 312, aboutPageValue3 - 40, 40, 7.8f, false, Theme.Dim);
             label4.Name = "aboutContact";
             label4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;

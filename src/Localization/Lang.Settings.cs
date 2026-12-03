@@ -60,7 +60,7 @@ namespace XGameToolkitApp
             messages.Add("theme.hint", new string[2] { "为各模式设置强调色；「默认」恢复内置配色。", "Set an accent color per mode; Default restores the built-in palette." });
             messages.Add("set.nvmax", new string[2] { "NVIDIA 电源模式 最高性能优先", "NVIDIA power mode: prefer maximum performance" });
             messages.Add("set.nvmax.n", new string[2] { "保持 GPU 高性能状态；功耗、温度上升，散热不足可能降频。", "Keeps the GPU in its high-performance state. Raises power and heat; weak cooling may throttle." });
-            messages.Add("site.entry", new string[3] { "访问官网", "Visit website", "公式サイト" });
+            messages.Add("site.entry", new string[3] { "访问GitHub", "Visit GitHub", "GitHub" });
             messages.Add("site.about.source", new string[3] { "官方网站", "OFFICIAL WEBSITE", "公式サイト" });
             messages.Add("set.nvrebar", new string[2] { "ReBAR 强制开启", "Force ReBAR on" });
             messages.Add("set.nvrebar.n", new string[2] { "强制 ReBAR。可能增帧、掉帧或花屏；需 BIOS 开启，逐游戏测试。", "Forces ReBAR. It may help, hurt, or glitch; BIOS support is required. Test per game." });
@@ -85,7 +85,7 @@ namespace XGameToolkitApp
             messages.Add("about.lic.value", new string[3] { "GPL-3.0-only ↗", "GPL-3.0-only ↗", "GPL-3.0-only ↗" });
             messages.Add("about.free", new string[3] { "永久免费", "Free forever", "永久無料" });
             messages.Add("about.refund.hint", new string[3] { "X Game Toolkit 永久免费。如您通过任何渠道付费购买本软件，请向卖家或交易平台申请退款。", "X Game Toolkit is free forever. If you paid for it through any channel, request a refund from the seller or purchase platform.", "X Game Toolkit は永久無料です。有料で購入された場合は、販売者または購入先のプラットフォームに返金を申請してください。" });
-            messages.Add("about.contact.hint", new string[2] { "Bug、建议和使用问题可在 GitHub 仓库反馈。", "Report bugs, suggestions, or usage issues on GitHub." });
+            messages.Add("about.contact.hint", new string[2] { "Bug、建议和使用问题，可在GitHub仓库反馈 或zhouyongxin777@gmail.com反馈", "Report bugs, suggestions, or usage issues in the GitHub repository or via zhouyongxin777@gmail.com." });
             messages.Add("set.amdalag", new string[2] { "AMD Anti-Lag 低延迟", "AMD Anti-Lag low latency" });
             messages.Add("set.rsr", new string[2] { "RSR 驱动级升格", "RSR driver-level upscaling" });
             messages.Add("set.rsr.n", new string[2] { "游戏内降低分辨率，由驱动放大回原生分辨率，以画质换帧率。1080p 屏幕模糊更明显；对局开启，退局恢复。", "Lower the in-game resolution for driver upscaling to native, trading image quality for FPS. Blur is more noticeable at 1080p. Enabled during play; restores at game end." });
