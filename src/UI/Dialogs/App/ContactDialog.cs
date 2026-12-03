@@ -153,7 +153,7 @@ namespace XGameToolkitApp
             label.Click += value;
             base.Controls.Add(close);
             int ctorValue3 = 334;
-            AddRow(BodyX, ctorValue3, BodyW, Lang.T("site.entry"), "github.com/zhouyongxin7/XGame", OpenAction("https://github.com/zhouyongxin7/XGame"), Lang.T("contact.open"));
+            AddRow(BodyX, ctorValue3, BodyW, Lang.T("site.entry"), "github.com/zhouyongxin7/X-Game-Toolkit", OpenAction("https://github.com/zhouyongxin7/X-Game-Toolkit"), Lang.T("contact.open"));
             Label label2 = new Label();
             label2.Text = Lang.T("contact.free.n");
             label2.ForeColor = Theme.Dim;

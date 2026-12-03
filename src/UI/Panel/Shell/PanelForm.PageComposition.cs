@@ -53,7 +53,7 @@ namespace XGameToolkitApp
             string[] textEntries2 = new string[3]
             {
                 PerformancePolicy.Text("永鑫 zhouyongxin777@gmail.com", "Zhou Yongxin zhouyongxin777@gmail.com"),
-                "github.com/zhouyongxin7/XGame",
+                "github.com/zhouyongxin7/X-Game-Toolkit",
                 Lang.T("about.lic.value")
             };
             for (int i = 0; i < 3; i++)
@@ -62,7 +62,7 @@ namespace XGameToolkitApp
                 Label label3 = AddAboutRow(roundPanel, i, Lang.T(textEntries[i]).ToUpperInvariant(), textEntries2[i], aboutPageValue6, aboutPageValue3, i == 1 || i == 2);
                 if (i == 1 || i == 2)
                 {
-                    string targetUrl = ((i == 1) ? "https://github.com/zhouyongxin7/XGame" : "https://github.com/zhouyongxin7/XGame/blob/main/LICENSE");
+                    string targetUrl = ((i == 1) ? "https://github.com/zhouyongxin7/X-Game-Toolkit" : "https://github.com/zhouyongxin7/X-Game-Toolkit/blob/main/LICENSE");
                     label3.Cursor = Cursors.Hand;
                     label3.Click += delegate
                     {
@@ -109,7 +109,7 @@ namespace XGameToolkitApp
             roundPanel3.Name = "aboutWebsite";
             roundPanel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             CardLabel(roundPanel3, Lang.Effective == Lang.Portuguese ? "X Game Toolkit // SITE OFICIAL" : "X Game Toolkit // OFFICIAL WEBSITE", 14, 6, remainingAboutPageValue4 - 68, 18, 7.3f, true, Theme.Faint).Name = "aboutWebsiteHeading";
-            AccentLabel(roundPanel3, "github.com/zhouyongxin7/XGame", 14, 25, remainingAboutPageValue4 - 68, 25, 10f, true).Name = "aboutWebsiteAddress";
+            AccentLabel(roundPanel3, "github.com/zhouyongxin7/X-Game-Toolkit", 14, 25, remainingAboutPageValue4 - 68, 25, 10f, true).Name = "aboutWebsiteAddress";
             RoundPanel roundPanel4 = MakeConsolePanel(roundPanel2, 20, 218, remainingAboutPageValue4 - 40, 60, false);
             roundPanel4.Name = "aboutPrivacy";
             roundPanel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -666,7 +666,7 @@ namespace XGameToolkitApp
             };
             headerWebsite.Click += delegate
             {
-                OpenExternal("https://github.com/zhouyongxin7/XGame");
+                OpenExternal("https://github.com/zhouyongxin7/X-Game-Toolkit");
             };
         }
         private void BuildNavigation()
