@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class DisplayAwake
     {
@@ -79,7 +79,7 @@ namespace XGameApp
 
         private static uint ChangeExecutionState(uint flags)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ExecutionStateForTest == null)
                 throw new System.InvalidOperationException("DisplayAwake requires an injected execution-state test double.");
             return ExecutionStateForTest(flags);
@@ -87,7 +87,7 @@ namespace XGameApp
             return SetThreadExecutionState(flags);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static System.Func<uint, uint> ExecutionStateForTest;
         internal static void ResetForTest()
         {

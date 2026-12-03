@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class QuantumTweak
     {
@@ -6,7 +6,7 @@ namespace XGameApp
 
         public const int BoostMaximum = 2;
 
-        public static bool RepairedByXGame
+        public static bool RepairedByXGameToolkit
         {
             get
             {

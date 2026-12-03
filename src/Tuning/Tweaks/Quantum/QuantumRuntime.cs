@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum QuantumRuntimeState { Applied, Unavailable, Failed, Uncertain }
 
@@ -29,7 +29,7 @@ namespace XGameApp
         private const int NotAllAssigned = 0x106;
         private static readonly object gate = new object();
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<uint, QuantumRuntimeResult> DirectForTest, SystemTaskForTest;
         internal static Func<bool> SupportedForTest;
 #endif
@@ -48,7 +48,7 @@ namespace XGameApp
                 try
                 {
                     bool supported;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     supported = SupportedForTest != null && SupportedForTest();
 #else
                     supported = Environment.Is64BitOperatingSystem && Native.OsBuild() >= 19041;
@@ -56,7 +56,7 @@ namespace XGameApp
                     if (!supported) return new QuantumRuntimeResult(QuantumRuntimeState.Unavailable, 0, "Online quantum update is unavailable on this platform");
                     uint value = raw & 63u;
                     QuantumRuntimeResult direct;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (DirectForTest == null) return new QuantumRuntimeResult(QuantumRuntimeState.Unavailable, 0, "Native updates are disabled in self-tests");
                     direct = DirectForTest(value);
 #else
@@ -66,7 +66,7 @@ namespace XGameApp
 #endif
                     if (direct == null) return new QuantumRuntimeResult(QuantumRuntimeState.Failed, 0, "Online quantum update returned no result");
                     if (direct.Applied || direct.Status != PrivilegeNotHeld && direct.Status != AccessDenied && direct.Status != NotAllAssigned) return direct;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     return SystemTaskForTest == null
                         ? new QuantumRuntimeResult(QuantumRuntimeState.Unavailable, direct.Status, "SYSTEM helper is disabled in self-tests")
                         : SystemTaskForTest(value) ?? new QuantumRuntimeResult(QuantumRuntimeState.Failed, 0, "SYSTEM helper returned no result", true);

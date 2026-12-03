@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 原值快照不等于写入归属 P 为写前意图 A 为调用已成功 S 为已让出或已恢复
     internal sealed class GpuPriorityLease

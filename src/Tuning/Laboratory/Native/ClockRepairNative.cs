@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Management;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class ClockRepairSnapshot
     {

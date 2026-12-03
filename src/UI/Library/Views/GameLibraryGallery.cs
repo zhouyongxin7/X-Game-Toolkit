@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GameLibraryGallery : Panel
     {
@@ -896,7 +896,7 @@ namespace XGameApp
             {
                 return "GOG";
             }
-            if (Contains(source, "xboxgames") || Contains(source, "windowsapps"))
+            if (Contains(source, "xboxgametoolkits") || Contains(source, "windowsapps"))
             {
                 return "Xbox";
             }

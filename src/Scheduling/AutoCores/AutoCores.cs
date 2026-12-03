@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class AutoCores
     {
@@ -35,7 +35,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static bool? SupportedForTest;
         internal static Func<ulong> AllocatedForTest;
 #endif
@@ -43,7 +43,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (SupportedForTest.HasValue) return SupportedForTest.Value;
 #endif
                 if (IntPtr.Size == 8 && Native.OsBuild() >= 19041)
@@ -105,7 +105,7 @@ namespace XGameApp
 
         internal static ulong LiveAllocated()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (AllocatedForTest != null) return AllocatedForTest();
 #endif
             try

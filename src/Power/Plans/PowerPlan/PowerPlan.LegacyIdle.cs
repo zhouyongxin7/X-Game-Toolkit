@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class PowerPlan
     {
@@ -180,7 +180,7 @@ namespace XGameApp
                     result = false;
                 }
             }
-#if !XGAME_SELFTEST && !XGAME_PERFLAB
+#if !XGAMETOOLKIT_SELFTEST && !XGAMETOOLKIT_PERFLAB
             Guid? guid = Current();
             if (!guid.HasValue || (guid.Value == scheme && !Set(scheme)))
             {
@@ -205,7 +205,7 @@ namespace XGameApp
             {
                 return true;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ExtremeWriteIndexForTest == null) throw new InvalidOperationException("Unmocked extreme power write");
             if (!ExtremeWriteIndexForTest(scheme, setting, ac, original))
 #else
@@ -219,7 +219,7 @@ namespace XGameApp
 
         private static uint? ReadExtremeIndex(Guid scheme, Guid setting, bool ac)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ExtremeReadIndexForTest == null) throw new InvalidOperationException("Unmocked extreme power read");
             return ExtremeReadIndexForTest(scheme, setting, ac);
 #else
@@ -232,7 +232,7 @@ namespace XGameApp
 #endif
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         // 旧版空闲策略收据恢复时读写的电源索引 自检构建里只认替身 没注入就当场拒绝
         internal static Func<Guid, Guid, bool, uint?> ExtremeReadIndexForTest = null;
         internal static Func<Guid, Guid, bool, uint, bool> ExtremeWriteIndexForTest = null;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class PrivacyControl
     {
@@ -27,7 +27,7 @@ namespace XGameApp
         private static bool retiredRecoveryClean;
 
         private static string activeAction;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<WaitCallback, bool> QueueForTest;
         internal static Func<string> BootForTest;
         internal static void ResetForTest()
@@ -102,7 +102,7 @@ namespace XGameApp
             {
                 if (backend == null)
                 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     throw new InvalidOperationException("Unmocked privacy backend");
 #endif
                     backend = new PrivacyNativeBackend();
@@ -243,7 +243,7 @@ namespace XGameApp
             bool queueSucceeded = false;
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (QueueForTest != null) queueSucceeded = QueueForTest(work);
                 else
 #endif
@@ -321,7 +321,7 @@ namespace XGameApp
 
         private static string CurrentBoot()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BootForTest == null) throw new InvalidOperationException("Unmocked privacy boot identity");
             return BootForTest();
 #endif

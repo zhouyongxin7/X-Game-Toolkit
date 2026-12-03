@@ -5,7 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class ContactDialog : Form
     {
@@ -362,7 +362,7 @@ namespace XGameApp
             }
             using (SolidBrush brush3 = new SolidBrush(Theme.Fg))
             {
-                graphics.DrawString("XGAME", Theme.UI(15f, true), brush3, Theme.S(42), Theme.S(112));
+                graphics.DrawString("X Game Toolkit", Theme.UI(15f, true), brush3, Theme.S(42), Theme.S(112));
             }
             using (SolidBrush brush4 = new SolidBrush(Theme.Faint))
             {
@@ -383,7 +383,7 @@ namespace XGameApp
             }
             using (SolidBrush brush7 = new SolidBrush(Theme.Faint))
             {
-                graphics.DrawString("XGAME  //  CONTACT", Theme.Mono(6.75f), brush7, Theme.S(218), Theme.S(22));
+                graphics.DrawString("X Game Toolkit  //  CONTACT", Theme.Mono(6.75f), brush7, Theme.S(218), Theme.S(22));
             }
             using (SolidBrush brush8 = new SolidBrush(Theme.Fg))
             {

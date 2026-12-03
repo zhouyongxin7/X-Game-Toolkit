@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 只合并诊断输出 不参与调度状态 写入资格 失败预算或恢复判定
     internal sealed class SchedulingDiagnosticLog

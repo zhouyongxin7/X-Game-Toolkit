@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class PolicyResolver
     {
@@ -48,7 +48,7 @@ namespace XGameApp
 
         [ThreadStatic]
         private static PreferenceReadScope preferenceReads;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Action<string> RawReadForTest;
 #endif
 
@@ -168,7 +168,7 @@ namespace XGameApp
 
         private static string ReadRawGlobalValue(string key)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RawReadForTest != null) RawReadForTest(key);
 #endif
             if (key == "GmThreadBoostStrategyV1")

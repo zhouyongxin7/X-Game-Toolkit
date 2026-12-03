@@ -1,7 +1,7 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GameTuningIcons
     {

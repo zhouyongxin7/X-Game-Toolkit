@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class FsoTweak
     {
@@ -18,7 +18,7 @@ namespace XGameApp
 
         private static readonly object sync = new object();
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<string, string> ReadLayerForTest;
         internal static Action<string, string> WriteLayerForTest;
         internal static Func<string, bool> SaveTrackedForTest;
@@ -88,7 +88,7 @@ namespace XGameApp
                 list.Add(exePath);
             }
             string joinResult = string.Join(ListSep.ToString(), list.ToArray());
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (SaveTrackedForTest != null)
             {
                 string confirmedForTest;
@@ -118,7 +118,7 @@ namespace XGameApp
 
         private static string ReadLayer(string exePath)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ReadLayerForTest != null) return ReadLayerForTest(exePath);
             throw new InvalidOperationException("Missing in-memory FSO reader");
 #endif
@@ -135,7 +135,7 @@ namespace XGameApp
 
         private static void WriteLayer(string exePath, string value)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WriteLayerForTest != null) { WriteLayerForTest(exePath, value); return; }
             throw new InvalidOperationException("Missing in-memory FSO writer");
 #endif

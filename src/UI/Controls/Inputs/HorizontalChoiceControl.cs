@@ -1,7 +1,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 横向单选控件共用的交互 悬停高亮渐变 左键选中 左右方向键切换
     // 子类提供命中测试 选中动作 选项数和当前选项

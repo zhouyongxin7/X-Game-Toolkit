@@ -6,7 +6,7 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class AutoIgnoreDialog : Form
     {
@@ -536,13 +536,13 @@ namespace XGameApp
             LayoutContent();
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Action<Action> WorkQueueForTest;
         internal Action<Action> PostForTest;
 #endif
         private void QueueWork(Action action)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WorkQueueForTest != null) { WorkQueueForTest(action); return; }
 #endif
             if (!ThreadPool.QueueUserWorkItem(delegate
@@ -556,7 +556,7 @@ namespace XGameApp
 
         private void PostResult(Action action)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PostForTest != null) { PostForTest(action); return; }
 #endif
             BeginInvoke((MethodInvoker)delegate

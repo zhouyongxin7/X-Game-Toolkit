@@ -4,7 +4,7 @@ using System.IO;
 using System.Management;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class ProcNotify
     {
@@ -209,7 +209,7 @@ namespace XGameApp
                 {
                     return;
                 }
-                etw = new EtwProcessWatcher("XGame.ProcWatch");
+                etw = new EtwProcessWatcher("XGameToolkit.ProcWatch");
                 etw.ProcessStarted += OnFastProcessStart;
                 if (etw.Start())
                 {

@@ -6,7 +6,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Xml;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class ProcessorPowerPlatform
     {

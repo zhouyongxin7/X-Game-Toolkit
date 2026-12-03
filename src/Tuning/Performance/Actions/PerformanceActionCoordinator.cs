@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class PerformanceActionCoordinator
     {
@@ -66,14 +66,14 @@ namespace XGameApp
         private bool defenderWasRunning;
 
         private long nextCheck;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<long> ClockForTest;
         internal bool DrainForTest(int timeout) { return drained.WaitOne(timeout); }
 #endif
 
         private long Now()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ClockForTest != null) return ClockForTest();
 #endif
             return DateTime.UtcNow.Ticks;

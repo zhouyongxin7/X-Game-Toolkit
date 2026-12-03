@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 核心隔离引擎在本进程运行 每两秒核验一次 核验失败立即恢复
     // 恢复未结清时引擎和句柄留在客户端 下次 Stop 在同一份有限预算内继续

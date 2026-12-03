@@ -14,7 +14,7 @@ using System.Threading;
 using System.Xml;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class PrivacyNativeBackend : IPrivacyBackend, IPrivacyRecoveryBackend
     {
@@ -53,7 +53,7 @@ namespace XGameApp
             return "reg|" + hive + "|" + path + "|" + name;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<PrivacyPlatform> PlatformForTest;
         internal static Func<string> MachineForTest, UserForTest;
         internal static Func<string, string> RegistryReadForTest;
@@ -65,7 +65,7 @@ namespace XGameApp
 #endif
         private static string CurrentMachine()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (MachineForTest == null) throw new InvalidOperationException("Unmocked privacy machine identity");
             string machineValueForTest = MachineForTest();
             Guid machineForTest;
@@ -90,7 +90,7 @@ namespace XGameApp
 
         private static string CurrentUser()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (UserForTest == null) throw new InvalidOperationException("Unmocked privacy user identity");
             string userValueForTest = UserForTest();
             if (string.IsNullOrEmpty(userValueForTest) || !Regex.IsMatch(userValueForTest, "\\AS-1-(?:\\d+-){1,14}\\d+\\z", RegexOptions.CultureInvariant))
@@ -211,7 +211,7 @@ namespace XGameApp
 
         private static PrivacyPlatform Platform()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PlatformForTest == null) throw new InvalidOperationException("Unmocked privacy platform");
             PrivacyPlatform mock = PlatformForTest();
             if (mock == null) throw new InvalidOperationException("Unknown privacy platform");
@@ -242,7 +242,7 @@ namespace XGameApp
 
         private static bool OrganizationManaged()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             throw new InvalidOperationException("Unmocked organization policy");
 #endif
             IntPtr buffer = IntPtr.Zero;
@@ -485,7 +485,7 @@ namespace XGameApp
 
         private static string RegistryRead(string target)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RegistryReadForTest == null) throw new InvalidOperationException("Unmocked privacy registry read");
             string mock = RegistryReadForTest(target);
             if (mock == null) throw new InvalidOperationException("Unknown privacy registry value");
@@ -511,7 +511,7 @@ namespace XGameApp
         {
             RegistryValueKind kind;
             object unpackRegistryResult = UnpackRegistry(text, out kind);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RegistryWriteForTest == null) throw new InvalidOperationException("Unmocked privacy registry write");
             return RegistryWriteForTest(target, text);
 #endif
@@ -606,7 +606,7 @@ namespace XGameApp
         private static string ServiceRead(string name)
         {
             ValidateServiceName(name);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ServiceReadForTest == null) throw new InvalidOperationException("Unmocked privacy service read");
             string serviceValueForTest = ServiceReadForTest(name);
             if (serviceValueForTest == null) throw new InvalidOperationException("Unknown service state");
@@ -627,7 +627,7 @@ namespace XGameApp
         private static string ServiceStartRead(string name)
         {
             ValidateServiceName(name);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ServiceReadForTest == null) throw new InvalidOperationException("Unmocked privacy service startup read");
             string startValueForTest = ServiceReadForTest(name + ".Start");
             if (startValueForTest == null) throw new InvalidOperationException("Unknown service state");
@@ -658,7 +658,7 @@ namespace XGameApp
             {
                 return true;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ServiceWriteForTest == null) throw new InvalidOperationException("Unmocked privacy service startup write");
             return ServiceWriteForTest(name + ".Start", desired);
 #endif
@@ -711,7 +711,7 @@ namespace XGameApp
             {
                 return true;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ServiceWriteForTest == null) throw new InvalidOperationException("Unmocked privacy service write");
             return ServiceWriteForTest(name, desired);
 #endif
@@ -893,7 +893,7 @@ namespace XGameApp
 
         private static string TaskRead(string path)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (TaskReadForTest == null) throw new InvalidOperationException("Unmocked privacy task read");
             string taskValueForTest = TaskReadForTest(path);
             if (taskValueForTest == null) throw new InvalidOperationException("Unknown scheduled task");
@@ -940,7 +940,7 @@ namespace XGameApp
             {
                 return false;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (TaskWriteForTest == null) throw new InvalidOperationException("Unmocked privacy task write");
             return TaskWriteForTest(path, value);
 #endif

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 计时器节拍已下线 这里只剩按旧版留下的快照把启动配置还原
     internal static class TimerTickTweak
     {
-        private const string OnKey = "TimerTickByXGame";
+        private const string OnKey = "TimerTickByXGameToolkit";
 
         private const string SnapKey = "PrevTimerTick";
 
@@ -29,11 +29,11 @@ namespace XGameApp
             "όχι", "לא"
         };
 
-        public static bool EnabledByXGame
+        public static bool EnabledByXGameToolkit
         {
             get
             {
-                return Settings.Load("TimerTickByXGame", false);
+                return Settings.Load("TimerTickByXGameToolkit", false);
             }
         }
 
@@ -41,7 +41,7 @@ namespace XGameApp
         {
             get
             {
-                if (!EnabledByXGame)
+                if (!EnabledByXGameToolkit)
                 {
                     return Settings.LoadStr("PrevTimerTick", "").Length > 0;
                 }
@@ -49,7 +49,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal delegate string BcdCall(string args, out int code);
         // 自检构建里 bcdedit 调用整个交给替身 没注入就当场拒绝
         internal static BcdCall BcdForTest = null;
@@ -58,8 +58,8 @@ namespace XGameApp
 #endif
         private static string Bcd(string args, out int code)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
+#if XGAMETOOLKIT_SELFTEST
             if (BcdForTest == null) throw new InvalidOperationException("Unmocked bcdedit call");
             if (BcdForTest != null) return BcdForTest(args, out code);
             return StartBcd(args, out code);
@@ -71,7 +71,7 @@ namespace XGameApp
             return VbsTweak.RunBcd(args, out code);
 #endif
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static string StartBcd(string args, out int code)
         {
             if (BcdStartForTest == null) throw new InvalidOperationException("Selftest builds cannot start bcdedit.exe");
@@ -81,7 +81,7 @@ namespace XGameApp
 
         internal static string[] ParseValues(string enumText)
         {
-            string[] textEntries = new string[3] { "__xgame_absent__", "__xgame_absent__", "__xgame_absent__" };
+            string[] textEntries = new string[3] { "__xgametoolkit_absent__", "__xgametoolkit_absent__", "__xgametoolkit_absent__" };
             if (string.IsNullOrEmpty(enumText))
             {
                 return textEntries;
@@ -95,7 +95,7 @@ namespace XGameApp
                     if (entryTextTrimmed.StartsWith(Names[j], StringComparison.OrdinalIgnoreCase))
                     {
                         string substringTrimmed = entryTextTrimmed.Substring(Names[j].Length).Trim();
-                        if (substringTrimmed.Length != 0 && textEntries[j] == "__xgame_absent__")
+                        if (substringTrimmed.Length != 0 && textEntries[j] == "__xgametoolkit_absent__")
                         {
                             textEntries[j] = Normalize(substringTrimmed);
                         }
@@ -107,9 +107,9 @@ namespace XGameApp
 
         internal static string Normalize(string s)
         {
-            if (string.IsNullOrEmpty(s) || s == "__xgame_absent__")
+            if (string.IsNullOrEmpty(s) || s == "__xgametoolkit_absent__")
             {
-                return "__xgame_absent__";
+                return "__xgametoolkit_absent__";
             }
             string toLowerInvariantResult = s.Trim().ToLowerInvariant();
             if (YesTokens.Contains(toLowerInvariantResult))
@@ -148,7 +148,7 @@ namespace XGameApp
                     Logger.Info(() => Lang.T("log.timerticktweak.6"));
                     return false;
                 }
-                if (!Settings.Save("TimerTickByXGame", false) || !Settings.SaveStr("PrevTimerTick", ""))
+                if (!Settings.Save("TimerTickByXGameToolkit", false) || !Settings.SaveStr("PrevTimerTick", ""))
                 {
                     return false;
                 }
@@ -174,15 +174,15 @@ namespace XGameApp
             bool result = true;
             for (int i = 0; i < Names.Length; i++)
             {
-                string message = ((prevTimerTickValueParts != null && i < prevTimerTickValueParts.Length) ? prevTimerTickValueParts[i] : "__xgame_absent__");
+                string message = ((prevTimerTickValueParts != null && i < prevTimerTickValueParts.Length) ? prevTimerTickValueParts[i] : "__xgametoolkit_absent__");
                 if (values[i] != Targets[i])
                 {
                     continue;
                 }
                 int code = 0;
-                if (message == "__xgame_absent__")
+                if (message == "__xgametoolkit_absent__")
                 {
-                    if (values[i] != "__xgame_absent__")
+                    if (values[i] != "__xgametoolkit_absent__")
                     {
                         Bcd("/deletevalue {current} " + Names[i], out code);
                     }

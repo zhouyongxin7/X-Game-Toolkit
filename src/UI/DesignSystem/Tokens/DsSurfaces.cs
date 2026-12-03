@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class DsSurfaces
     {
@@ -33,7 +33,7 @@ namespace XGameApp
             result.BusReach = ((!navigation) ? new int[3] { 92, 146, 92 } : new int[4] { 56, 82, 56, 82 });
             result.CornerCut = (navigation ? 28 : 42);
             result.CornerReach = (navigation ? 66 : 104);
-            result.Code = (navigation ? "" : "XGAME // CONTROL SURFACE");
+            result.Code = (navigation ? "" : "X Game Toolkit // CONTROL SURFACE");
             result.CodeRight = (navigation ? 142 : 220);
             result.CodeWidth = (navigation ? 116 : 192);
             result.CodeMinHeight = ((!navigation) ? 120 : 0);

@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Management;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum LaboratoryEppDeviceKind { Checking, Unknown, Laptop, Desktop }
     internal sealed class LaboratoryEppAvailability
@@ -57,7 +57,7 @@ namespace XGameApp
         private static readonly ChassisCache chassis = new ChassisCache(ReadChassisTypes, Stopwatch.GetTimestamp);
         private static int started;
         private static int deviceKind = (int)LaboratoryEppDeviceKind.Checking;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<LaboratoryEppAvailability> ReadForTest;
 #endif
         private static LaboratoryEppDeviceKind Device
@@ -80,7 +80,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (ReadForTest != null) return ReadForTest();
 #endif
                 return Evaluate(Device, Native.HasSystemBattery(), Native.ConfirmedAcPower());

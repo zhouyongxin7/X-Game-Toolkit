@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class RenderLane
     {
@@ -164,7 +164,7 @@ namespace XGameApp
                     Work(pid, creation, gameName, gen);
                 });
                 thread.IsBackground = true;
-                thread.Name = "XGame.RenderLane";
+                thread.Name = "XGameToolkit.RenderLane";
                 thread.Priority = ThreadPriority.BelowNormal;
             }
             try { thread.Start(); }
@@ -190,7 +190,7 @@ namespace XGameApp
 
         private static bool WaitAlive(int ms, int gen)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WaitForTest != null) return GenAlive(gen) && WaitForTest(ms, gen) && GenAlive(gen);
 #endif
             int waitAliveValue = 0;
@@ -378,7 +378,7 @@ namespace XGameApp
 
         private static PinOutcome TryPin(int pid, long creation, Candidate best, string gameName, int gen, bool logThis, Action<string> recordPinFault = null)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PinCandidateForTest != null)
                 lock (ThreadPriorityReservation.Gate)
                     return RunPinMutation(gen, () => PinCandidateForTest(pid, creation, best, gen));
@@ -845,7 +845,7 @@ namespace XGameApp
             {
                 return RestoreResult.Failed;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RestoreThreadForTest != null)
                 return RestoreThreadForTest(pid, creation, tid, original) ? RestoreResult.Restored : RestoreResult.Failed;
 #endif
@@ -1051,7 +1051,7 @@ namespace XGameApp
 
         internal static bool TryIdentifyProcess(int pid, long creation, int watchTid, out Candidate best, out double watchShare)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (SampleForTest != null)
             {
                 SampleResult result = SampleForTest(pid, creation, watchTid);
@@ -1230,7 +1230,7 @@ namespace XGameApp
             return Lang.T("log.renderlane.sample." + message) + " PID " + pid + ((status.NativeError == 0) ? "" : (" Win32=" + status.NativeError));
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal struct SampleResult
         {
             public bool Success;

@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Security.Cryptography;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class ManagedPowerPresetValue
     {
@@ -26,7 +26,7 @@ namespace XGameApp
     internal sealed partial class ManagedPowerPreset
     {
         internal static readonly Guid SubNone = new Guid("fea3413e-7e05-4911-9a71-700331f1c294");
-        internal const string ResourcePrefix = "XGame.PowerPlans.";
+        internal const string ResourcePrefix = "XGameToolkit.PowerPlans.";
         internal readonly string Id, DisplayName, ResourceFile, Hash;
         internal string SourceName { get { return DisplayName; } }
         internal string SourceSha256 { get { return Hash; } }

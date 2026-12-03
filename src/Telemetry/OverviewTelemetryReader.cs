@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class OverviewTelemetryReader : IDisposable
     {

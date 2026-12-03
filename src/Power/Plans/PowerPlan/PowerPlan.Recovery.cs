@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class PowerPlan
     {
@@ -218,7 +218,7 @@ namespace XGameApp
 
         private static Guid? RestoreCurrentPlan()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             return RestoreCurrentPlanForTest == null ? null : RestoreCurrentPlanForTest();
 #endif
             return Current();
@@ -226,13 +226,13 @@ namespace XGameApp
 
         private static bool RestoreSetPlan(Guid scheme)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             return RestoreSetPlanForTest != null && RestoreSetPlanForTest(scheme);
 #endif
             return Set(scheme);
         }
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal static Func<Guid?> RestoreCurrentPlanForTest;
         internal static Func<Guid, bool> RestoreSetPlanForTest;
         // 恢复时识别本方计划 核对计划还在不在 清理残留托管计划 自检构建里都只认替身
@@ -259,14 +259,14 @@ namespace XGameApp
         }
 #endif
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Guid BalancedGuid { get { return Balanced; } }
 #endif
 
         private static bool? RestorePlanIsOwned(Guid scheme)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
+#if XGAMETOOLKIT_SELFTEST
             if (RestorePlanIsOwnedForTest == null) throw new InvalidOperationException("Unmocked power plan ownership read");
 #endif
             return RestorePlanIsOwnedForTest == null ? null : RestorePlanIsOwnedForTest(scheme);
@@ -277,8 +277,8 @@ namespace XGameApp
 
         private static bool? RestorePlanIsUsable(Guid scheme)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
+#if XGAMETOOLKIT_SELFTEST
             if (RestorePlanIsUsableForTest == null) throw new InvalidOperationException("Unmocked power plan enumeration");
 #endif
             return RestorePlanIsUsableForTest == null ? null : RestorePlanIsUsableForTest(scheme);
@@ -313,8 +313,8 @@ namespace XGameApp
 
         private static bool RestoreOrphanManagedPlan()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
+#if XGAMETOOLKIT_SELFTEST
             if (RestoreOrphanManagedPlanForTest == null) throw new InvalidOperationException("Unmocked orphan managed plan recovery");
 #endif
             return RestoreOrphanManagedPlanForTest != null && RestoreOrphanManagedPlanForTest();
@@ -325,7 +325,7 @@ namespace XGameApp
 
         private static string RestorePlanLabel(Guid scheme)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             return scheme.ToString("D");
 #else
             return PlanLabel(scheme);

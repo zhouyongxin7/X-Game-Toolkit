@@ -4,11 +4,11 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SpiOwnerRecord
     {
-        private const string Schema = "xgame-shared-spi-owner-1";
+        private const string Schema = "xgametoolkit-shared-spi-owner-1";
 
         internal readonly string UserSid;
 
@@ -49,7 +49,7 @@ namespace XGameApp
         internal byte[] Bytes()
         {
             SpiOwnerIdentity spiOwnerIdentity = ((Owner == null) ? null : Owner.Identity);
-            string s = "xgame-shared-spi-owner-1\nuser_sid\t" + UserSid + "\ngeneration\t" + Generation.ToString(CultureInfo.InvariantCulture) + "\nphase\t" + Phase.ToString() + "\nkind\t" + ((spiOwnerIdentity == null) ? "none" : spiOwnerIdentity.Kind.ToString()) + "\nowner_nonce\t" + ((spiOwnerIdentity == null) ? "" : spiOwnerIdentity.OwnerNonce) + "\ntoken\t" + ((Owner == null) ? "" : Owner.Token) + "\nroot64\t\nrun\t\ntrial\t\nreceipt64\t\narming\t\nclosure\t" + ClosureDigest + "\n";
+            string s = "xgametoolkit-shared-spi-owner-1\nuser_sid\t" + UserSid + "\ngeneration\t" + Generation.ToString(CultureInfo.InvariantCulture) + "\nphase\t" + Phase.ToString() + "\nkind\t" + ((spiOwnerIdentity == null) ? "none" : spiOwnerIdentity.Kind.ToString()) + "\nowner_nonce\t" + ((spiOwnerIdentity == null) ? "" : spiOwnerIdentity.OwnerNonce) + "\ntoken\t" + ((Owner == null) ? "" : Owner.Token) + "\nroot64\t\nrun\t\ntrial\t\nreceipt64\t\narming\t\nclosure\t" + ClosureDigest + "\n";
             return new UTF8Encoding(false, true).GetBytes(s);
         }
 
@@ -65,7 +65,7 @@ namespace XGameApp
                 "user_sid", "generation", "phase", "kind", "owner_nonce", "token", "root64", "run", "trial", "receipt64",
                 "arming", "closure"
             };
-            if (getStringParts.Length != textEntries.Length + 2 || getStringParts[0] != "xgame-shared-spi-owner-1" || getStringParts[getStringParts.Length - 1] != "")
+            if (getStringParts.Length != textEntries.Length + 2 || getStringParts[0] != "xgametoolkit-shared-spi-owner-1" || getStringParts[getStringParts.Length - 1] != "")
             {
                 throw new InvalidDataException("Incomplete SPI owner link");
             }

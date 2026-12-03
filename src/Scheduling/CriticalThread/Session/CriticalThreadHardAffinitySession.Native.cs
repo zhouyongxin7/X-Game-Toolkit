@@ -4,12 +4,12 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class CriticalThreadHardAffinitySession
     {
-        // 接管上次 XGame 留下的回执 只允许恢复 不授权任何正向写入
-        // 原会话的锁随 XGame 退出释放 能拿到回执写锁就说明原所有者已经不在
+        // 接管上次 XGameToolkit 留下的回执 只允许恢复 不授权任何正向写入
+        // 原会话的锁随 XGameToolkit 退出释放 能拿到回执写锁就说明原所有者已经不在
         private sealed class HistoricalGate : IHardThreadGate
         {
             private sealed class NoUse : IDisposable
@@ -126,7 +126,7 @@ namespace XGameApp
 
             private readonly HardThreadTarget target;
 
-            // 接管上次留下的回执时只写回原值 写回不在守护登记 否则守护会在 XGame 退出时把线程改回绑定值
+            // 接管上次留下的回执时只写回原值 写回不在守护登记 否则守护会在 XGameToolkit 退出时把线程改回绑定值
             private readonly bool recoveryOnly;
 
             private IntPtr process;
@@ -263,7 +263,7 @@ namespace XGameApp
 
             private CriticalThreadHardAffinityNative(HardThreadTarget original, bool recoveryOnly)
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 throw new InvalidOperationException("native thread access forbidden in isolated checks");
 #endif
                 if (IntPtr.Size != 8)
@@ -328,7 +328,7 @@ namespace XGameApp
 
             public HardThreadMachine ReadMachine()
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 throw new InvalidOperationException("native machine reads forbidden in isolated checks");
 #endif
                 HardThreadMachine machine = ReadProcessScope();
@@ -524,7 +524,7 @@ namespace XGameApp
 
             public HardThreadObserved ReadThread(HardThreadIdentity thread)
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 throw new InvalidOperationException("native thread reads forbidden in isolated checks");
 #endif
                 return ReadThreadCore(thread, true);
@@ -614,7 +614,7 @@ namespace XGameApp
             {
                 previousGroup = 0;
                 previousMask = 0uL;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 throw new InvalidOperationException("native hard-affinity writes forbidden in isolated checks");
 #endif
                 if (target.AllowedMask == 0 || ProcessIdentity() != 0 || group != 0 || mask == 0 || GetActiveProcessorGroupCount() != 1)
@@ -626,7 +626,7 @@ namespace XGameApp
                 {
                     return false;
                 }
-                // 绑定写入前已在线程回执里落盘 XGame 中途退出后 游戏退出或 XGame 重启时按回执写回
+                // 绑定写入前已在线程回执里落盘 XGameToolkit 中途退出后 游戏退出或 XGameToolkit 重启时按回执写回
                 GroupAffinity groupAffinity = default(GroupAffinity);
                 groupAffinity.Mask = new UIntPtr(mask);
                 groupAffinity.Group = group;
@@ -643,7 +643,7 @@ namespace XGameApp
 
             public bool ReleaseUnowned(string[] retainedIdentities)
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 throw new InvalidOperationException("native handle pruning forbidden in isolated checks");
 #endif
                 HashSet<string> hashSet = new HashSet<string>(retainedIdentities, StringComparer.Ordinal);

@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 只接收会话请求 偏好及游戏适用条件由调用方负责
     internal static class LaboratoryGpu
@@ -91,7 +91,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_LAB_GPU_CHECKS
+#if XGAMETOOLKIT_LAB_GPU_CHECKS
                 if (NowForTest == null) throw new InvalidOperationException("Unmocked laboratory GPU clock");
                 return NowForTest();
 #else
@@ -101,7 +101,7 @@ namespace XGameApp
         }
         private static bool Load(string key, out string value)
         {
-#if XGAME_LAB_GPU_CHECKS
+#if XGAMETOOLKIT_LAB_GPU_CHECKS
             if (LoadForTest == null) throw new InvalidOperationException("Unmocked GPU receipt read");
             value = LoadForTest(key); return value != null;
 #else
@@ -110,7 +110,7 @@ namespace XGameApp
         }
         private static bool Save(string key, string value)
         {
-#if XGAME_LAB_GPU_CHECKS
+#if XGAMETOOLKIT_LAB_GPU_CHECKS
             if (SaveForTest == null) throw new InvalidOperationException("Unmocked GPU receipt write");
             if (!SaveForTest(key, value)) return false;
 #else
@@ -278,7 +278,7 @@ namespace XGameApp
         }
         private static bool Probe(string key, Sample wanted, out Sample sample, out string reason)
         {
-#if XGAME_LAB_GPU_CHECKS
+#if XGAMETOOLKIT_LAB_GPU_CHECKS
             if (ProbeForTest == null) throw new InvalidOperationException("Unmocked GPU probe");
             return ProbeForTest(key, wanted, out sample, out reason);
 #else
@@ -310,7 +310,7 @@ namespace XGameApp
         }
         private static bool Write(string key, Sample device, long value)
         {
-#if XGAME_LAB_GPU_CHECKS
+#if XGAMETOOLKIT_LAB_GPU_CHECKS
             if (WriteForTest == null) throw new InvalidOperationException("Unmocked GPU write");
             return WriteForTest(key, device, value);
 #else
@@ -320,7 +320,7 @@ namespace XGameApp
         }
         private static bool ResetNvClock(Sample device)
         {
-#if XGAME_LAB_GPU_CHECKS
+#if XGAMETOOLKIT_LAB_GPU_CHECKS
             if (ResetClockForTest == null) throw new InvalidOperationException("Unmocked GPU clock reset");
             return ResetClockForTest(device);
 #else
@@ -527,7 +527,7 @@ namespace XGameApp
                 finally { if (opened) try { Shutdown(); } catch { } }
             }
         }
-#if XGAME_LAB_GPU_CHECKS
+#if XGAMETOOLKIT_LAB_GPU_CHECKS
         internal delegate bool ProbeDelegate(string key, Sample wanted, out Sample sample, out string reason);
         internal static ProbeDelegate ProbeForTest;
         internal static Func<string, Sample, long, bool> WriteForTest;

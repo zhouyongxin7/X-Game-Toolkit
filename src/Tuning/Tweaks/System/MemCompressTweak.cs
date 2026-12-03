@@ -1,31 +1,31 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class MemCompressTweak
     {
-        private const string OnKey = "MemCompressOffByXGame";
+        private const string OnKey = "MemCompressOffByXGameToolkit";
 
         private const string SnapKey = "PrevMMAgent";
 
         private const string RepairKey = "PrevMemoryCompressionRepairV1";
 
-        internal const string UnavailableOutput = "XGAME_MMAGENT_UNAVAILABLE";
+        internal const string UnavailableOutput = "XGAMETOOLKIT_MMAGENT_UNAVAILABLE";
 
-        private const string ModuleScript = "try { Import-Module -Name ([IO.Path]::Combine($PSHOME, 'Modules', 'MMAgent', 'MMAgent.psd1')) -ErrorAction Stop -WarningAction SilentlyContinue | Out-Null } catch { Write-Output 'XGAME_MMAGENT_UNAVAILABLE'; exit 0 }\r\n";
+        private const string ModuleScript = "try { Import-Module -Name ([IO.Path]::Combine($PSHOME, 'Modules', 'MMAgent', 'MMAgent.psd1')) -ErrorAction Stop -WarningAction SilentlyContinue | Out-Null } catch { Write-Output 'XGAMETOOLKIT_MMAGENT_UNAVAILABLE'; exit 0 }\r\n";
 
-        internal const string QueryScript = ModuleScript + "$mmQuery = Get-Command -Name 'MMAgent\\Get-MMAgent' -ErrorAction SilentlyContinue;\r\nif ($null -eq $mmQuery) { Write-Output 'XGAME_MMAGENT_UNAVAILABLE'; exit 0 }\r\n$m = & $mmQuery -ErrorAction Stop;\r\nif ($m.MemoryCompression -isnot [bool] -or $m.PageCombining -isnot [bool]) { Write-Output 'XGAME_MMAGENT_UNAVAILABLE'; exit 0 }\r\nWrite-Output ($m.MemoryCompression.ToString() + ',' + $m.PageCombining.ToString())";
+        internal const string QueryScript = ModuleScript + "$mmQuery = Get-Command -Name 'MMAgent\\Get-MMAgent' -ErrorAction SilentlyContinue;\r\nif ($null -eq $mmQuery) { Write-Output 'XGAMETOOLKIT_MMAGENT_UNAVAILABLE'; exit 0 }\r\n$m = & $mmQuery -ErrorAction Stop;\r\nif ($m.MemoryCompression -isnot [bool] -or $m.PageCombining -isnot [bool]) { Write-Output 'XGAMETOOLKIT_MMAGENT_UNAVAILABLE'; exit 0 }\r\nWrite-Output ($m.MemoryCompression.ToString() + ',' + $m.PageCombining.ToString())";
 
         private static readonly object lk = new object();
 
         private static bool commandsUnavailable;
 
-        public static bool EnabledByXGame
+        public static bool EnabledByXGameToolkit
         {
             get
             {
-                return Settings.Load("MemCompressOffByXGame", false);
+                return Settings.Load("MemCompressOffByXGameToolkit", false);
             }
         }
 
@@ -33,7 +33,7 @@ namespace XGameApp
         {
             get
             {
-                if (!EnabledByXGame && Settings.LoadStr("PrevMMAgent", "").Length <= 0)
+                if (!EnabledByXGameToolkit && Settings.LoadStr("PrevMMAgent", "").Length <= 0)
                 {
                     return Settings.LoadStr(RepairKey, "").Length > 0;
                 }
@@ -151,7 +151,7 @@ namespace XGameApp
             {
                 return false;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ScriptForTest == null) throw new InvalidOperationException("MMAgent scripts require an injected test double.");
             if (!(ScriptForTest != null ? ScriptForTest(script, label, out output) : StartPowerShell(script, label, out output)))
 #else
@@ -160,7 +160,7 @@ namespace XGameApp
             {
                 return false;
             }
-            if (string.Equals((output ?? "").Trim(), "XGAME_MMAGENT_UNAVAILABLE", StringComparison.Ordinal))
+            if (string.Equals((output ?? "").Trim(), "XGAMETOOLKIT_MMAGENT_UNAVAILABLE", StringComparison.Ordinal))
             {
                 commandsUnavailable = true;
                 return false;
@@ -168,7 +168,7 @@ namespace XGameApp
             return true;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal delegate bool ScriptOverride(string script, string label, out string output);
         // 自检构建里 MMAgent 脚本整个交给替身 没注入就当场拒绝
         internal static ScriptOverride ScriptForTest = null;
@@ -190,7 +190,7 @@ namespace XGameApp
                 throw new ArgumentException("Unexpected MMAgent command");
             }
             string substringResult = ((matchIndex < 0) ? "" : command.Substring(matchIndex));
-            string script = ModuleScript + "$mmCommand = Get-Command -Name 'MMAgent\\" + commandSnapshot + "' -ErrorAction SilentlyContinue;\r\nif ($null -eq $mmCommand) { Write-Output 'XGAME_MMAGENT_UNAVAILABLE'; exit 0 }\r\n& $mmCommand" + substringResult + " -ErrorAction Stop";
+            string script = ModuleScript + "$mmCommand = Get-Command -Name 'MMAgent\\" + commandSnapshot + "' -ErrorAction SilentlyContinue;\r\nif ($null -eq $mmCommand) { Write-Output 'XGAMETOOLKIT_MMAGENT_UNAVAILABLE'; exit 0 }\r\n& $mmCommand" + substringResult + " -ErrorAction Stop";
             return ExecuteCapabilityScript(script, label, out output);
         }
 
@@ -309,10 +309,10 @@ namespace XGameApp
 
         private static bool ClearOwnership()
         {
-            bool memCompressOffByXGameEnabled = Settings.Save("MemCompressOffByXGame", false);
+            bool memCompressOffByXGameToolkitEnabled = Settings.Save("MemCompressOffByXGameToolkit", false);
             bool prevMMAgentEnabled = Settings.SaveStr("PrevMMAgent", "");
             string value;
-            if (memCompressOffByXGameEnabled && prevMMAgentEnabled && !Settings.Load("MemCompressOffByXGame", true) && Settings.TryLoadStr("PrevMMAgent", out value))
+            if (memCompressOffByXGameToolkitEnabled && prevMMAgentEnabled && !Settings.Load("MemCompressOffByXGameToolkit", true) && Settings.TryLoadStr("PrevMMAgent", out value))
             {
                 return value.Length == 0;
             }

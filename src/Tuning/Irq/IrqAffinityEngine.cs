@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class IrqAffinityEngine
     {
@@ -25,7 +25,7 @@ namespace XGameApp
 
         internal IrqWriteResult LastResult = new IrqWriteResult();
 
-        public bool EnabledByXGame
+        public bool EnabledByXGameToolkit
         {
             get
             {
@@ -37,7 +37,7 @@ namespace XGameApp
         {
             get
             {
-                if (!EnabledByXGame)
+                if (!EnabledByXGameToolkit)
                 {
                     return LoadTouched().Count > 0;
                 }

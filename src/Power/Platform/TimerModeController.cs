@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class TimerModeController
     {
@@ -99,7 +99,7 @@ namespace XGameApp
         private void SyncLocked(bool globalWanted, int build, long now)
         {
             int buildClass = build >= 20348 ? 2 : (build > 0 && build < 19041 ? 1 : 0);
-            // 节拍始终按不想要处理 归 XGame 管的启动配置由 Step 按记录恢复
+            // 节拍始终按不想要处理 归 XGameToolkit 管的启动配置由 Step 按记录恢复
             bool tickDue = CheckDue(tickSchedule, false, 0, TickState, now);
             bool globalDue = CheckDue(globalSchedule, globalWanted, buildClass, GlobalState, now);
             if (!tickDue && !globalDue) return;

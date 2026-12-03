@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 只从完整 Windows 快照发布拓扑 不根据型号或 SMT 猜测核心类型
     internal sealed class CpuTopologyEvidence

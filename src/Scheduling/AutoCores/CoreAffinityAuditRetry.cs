@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 维护宽限仅供身份已核验的现有绑定使用 不用于准入 所有权冲突或访问拒绝
 

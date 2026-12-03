@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Security.Principal;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SpiOwnerIdentity
     {

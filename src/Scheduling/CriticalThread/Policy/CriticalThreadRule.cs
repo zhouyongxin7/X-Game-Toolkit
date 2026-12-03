@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Linq;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum SchedulingComparisonArm { None, Original, PlusOne, PlusTwo }
 

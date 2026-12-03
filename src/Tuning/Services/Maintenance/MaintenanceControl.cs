@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Xml;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class MaintenanceControl : IMaintenanceControl
     {
@@ -221,7 +221,7 @@ namespace XGameApp
 
         private static void RefuseNativeInTests()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             throw new InvalidOperationException("Maintenance tests must use a mocked control; native access is disabled.");
 #endif
         }

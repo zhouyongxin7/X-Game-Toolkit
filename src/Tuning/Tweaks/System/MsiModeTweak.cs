@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class MsiModeTweak
     {
@@ -22,11 +22,11 @@ namespace XGameApp
 
         private const string ListKey = "MsiList";
 
-        private const string FlagKey = "MsiOnByXGame";
+        private const string FlagKey = "MsiOnByXGameToolkit";
 
         private static readonly object lk = new object();
 
-        public static bool EnabledByXGame
+        public static bool EnabledByXGameToolkit
         {
             get
             {

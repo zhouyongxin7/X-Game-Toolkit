@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class CoreIsolationEngine : IDisposable
     {
@@ -38,7 +38,7 @@ namespace XGameApp
 
         private bool manual;
 
-        // 系统和各进程写入前都先把回执落盘 XGame 中途退出后下次启动按回执恢复 来不及恢复的话重启电脑也会复原
+        // 系统和各进程写入前都先把回执落盘 XGameToolkit 中途退出后下次启动按回执恢复 来不及恢复的话重启电脑也会复原
 
         private sealed class RecoveryAttempt { internal int Failures; internal long Due; }
         private readonly Dictionary<string, RecoveryAttempt> recoveryAttempts = new Dictionary<string, RecoveryAttempt>();

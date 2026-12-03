@@ -6,7 +6,7 @@ using System.Management;
 using System.Text;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     [Flags]
     internal enum VbsParts
@@ -26,7 +26,7 @@ namespace XGameApp
 
         private const string VbsValue = "EnableVirtualizationBasedSecurity";
         private const string HypervisorReceiptKey = "PrevHvLaunch";
-        private const string LegacyDisabledKey = "VbsDisabledByXGame";
+        private const string LegacyDisabledKey = "VbsDisabledByXGameToolkit";
         private const string LegacyPartsKey = "PrevVbsLegacyPartsV1";
 
         private static readonly ReversibleReg Vbs = new ReversibleReg(Registry.LocalMachine, DgKey, VbsValue, RegistryValueKind.DWord, "PrevVbsEnable");
@@ -35,7 +35,7 @@ namespace XGameApp
 
         private static readonly object lk = new object();
 
-        public static bool DisabledByXGame
+        public static bool DisabledByXGameToolkit
         {
             get
             {
@@ -56,7 +56,7 @@ namespace XGameApp
                 VbsParts legacy;
                 bool initialized;
                 if (!ReadLegacyParts(out legacy, out initialized)) return VbsParts.All;
-                if (!initialized && (DisabledByXGame || receipts != VbsParts.None)) return VbsParts.All;
+                if (!initialized && (DisabledByXGameToolkit || receipts != VbsParts.None)) return VbsParts.All;
                 return legacy | receipts;
             }
         }
@@ -94,7 +94,7 @@ namespace XGameApp
         {
             bool initialized;
             if (!ReadLegacyParts(out legacy, out initialized)) return false;
-            bool disabled = DisabledByXGame;
+            bool disabled = DisabledByXGameToolkit;
             if (!initialized)
             {
                 VbsParts backed = BackedParts();
@@ -128,7 +128,7 @@ namespace XGameApp
 
         internal static string BlockedState(VbsParts parts)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BlockedStateForTest == null) throw new InvalidOperationException("Unmocked VBS policy query");
             return BlockedStateForTest(parts);
 #else
@@ -180,7 +180,7 @@ namespace XGameApp
             return running;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal delegate string BcdCall(string args, out int code);
         // 自检构建里关闭和恢复 VBS 整个交给替身 没注入就当场拒绝 HKLM 的设备防护键和启动配置都碰不到
         internal static Func<bool> DisableForTest = null;
@@ -194,7 +194,7 @@ namespace XGameApp
 
         public static bool Disable()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (DisableForTest == null) throw new InvalidOperationException("Unmocked VBS disable");
             return DisableForTest();
 #else
@@ -204,7 +204,7 @@ namespace XGameApp
 
         internal static bool Disable(VbsParts parts, Func<bool> prepare = null)
         {
-#if XGAME_PERFLAB
+#if XGAMETOOLKIT_PERFLAB
             return false;
 #else
             if (parts == VbsParts.None) return true;
@@ -237,7 +237,7 @@ namespace XGameApp
 
         private static ReversibleReg RegistryForPart(VbsParts part)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RegistryForTest == null) throw new InvalidOperationException("Unmocked VBS registry access");
             return RegistryForTest(part);
 #else
@@ -274,7 +274,7 @@ namespace XGameApp
 
         public static bool Restore()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RestoreForTest == null) throw new InvalidOperationException("Unmocked VBS restore");
             return RestoreForTest();
 #else
@@ -292,7 +292,7 @@ namespace XGameApp
 
         internal static bool Restore(VbsParts parts, Func<bool> prepare = null)
         {
-#if XGAME_PERFLAB
+#if XGAMETOOLKIT_PERFLAB
             return (OwnedParts & parts) == 0;
 #else
             lock (lk)
@@ -403,7 +403,7 @@ namespace XGameApp
 
         internal static string RunBcd(string args, out int code)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BcdForTest == null) throw new InvalidOperationException("Unmocked VBS bcdedit call");
             if (BcdForTest != null) return BcdForTest(args, out code);
             return StartBcd(args, out code);
@@ -461,7 +461,7 @@ namespace XGameApp
             }
 #endif
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static string StartBcd(string args, out int code)
         {
             if (BcdStartForTest == null) throw new InvalidOperationException("Selftest builds cannot start bcdedit.exe for VBS");

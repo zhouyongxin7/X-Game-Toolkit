@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class SystemAudit
     {
@@ -191,7 +191,7 @@ namespace XGameApp
                 Evidence = "本机实测",
                 Warn = wireless
             });
-            if (facts.Link == "both" || LinkMetricTweak.RepairedByXGame)
+            if (facts.Link == "both" || LinkMetricTweak.RepairedByXGameToolkit)
             {
                 bool metricNeedsRepair = false;
                 string note = "";

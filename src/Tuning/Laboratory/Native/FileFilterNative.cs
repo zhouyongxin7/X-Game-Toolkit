@@ -8,7 +8,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 查询使用 fltUserStructures.h 定义的 fltlib 完整信息布局 修改使用 FilterAttach 不使用仅用于调试的 FilterAttachAtAltitude
 

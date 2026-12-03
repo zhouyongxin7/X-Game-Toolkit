@@ -4,7 +4,7 @@ using System.Management;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LaptopPerfMode
     {
@@ -57,7 +57,7 @@ namespace XGameApp
 
         private static readonly object lk = new object();
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static IBackend BackendForTest;
         internal static Func<string, bool> SaveSnapshotForTest;
         internal static Func<string> ReadSnapshotForTest;
@@ -101,7 +101,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (BackendForTest != null) return BackendForTest;
 #endif
                 return firmware;
@@ -110,7 +110,7 @@ namespace XGameApp
 
         private static bool SaveSnapshot(string value)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (SaveSnapshotForTest != null) return SaveSnapshotForTest(value);
 #endif
             return Settings.SaveStrDurable("LaptopPerfSnap", value);
@@ -121,7 +121,7 @@ namespace XGameApp
             value = null;
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (ReadSnapshotForTest != null) { value = ReadSnapshotForTest(); return value != null; }
 #endif
                 return Settings.TryLoadStr(SnapKey, out value) && value != null;
@@ -145,7 +145,7 @@ namespace XGameApp
 
         private static bool OnAcPower()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BackendForTest != null) return OnAcPowerForTest == null || OnAcPowerForTest();
 #endif
             try { return Native.ConfirmedAcPower(); } catch { return false; }
@@ -160,7 +160,7 @@ namespace XGameApp
                 supportedVendor = 0;
                 supportDetail = "";
                 supportExpires = DateTime.UtcNow.AddSeconds(30);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 bool laptop = BackendForTest != null;
 #else
                 bool laptop;
@@ -174,7 +174,7 @@ namespace XGameApp
                     try { if (device.Read(vendor, out mode) && KnownMode(vendor, mode)) { supportedVendor = vendor; break; } }
                     catch { }
                 }
-#if !XGAME_SELFTEST
+#if !XGAMETOOLKIT_SELFTEST
                 if (supportedVendor == (int)Vendor.AsusGHelper) supportDetail = AsusPerformanceController.Detail;
                 else if (supportedVendor == (int)Vendor.Lenovo) supportDetail = Text("联想 SmartFan：原档读取与切档核验可用", "Lenovo SmartFan: original-mode reads and switch verification available");
                 else supportDetail = AsusPerformanceController.UnavailableDetail();
@@ -262,7 +262,7 @@ namespace XGameApp
             lock (lk) { sessionObserved = sessionYielded = applyConfirmed = false; sessionVendor = sessionExpectedMode = 0; sessionReceipt = null; }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static void ResetForTest()
         {
             lock (lk)

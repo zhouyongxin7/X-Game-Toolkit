@@ -2,13 +2,13 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class CoreMotionScene
     {
         private void LifePaint(GraphicsPath shape, Color lit, Color shade)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PanelGeometryForTest)
             {
                 brush.Color = Color.White;
@@ -28,7 +28,7 @@ namespace XGameApp
         private void Ribbon(PointF[] points, Color color, float width)
         {
             if (points.Length < 2) return;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PanelGeometryForTest) return;
 #endif
             pen.Color = Color.FromArgb(color.A / 8, color); pen.Width = width + 9;

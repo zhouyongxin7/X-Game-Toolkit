@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class PowerOverlay
     {
@@ -36,7 +36,7 @@ namespace XGameApp
         [DllImport("powrprof.dll")]
         private static extern uint PowerGetEffectiveOverlayScheme(out Guid value);
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         // 自检构建不读也不改真实的电源叠加方案 都交给替身
         internal static Func<Guid?> ActualForTest = null, EffectiveForTest = null;
         internal static Func<Guid, uint> SetForTest = null;
@@ -45,12 +45,12 @@ namespace XGameApp
         private static bool Read(bool effective, out Guid value)
         {
             value = Guid.Empty;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if ((effective ? EffectiveForTest : ActualForTest) == null) throw new InvalidOperationException("Unmocked power overlay read");
 #endif
             try
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 Func<Guid?> reader = effective ? EffectiveForTest : ActualForTest;
                 Guid? result = reader == null ? null : reader();
                 if (!result.HasValue) return false;
@@ -67,8 +67,8 @@ namespace XGameApp
 
         private static uint Set(Guid value)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
+#if XGAMETOOLKIT_SELFTEST
             if (SetForTest == null) throw new InvalidOperationException("Unmocked power overlay write");
 #endif
             return SetForTest == null ? 120u : SetForTest(value);

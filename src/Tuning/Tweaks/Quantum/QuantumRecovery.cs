@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class QuantumRecovery
     {
@@ -452,7 +452,7 @@ namespace XGameApp
 
         private static string LegacyValue(string repr)
         {
-            if (repr == "__xgame_absent__")
+            if (repr == "__xgametoolkit_absent__")
             {
                 return "absent";
             }

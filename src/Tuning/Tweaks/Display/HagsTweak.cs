@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class HagsTweak
     {
@@ -38,7 +38,7 @@ namespace XGameApp
         [DllImport("gdi32.dll")]
         private static extern int D3DKMTCloseAdapter(ref CloseAdapter args);
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal delegate bool StateQuery(out bool supported, out bool enabled);
         // 自检构建不枚举真实显卡查硬件调度 交给替身 没注入就当场拒绝
         internal static StateQuery QueryStateForTest = null;
@@ -48,10 +48,10 @@ namespace XGameApp
         {
             supported = false;
             enabled = false;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (QueryStateForTest == null) throw new System.InvalidOperationException("Unmocked hardware scheduling query");
             return QueryStateForTest(out supported, out enabled);
-#elif XGAME_PERFLAB
+#elif XGAMETOOLKIT_PERFLAB
             return false;
 #endif
             EnumAdapters enumAdapters = default(EnumAdapters);

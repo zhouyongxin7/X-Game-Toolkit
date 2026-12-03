@@ -10,11 +10,11 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Xml;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class QuantumRuntime
     {
-        private const string TaskPrefix = "XGame.Quantum.Once.";
+        private const string TaskPrefix = "XGameToolkit.Quantum.Once.";
         private const string TaskSecurity = "D:P(A;;GA;;;SY)(A;;GA;;;BA)";
 
         internal static string BuildHelperScript(uint value, long deadlineTicks)
@@ -22,12 +22,12 @@ namespace XGameApp
             if (value > 63 || deadlineTicks <= 0) throw new ArgumentOutOfRangeException();
             // SYSTEM 辅助进程只接受两个经过校验 与区域设置无关的整数
             return "$ErrorActionPreference='Stop';try { Add-Type -TypeDefinition @'\n"
-                + "using System;using System.Runtime.InteropServices;public static class XGameQuantumOnce {"
+                + "using System;using System.Runtime.InteropServices;public static class XGameToolkitQuantumOnce {"
                 + "[DllImport(\"ntdll.dll\",ExactSpelling=true)]static extern int NtSetSystemInformation(int c,ref uint v,uint n);"
                 + "[DllImport(\"ntdll.dll\",ExactSpelling=true)]static extern int RtlAdjustPrivilege(uint p,[MarshalAs(UnmanagedType.U1)]bool e,[MarshalAs(UnmanagedType.U1)]bool t,[MarshalAs(UnmanagedType.U1)]out bool o);"
                 + "public static int Apply(uint v){bool old;int p=RtlAdjustPrivilege(7,true,false,out old);if(p!=0)return p;try{return NtSetSystemInformation(39,ref v,4);}finally{bool x;if(RtlAdjustPrivilege(7,old,false,out x)!=0)throw new InvalidOperationException();}}}\n'@;"
                 + "if([DateTime]::UtcNow.Ticks -gt " + deadlineTicks.ToString(CultureInfo.InvariantCulture) + "L){exit 1460};"
-                + "$s=[XGameQuantumOnce]::Apply([uint32]" + value.ToString(CultureInfo.InvariantCulture) + ");exit $s"
+                + "$s=[XGameToolkitQuantumOnce]::Apply([uint32]" + value.ToString(CultureInfo.InvariantCulture) + ");exit $s"
                 + "}catch{exit 1359}";
         }
 
@@ -39,7 +39,7 @@ namespace XGameApp
             Convert.FromBase64String(encodedScript);
             string command = Path.Combine(Environment.SystemDirectory, "WindowsPowerShell\\v1.0\\powershell.exe");
             return "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">"
-                + "<RegistrationInfo><Description>XGame one-shot online quantum update</Description></RegistrationInfo><Triggers/>"
+                + "<RegistrationInfo><Description>XGameToolkit one-shot online quantum update</Description></RegistrationInfo><Triggers/>"
                 + "<Principals><Principal id=\"System\"><UserId>S-1-5-18</UserId><RunLevel>HighestAvailable</RunLevel></Principal></Principals>"
                 + "<Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>"
                 + "<StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><AllowHardTerminate>true</AllowHardTerminate><StartWhenAvailable>false</StartWhenAvailable>"
@@ -127,7 +127,7 @@ namespace XGameApp
                 Func<string, string> func = path => { XmlNode node = document.SelectSingleNode(path, ns); return node == null ? "" : node.InnerText; };
                 if (func("/t:Task/t:Principals/t:Principal/t:UserId") != "S-1-5-18"
                     || func("/t:Task/t:Principals/t:Principal/t:RunLevel") != "HighestAvailable"
-                    || func("/t:Task/t:RegistrationInfo/t:Description") != "XGame one-shot online quantum update"
+                    || func("/t:Task/t:RegistrationInfo/t:Description") != "XGameToolkit one-shot online quantum update"
                     || func("/t:Task/t:Settings/t:Hidden") != "true"
                     || func("/t:Task/t:Settings/t:ExecutionTimeLimit") != "PT20S") return false;
                 string logon = func("/t:Task/t:Principals/t:Principal/t:LogonType");
@@ -142,7 +142,7 @@ namespace XGameApp
                 byte[] bytes = Convert.FromBase64String(encoded);
                 if (bytes.Length > 12000 || encoded != Convert.ToBase64String(bytes)) return false;
                 string script = Encoding.Unicode.GetString(bytes);
-                Match numbers = Regex.Match(script, @"if\(\[DateTime\]::UtcNow\.Ticks -gt ([0-9]+)L\)\{exit 1460\};\$s=\[XGameQuantumOnce\]::Apply\(\[uint32\]([0-9]+)\);exit \$s");
+                Match numbers = Regex.Match(script, @"if\(\[DateTime\]::UtcNow\.Ticks -gt ([0-9]+)L\)\{exit 1460\};\$s=\[XGameToolkitQuantumOnce\]::Apply\(\[uint32\]([0-9]+)\);exit \$s");
                 uint value; long deadline;
                 return numbers.Success && uint.TryParse(numbers.Groups[2].Value, NumberStyles.None, CultureInfo.InvariantCulture, out value)
                     && value <= 63 && long.TryParse(numbers.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out deadline)

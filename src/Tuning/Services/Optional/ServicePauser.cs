@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class ServicePauser
     {
@@ -47,7 +47,7 @@ namespace XGameApp
         // 仅恢复完整执行并落盘 且剩余服务均在启停等待时成立
         private bool waitOnlyRound;
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal delegate bool StopHook(string name, out bool confirmed);
         internal delegate bool StartHook(string name, out string step, out int win32);
         // 测试入口注入服务查询与启停实现
@@ -724,13 +724,13 @@ namespace XGameApp
 
         private int Query(string name)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             // 自检构建里服务状态只问替身 没注入就在 try 外面当场拒绝 免得被下面的 catch 吞成读不到
             if (QueryForTest == null) throw new InvalidOperationException("Unmocked service state query");
 #endif
             try
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 return QueryForTest == null ? 0 : QueryForTest(name);
 #else
                 return SvcState.Query(name);
@@ -745,13 +745,13 @@ namespace XGameApp
         private bool Stop(string name, out bool confirmed)
         {
             confirmed = false;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             // 停服务同样只交给替身 没注入就拒绝 真实的服务控制只编进发布配置
             if (StopForTest == null) throw new InvalidOperationException("Unmocked service stop");
 #endif
             try
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 return StopForTest != null && StopForTest(name, out confirmed);
 #else
                 return SvcCtl.StopIfRunning(name, out confirmed);
@@ -768,13 +768,13 @@ namespace XGameApp
         {
             string step = "exception";
             int win32 = 0;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             // 启服务也只交给替身 没注入就拒绝
             if (StartForTest == null) throw new InvalidOperationException("Unmocked service start");
 #endif
             try
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 if (StartForTest != null) { StartForTest(name, out step, out win32); receipt.StartStep = step ?? ""; receipt.StartWin32 = win32; return; }
 #else
                 SvcCtl.EnsureStarted(name, out step, out win32);

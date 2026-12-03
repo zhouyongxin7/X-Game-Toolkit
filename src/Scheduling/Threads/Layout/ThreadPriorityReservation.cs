@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 优先级写入和预留准入共用此锁 恢复不能在持有后端修改锁时再获取它
 

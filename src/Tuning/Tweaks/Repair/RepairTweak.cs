@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class RepairTweak
     {
@@ -14,16 +14,16 @@ namespace XGameApp
 
         public readonly Func<string> Describe;
 
-        public readonly Func<bool> RepairedByXGame;
+        public readonly Func<bool> RepairedByXGameToolkit;
 
-        public RepairTweak(string key, Func<bool> needsRepair, Func<bool> repair, Func<bool> restore, Func<string> describe, Func<bool> repairedByXGame)
+        public RepairTweak(string key, Func<bool> needsRepair, Func<bool> repair, Func<bool> restore, Func<string> describe, Func<bool> repairedByXGameToolkit)
         {
             Key = key;
             NeedsRepair = needsRepair;
             Repair = repair;
             Restore = restore;
             Describe = describe;
-            RepairedByXGame = repairedByXGame;
+            RepairedByXGameToolkit = repairedByXGameToolkit;
         }
     }
 }

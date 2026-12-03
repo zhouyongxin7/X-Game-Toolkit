@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum AudioEffectsProperty { Empty = 0, Enabled = 1, Disabled = 2 }
 
@@ -189,7 +189,7 @@ namespace XGameApp
         private static readonly LaboratoryAudioEffectsController controller = new LaboratoryAudioEffectsController(CreateNative(), new LaboratoryManualSettingsStore(ReceiptKey));
         private static IAudioEffectsNative CreateNative()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return new AudioEffectsUnavailableNative();
 #else
             return new AudioEffectsNative();

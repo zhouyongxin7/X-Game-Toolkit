@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Text;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class FthTweak
     {
@@ -37,7 +37,7 @@ namespace XGameApp
 
         private const string CustomBakKey = "FthCustomBak";
 
-        private const string Absent = "__xgame_absent__";
+        private const string Absent = "__xgametoolkit_absent__";
 
         private const char RecordSep = '\u001e';
 
@@ -50,7 +50,7 @@ namespace XGameApp
 
         private static long cachedTicks;
 
-        public static bool RepairedByXGame
+        public static bool RepairedByXGameToolkit
         {
             get
             {
@@ -271,7 +271,7 @@ namespace XGameApp
             List<Shim> list = Detect();
             if (list.Count == 0)
             {
-                if (!RepairedByXGame)
+                if (!RepairedByXGameToolkit)
                 {
                     return Lang.T("fth.clean");
                 }
@@ -385,7 +385,7 @@ namespace XGameApp
                     string[] valueOffset = value as string[];
                     if (Settings.LoadStr(ExclusionBakKey, "").Length == 0)
                     {
-                        string encodeListResult = ((valueOffset == null) ? "__xgame_absent__" : EncodeList(valueOffset));
+                        string encodeListResult = ((valueOffset == null) ? "__xgametoolkit_absent__" : EncodeList(valueOffset));
                         Settings.SaveStr(ExclusionBakKey, encodeListResult);
                         if (Settings.LoadStr(ExclusionBakKey, "") != encodeListResult)
                         {
@@ -445,7 +445,7 @@ namespace XGameApp
                     {
                         return false;
                     }
-                    if (fthExclusionBakValue == "__xgame_absent__")
+                    if (fthExclusionBakValue == "__xgametoolkit_absent__")
                     {
                         registryKey.DeleteValue(ExclusionValue, false);
                         if (registryKey.GetValue(ExclusionValue) != null)

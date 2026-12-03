@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 页面销毁只关闭句柄 真实 API 失败账按运行会话保留 成功和预热均不补次数
     internal sealed class OverviewGpuSamplingBudget

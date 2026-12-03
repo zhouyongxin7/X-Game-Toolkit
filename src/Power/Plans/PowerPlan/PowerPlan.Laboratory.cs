@@ -2,20 +2,20 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class PowerPlan
     {
         // 实验室处理器修改与普通电源计划所有者共用同一把锁
         internal static object LaboratoryGate { get { return lk; } }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<bool> LaboratoryRestoreForTest;
 #endif
         private static bool RestoreLaboratoryBeforeCoreChange()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             // 隔离测试未注入实验室后端时 跳过原生电源访问
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (LaboratoryRestoreForTest != null) return LaboratoryRestoreForTest();
 #endif
             return true;
@@ -27,7 +27,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 return false;
 #else
                 return LaboratoryPower.HasResidue;

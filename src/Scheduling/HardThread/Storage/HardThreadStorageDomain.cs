@@ -5,10 +5,10 @@ using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 线程硬绑定回执目录 只允许当前用户 SYSTEM 与管理员访问 拒绝重解析路径
-    // 正向写入前确认没有历史回执欠账 XGame 启动后接管上次留下的回执
+    // 正向写入前确认没有历史回执欠账 XGameToolkit 启动后接管上次留下的回执
     internal static class HardThreadStorageDomain
     {
         internal const string StoreDirectory = "CriticalThreadHardAffinityV1";
@@ -21,7 +21,7 @@ namespace XGameApp
         {
             if (string.IsNullOrEmpty(canonicalRoot) || canonicalRoot.Length < 3 || ((canonicalRoot[0] < 'A' || canonicalRoot[0] > 'Z') && (canonicalRoot[0] < 'a' || canonicalRoot[0] > 'z')) || canonicalRoot[1] != ':' || canonicalRoot[2] != '\\')
             {
-                throw new HardThreadStorageDomainException("Critical-thread placement requires a local XGame data directory");
+                throw new HardThreadStorageDomainException("Critical-thread placement requires a local XGameToolkit data directory");
             }
             if (readDriveType == null)
             {
@@ -34,11 +34,11 @@ namespace XGameApp
             }
             catch (Exception inner)
             {
-                throw new HardThreadStorageDomainException("The local XGame data directory could not be confirmed", inner);
+                throw new HardThreadStorageDomainException("The local XGameToolkit data directory could not be confirmed", inner);
             }
             if (driveType != DriveType.Fixed && driveType != DriveType.Removable && driveType != DriveType.Ram)
             {
-                throw new HardThreadStorageDomainException("Critical-thread placement requires a local XGame data directory");
+                throw new HardThreadStorageDomainException("Critical-thread placement requires a local XGameToolkit data directory");
             }
         }
 
@@ -71,7 +71,7 @@ namespace XGameApp
             }
         }
 
-        // 接管上次 XGame 留下的回执 游戏已退出的直接记为结清 仍在运行的只把仍是写入值的线程写回原值
+        // 接管上次 XGameToolkit 留下的回执 游戏已退出的直接记为结清 仍在运行的只把仍是写入值的线程写回原值
         // 结清后删除回执 每份回执在游戏存活与退出两个阶段各最多尝试三次 用尽后保留回执等阶段变化
         internal static bool SettleHistorical(string dataDirectory)
         {

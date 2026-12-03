@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 准入只使用未施加干预时冻结的有效观察 放置后复查不能替换角色证据
     internal sealed class UnifiedThreadCaptureEvidence
@@ -45,7 +45,7 @@ namespace XGameApp
             if (!string.IsNullOrEmpty(sample.PresentSelectionReason)
                 && reason.IndexOf(sample.PresentSelectionReason, StringComparison.Ordinal) < 0)
                 reason += (reason.Length == 0 ? "" : Logger.Text("；", "; ")) + Logger.Text("呈现选择=", "presentSelection=") + sample.PresentSelectionReason;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (sample.Relation != null && !sample.Relation.Valid && !string.IsNullOrEmpty(sample.Relation.Reason)
                 && reason.IndexOf(sample.Relation.Reason, StringComparison.Ordinal) < 0)
                 reason += (reason.Length == 0 ? "" : Logger.Text("；", "; ")) + Logger.Text("线程关系=", "threadRelation=") + sample.Relation.Reason;

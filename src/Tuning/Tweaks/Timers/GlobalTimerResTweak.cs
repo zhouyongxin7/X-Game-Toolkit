@@ -1,22 +1,22 @@
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GlobalTimerResTweak
     {
         private const string KernelKey = "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel";
 
-        private const string OnKey = "GlobalTimerResByXGame";
+        private const string OnKey = "GlobalTimerResByXGameToolkit";
 
         private static readonly ReversibleReg Global = new ReversibleReg(Registry.LocalMachine, KernelKey, "GlobalTimerResolutionRequests", RegistryValueKind.DWord, "PrevGlobalTimerRes");
 
         private static readonly object lk = new object();
 
-        public static bool EnabledByXGame
+        public static bool EnabledByXGameToolkit
         {
             get
             {
-                return Settings.Load("GlobalTimerResByXGame", false);
+                return Settings.Load("GlobalTimerResByXGameToolkit", false);
             }
         }
 
@@ -24,7 +24,7 @@ namespace XGameApp
         {
             get
             {
-                if (!EnabledByXGame)
+                if (!EnabledByXGameToolkit)
                 {
                     return Global.HasBackup;
                 }
@@ -50,7 +50,7 @@ namespace XGameApp
                     Logger.Info(() => Lang.T("log.gtimer.1"));
                     return false;
                 }
-                if (!Settings.Save("GlobalTimerResByXGame", true))
+                if (!Settings.Save("GlobalTimerResByXGameToolkit", true))
                 {
                     return false;
                 }
@@ -68,7 +68,7 @@ namespace XGameApp
                     Logger.Info(() => Lang.T("log.gtimer.3"));
                     return false;
                 }
-                if (!Settings.Save("GlobalTimerResByXGame", false))
+                if (!Settings.Save("GlobalTimerResByXGameToolkit", false))
                 {
                     return false;
                 }

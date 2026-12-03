@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class ManagedPowerPlanPolicy
     {
@@ -9,7 +9,7 @@ namespace XGameApp
         {
             if (name != "由软件调度 " + signature)
             {
-                return name == "Scheduled by XGame " + signature;
+                return name == "Scheduled by XGameToolkit " + signature;
             }
             return true;
         }

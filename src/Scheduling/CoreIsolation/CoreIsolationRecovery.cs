@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-    // 核心隔离引擎在 XGame 进程内运行 崩溃后隔离保留 下次启动按回执结清
+    // 核心隔离引擎在 XGameToolkit 进程内运行 崩溃后隔离保留 下次启动按回执结清
     // 客户端持有隔离期间回执归它的引擎 其他入口的恢复只能推迟
     // 同一份回执只由一个引擎按有限预算恢复 反复调用沿用同一个引擎 不重新计数
     internal static class CoreIsolationRecovery

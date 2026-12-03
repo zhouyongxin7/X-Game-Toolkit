@@ -4,7 +4,7 @@ using System.Security.Principal;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SpiOwnership
     {
@@ -305,7 +305,7 @@ namespace XGameApp
             enter = () => EnterGlobal(userSid);
         }
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal SpiOwnership(SpiOwnerFileStore store, string userSid, Func<IDisposable> testGate) : this(store, userSid, true)
         { if (testGate == null) throw new ArgumentNullException("testGate"); enter = testGate; }
         internal void InitializeForTest(SpiOwnerEvidence evidence, SpiOwnerRecord initial)
@@ -313,7 +313,7 @@ namespace XGameApp
 #endif
         private static IDisposable EnterGlobal(string userSid)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             throw new InvalidOperationException("Unmocked shared SPI gate/store access is forbidden in isolated checks");
 #endif
             using (WindowsIdentity windowsIdentity = WindowsIdentity.GetCurrent())
@@ -325,7 +325,7 @@ namespace XGameApp
             }
             SecurityIdentifier user = new SecurityIdentifier(userSid);
             bool createdNew;
-            Mutex mutex = new Mutex(false, "Global\\XGame.SharedSpi.VisualEffects." + userSid, out createdNew, UserMutexSecurity.Create(user));
+            Mutex mutex = new Mutex(false, "Global\\XGameToolkit.SharedSpi.VisualEffects." + userSid, out createdNew, UserMutexSecurity.Create(user));
             bool mutexAcquired = false;
             try
             {

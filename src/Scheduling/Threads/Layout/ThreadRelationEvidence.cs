@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
     internal sealed class ThreadRelationMetrics
     {
         internal readonly int Tid, RunningBursts, ReadyIntervals, StateConflicts;
@@ -166,7 +166,7 @@ namespace XGameApp
     internal sealed class ThreadRelationCollector
     {
         internal const int TransitionsPerBlock = 256, EmergencyMaximumBlocks = 16384;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal const int MaximumBlocks = 1024;
         internal const int MaximumTransitions = MaximumBlocks * TransitionsPerBlock, MaximumPresents = 8192;
         // 这个别名供诊断和现有台架引用 只表示软水位 固定窗口内按实际事件量扩展 不据此弃样
@@ -202,20 +202,20 @@ namespace XGameApp
         }
         private struct SelectedTransition
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             internal int Tid;
 #endif
             internal Transition Value;
         }
         private sealed class Bucket
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             internal long Creation;
 #endif
             internal readonly List<Transition[]> Blocks = new List<Transition[]>();
             internal int Count;
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private struct Present
         {
             internal long Time;
@@ -250,7 +250,7 @@ namespace XGameApp
 #endif
 
         private readonly Dictionary<int, Bucket> buckets = new Dictionary<int, Bucket>();
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private readonly List<Present> presents;
         private readonly int trackedThreads;
         private long recordedThrough;
@@ -263,7 +263,7 @@ namespace XGameApp
         internal string ResourceLimitDetail { get { return resourceLimitDetail ?? ""; } }
         internal ThreadRelationCollector(Dictionary<int, long> threads, long start, long midpoint, long finish, long clockFrequency)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             presents = new List<Present>(512);
             trackedThreads = threads.Count;
 #endif
@@ -273,7 +273,7 @@ namespace XGameApp
             foreach (KeyValuePair<int, long> identity in threads)
             {
                 var bucket = new Bucket();
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 bucket.Creation = identity.Value;
 #endif
                 buckets.Add(identity.Key, bucket);
@@ -294,7 +294,7 @@ namespace XGameApp
             Add(time, incoming, cpu, 2, 2);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal void Ready(long time, int target, byte flags)
         {
             // 这个重载没有来源 CPU 证据 保留未知 不与真实的 CPU65535 混同
@@ -330,12 +330,12 @@ namespace XGameApp
                 Time = time, Sequence = sequence++, Cpu = cpu, Kind = kind, State = state };
             bucket.Count++;
             recordedTransitions++;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             recordedThrough = Math.Max(recordedThrough, time);
 #endif
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal void SuccessfulPresent(int tid, long time)
         {
             if (presents == null || invalid != null || time < begin || time > end || !buckets.ContainsKey(tid)) return;
@@ -408,7 +408,7 @@ namespace XGameApp
             CheckBuild(continueBuild);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         // 数值默认排序保留框架快路径 大列表按块排序 再复用短侧缓冲归并 避免逐次比较包装委托
         private static void SortDefaultForBuild<T>(List<T> values, Func<bool> continueBuild)
         {
@@ -504,7 +504,7 @@ namespace XGameApp
         }
 #endif
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private ThreadRelationSnapshot BuildCore(FrameCoordinationSample sample, int presenter,
             Dictionary<long, int>[] edges, FrameCaptureIssue captureIssue, Func<int, long, bool> verifyIdentity,
             Func<bool> continueBuild)
@@ -585,14 +585,14 @@ namespace XGameApp
             {
                 if ((index & 1023) == 0) CheckBuild(continueBuild);
                 selected.Add(new SelectedTransition {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     Tid = tid,
 #endif
                     Value = bucket.Blocks[index / TransitionsPerBlock][index % TransitionsPerBlock] });
             }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private int ChooseWorker(int presenter, Dictionary<long, int>[] edges)
         {
             int best = 0, maximum = 0, next = 0;
@@ -642,7 +642,7 @@ namespace XGameApp
         private static long EarlyWakeTicks(long frequency)
         { return Math.Max(1, frequency * EarlyWakeToleranceMicroseconds / 1000000); }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private static string ConflictText(Track track, Transition next, long begin, long frequency,
             List<SelectedTransition> selected, int selectedIndex)
         {
@@ -829,7 +829,7 @@ namespace XGameApp
             return cpus.Length == 0 ? "未知" : cpus.ToString();
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private List<double> PresentIntervals(int presenter, Func<bool> continueBuild)
         {
             var stamps = new List<long>();
@@ -852,7 +852,7 @@ namespace XGameApp
 #endif
 
         private double Milliseconds(long ticks) { return frequency > 0 ? ticks * 1000.0 / frequency : 0; }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private static double Percentile(List<double> sorted, double fraction)
         { return sorted == null ? -1 : sorted.Count == 0 ? 0 : sorted[Math.Min(sorted.Count - 1, Math.Max(0, (int)Math.Ceiling(sorted.Count * fraction) - 1))]; }
 #endif

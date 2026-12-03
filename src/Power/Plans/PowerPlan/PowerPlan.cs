@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class PowerPlan
     {
@@ -25,7 +25,7 @@ namespace XGameApp
 
         public const string NoSwitchChoice = "off";
 
-        private const string PlanNote = "XGame动态计划";
+        private const string PlanNote = "XGameToolkit动态计划";
 
         internal const string ExtremeSnapKey = "ExtremePowerKnobSnap";
 
@@ -355,7 +355,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal static IManagedPowerPlans ManagedPlansForTest;
 #endif
 
@@ -363,7 +363,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 if (ManagedPlansForTest == null) throw new InvalidOperationException("Managed power platform was not mocked");
                 return ManagedPlansForTest;
 #endif
@@ -462,7 +462,7 @@ namespace XGameApp
                 if (!ManagedPolicyOwns(item) && (guid == Guid.Empty || item != guid))
                 {
                     string name = ReadName(item);
-                    if (!string.Equals(name, "由软件调度 " + MachineSignature(), StringComparison.OrdinalIgnoreCase) && !string.Equals(name, "Scheduled by XGame " + MachineSignature(), StringComparison.OrdinalIgnoreCase))
+                    if (!string.Equals(name, "由软件调度 " + MachineSignature(), StringComparison.OrdinalIgnoreCase) && !string.Equals(name, "Scheduled by XGameToolkit " + MachineSignature(), StringComparison.OrdinalIgnoreCase))
                     {
                         list.Add(new PowerPlanEntry(item, (name.Length > 0) ? name : item.ToString()));
                     }
@@ -699,7 +699,7 @@ namespace XGameApp
 
         private static Guid ResolveTarget(bool aggressive)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             return ActivateTargetPlanForTest == null ? Guid.Empty : ActivateTargetPlanForTest();
 #endif
             if (NoSwitchSelected)
@@ -931,7 +931,7 @@ namespace XGameApp
                     return false;
                 }
                 Guid guid = (resolved ? target : Guid.Empty);
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 guid = ActivateTargetPlanForTest == null ? Guid.Empty : ActivateTargetPlanForTest();
 #endif
                 if (guid == Guid.Empty)

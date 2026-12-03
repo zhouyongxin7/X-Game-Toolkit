@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 每个阶段仅在准入时选核 后续保持目标
     internal static class RenderIsolationPlan

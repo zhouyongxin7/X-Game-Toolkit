@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class EtwProcessWatcher : IDisposable
     {
@@ -69,7 +69,7 @@ namespace XGameApp
 
         public EtwProcessWatcher(string name)
         {
-            sessionName = (string.IsNullOrEmpty(name) ? "XGame.ProcWatch" : name);
+            sessionName = (string.IsNullOrEmpty(name) ? "XGameToolkit.ProcWatch" : name);
         }
 
         public bool Start()

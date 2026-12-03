@@ -6,7 +6,7 @@ using System.Text;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class AiTuningHardwareReport
     {
@@ -45,7 +45,7 @@ namespace XGameApp
                 : Unknown));
             Append(stringBuilder, Lang.TranslateChinese("供电"), ReadPowerStatus);
             Append(stringBuilder, Lang.TranslateChinese("当前活动电源计划"), ReadActivePlan);
-            Append(stringBuilder, Lang.TranslateChinese("XGame 电源选择策略"), ReadPlanChoice);
+            Append(stringBuilder, Lang.TranslateChinese("XGameToolkit 电源选择策略"), ReadPlanChoice);
             Append(stringBuilder, Lang.TranslateChinese("EPP 功耗让路适用性"), delegate
             {
                 LaboratoryEppAvailability value = LaboratoryEppEligibility.Current;
@@ -91,7 +91,7 @@ namespace XGameApp
             return product + (release.Length == 0 ? "" : " " + release) + Lang.TranslateChinese("；原生 Build ")
                 + (build > 0 ? build.ToString(CultureInfo.InvariantCulture) + (revision.HasValue ? "." + revision.Value.ToString(CultureInfo.InvariantCulture) : "") : Unknown)
                 + Lang.TranslateChinese("；系统 ") + (Environment.Is64BitOperatingSystem ? Lang.TranslateChinese("64 位") : Lang.TranslateChinese("32 位"))
-                + Lang.TranslateChinese("；XGame 进程 ") + (Environment.Is64BitProcess ? Lang.TranslateChinese("64 位") : Lang.TranslateChinese("32 位"));
+                + Lang.TranslateChinese("；XGameToolkit 进程 ") + (Environment.Is64BitProcess ? Lang.TranslateChinese("64 位") : Lang.TranslateChinese("32 位"));
         }
 
         private static string ReadTopology()
@@ -210,7 +210,7 @@ namespace XGameApp
                 Guid id = (Guid)Marshal.PtrToStructure(buffer, typeof(Guid));
                 string standard = StandardPlan(id);
                 if (standard != null) return standard;
-                return PowerPlan.ManagedPlanIsActive ? Lang.TranslateChinese("XGame 托管计划") : Lang.TranslateChinese("其他现有／OEM／自定义计划（不导出名称和标识）");
+                return PowerPlan.ManagedPlanIsActive ? Lang.TranslateChinese("XGameToolkit 托管计划") : Lang.TranslateChinese("其他现有／OEM／自定义计划（不导出名称和标识）");
             }
             finally { if (buffer != IntPtr.Zero) LocalFree(buffer); }
         }
@@ -220,7 +220,7 @@ namespace XGameApp
             if (PowerPlan.HandheldBypass) return Lang.TranslateChinese("已识别为掌机：不切换、不创建或维护托管电源计划，交给系统和厂商软件管理");
             if (PowerPlan.NoSwitchSelected) return Lang.TranslateChinese("不切换电源计划");
             if (PowerPlan.AutomaticSelection)
-                return Lang.TranslateChinese("由 XGame 调度；按 CPU 架构和智能/竞技场景选择托管计划，工作站/多处理器组/多插槽使用通用计划，电池沿用本机 DC 基准");
+                return Lang.TranslateChinese("由 XGameToolkit 调度；按 CPU 架构和智能/竞技场景选择托管计划，工作站/多处理器组/多插槽使用通用计划，电池沿用本机 DC 基准");
             Guid id;
             string standard = Guid.TryParse(PowerPlan.EffectivePlanId, out id) ? StandardPlan(id) : null;
             return Lang.TranslateChinese("用户指定：") + (standard ?? Lang.TranslateChinese("现有计划（不导出自定义名称和标识）"));

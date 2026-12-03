@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class PerformanceTuning
     {
@@ -152,19 +152,19 @@ namespace XGameApp
 
         internal static volatile bool EnvironmentWorkClosing;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<bool> CpuMitigationsSupportedForTest;
         internal static Func<WaitCallback, bool> EnvironmentQueueForTest;
         internal static Func<string> BootForTest;
 #endif
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static void ResetForTest()
         { lock (gate) { if (busy.Count != 0) throw new InvalidOperationException("A performance action is still running"); states.Clear(); EnvironmentWorkClosing = false; EnvironmentQueueForTest = null; } }
 #endif
 
         internal static string Boot()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BootForTest != null) return BootForTest();
 #endif
             return BootSessionIdentity.Read();
@@ -288,7 +288,7 @@ namespace XGameApp
 
         internal static bool CpuMitigationsExpansionSupported()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (CpuMitigationsSupportedForTest != null) return CpuMitigationsSupportedForTest();
 #endif
             try
@@ -596,7 +596,7 @@ namespace XGameApp
 
         internal static bool QueueEnvironmentWork(WaitCallback work)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (EnvironmentQueueForTest != null) return EnvironmentQueueForTest(work);
 #endif
             return ThreadPool.QueueUserWorkItem(work);

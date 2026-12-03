@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class OvernightPerformancePolicy
     {
@@ -6,7 +6,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_STABILITY_COMPARISON
+#if XGAMETOOLKIT_STABILITY_COMPARISON
                 return false;
 #else
                 return true;

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 显示信息有意不携带驱动键或控制目标身份
     internal sealed class OverviewGpuInfo

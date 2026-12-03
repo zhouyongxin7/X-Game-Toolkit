@@ -1,7 +1,7 @@
 using System;
 using System.Security.Principal;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SharedSpiManual
     {
@@ -19,13 +19,13 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal static Func<SpiOwnership> OwnerForTest;
         internal static void ResetForTest() { lock (sync) { OwnerForTest = null; } }
 #endif
         private static SpiOwnership Owner()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (OwnerForTest == null) throw new InvalidOperationException("Unmocked shared manual SPI storage is forbidden in isolated checks"); return OwnerForTest();
 #endif
             using (WindowsIdentity windowsIdentity = WindowsIdentity.GetCurrent())

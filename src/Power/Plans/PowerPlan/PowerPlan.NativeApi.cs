@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class PowerPlan
     {
@@ -141,13 +141,13 @@ namespace XGameApp
             return v;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         // 当前电源计划读取的替身入口 注入后自检构建里由它回答 测试也靠它看出哪条路径读过当前计划
         internal static Func<Guid?> CurrentPlanForTest = null;
 #endif
         private static Guid? Current()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (CurrentPlanForTest != null) return CurrentPlanForTest();
 #endif
             IntPtr guid;

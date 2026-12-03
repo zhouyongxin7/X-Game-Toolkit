@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal interface IManagedPowerLegacy3110Plans : IManagedPowerPlans
     {

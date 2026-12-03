@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class MaintenancePauseEngine
     {
@@ -83,7 +83,7 @@ namespace XGameApp
                         return true;
                     }
                     MaintenanceValue maintenanceValue = value;
-                    string toStringOffset = (value.Exists ? ("=" + ((int)value.Value).ToString(CultureInfo.InvariantCulture)) : "__xgame_absent__");
+                    string toStringOffset = (value.Exists ? ("=" + ((int)value.Value).ToString(CultureInfo.InvariantCulture)) : "__xgametoolkit_absent__");
                     if (!SaveLedger(toStringOffset + Separator + "=1"))
                     {
                         return false;
@@ -214,7 +214,7 @@ namespace XGameApp
                 return false;
             }
             string rawSnapshot = ((matchIndex < 0) ? raw : raw.Substring(0, matchIndex));
-            if (rawSnapshot == "__xgame_absent__")
+            if (rawSnapshot == "__xgametoolkit_absent__")
             {
                 absent = true;
                 return true;

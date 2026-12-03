@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class WindowsManualMemoryNative : IManualMemoryNative
     {
@@ -173,7 +173,7 @@ namespace XGameApp
 
         public int Execute(ManualMemoryStep step)
         {
-            if (step == ManualMemoryStep.XGameMemory)
+            if (step == ManualMemoryStep.XGameToolkitMemory)
             {
                 // 游戏会话内不调用 NtSetSystemInformation 不修剪工作集 也不刷新缓存
                 GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, false);

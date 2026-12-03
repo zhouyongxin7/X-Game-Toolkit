@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class PowerPlan
     {
@@ -136,7 +136,7 @@ namespace XGameApp
                 {
                     return false;
                 }
-                // 仅持有旧的 XGame 写入值 保留后续外部改动
+                // 仅持有旧的 XGameToolkit 写入值 保留后续外部改动
                 if (current != 100 || saved == 100) return true;
                 if (!(ac ? WriteAc(scheme, SubProcessor, setting, saved) : WriteDc(scheme, SubProcessor, setting, saved)))
                 {
@@ -178,7 +178,7 @@ namespace XGameApp
                 }
                 catch
                 {
-                    message = "XGAME";
+                    message = "XGAMETOOLKIT";
                 }
             }
             uint numericValue = 2166136261u;

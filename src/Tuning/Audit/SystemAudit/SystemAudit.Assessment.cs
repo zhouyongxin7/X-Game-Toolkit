@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class SystemAudit
     {

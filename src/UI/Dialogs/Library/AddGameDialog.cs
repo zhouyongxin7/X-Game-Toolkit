@@ -6,7 +6,7 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal class AddGameDialog : Form
     {
@@ -731,7 +731,7 @@ namespace XGameApp
                 {
                     if (!string.IsNullOrEmpty(error))
                     {
-                        XGameDialog.Warn(this, "XGAME AUTO", error);
+                        XGameToolkitDialog.Warn(this, "X Game Toolkit", error);
                     }
                     return;
                 }
@@ -872,11 +872,11 @@ namespace XGameApp
                         Merge(hits, RowKind.Picked);
                         if (emptyFolders.Count > 0)
                         {
-                            XGameDialog.Warn(this, "XGAME AUTO", Lang.T("scan.folder.none") + "\r\n" + string.Join("\r\n", emptyFolders.ToArray()));
+                            XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("scan.folder.none") + "\r\n" + string.Join("\r\n", emptyFolders.ToArray()));
                         }
                         else if (firstError != null && hits.Count == 0)
                         {
-                            XGameDialog.Warn(this, "XGAME AUTO", firstError);
+                            XGameToolkitDialog.Warn(this, "X Game Toolkit", firstError);
                         }
                     });
                 }

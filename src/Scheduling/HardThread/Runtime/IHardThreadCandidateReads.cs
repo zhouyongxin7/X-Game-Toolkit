@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal interface IHardThreadCandidateReads
     {

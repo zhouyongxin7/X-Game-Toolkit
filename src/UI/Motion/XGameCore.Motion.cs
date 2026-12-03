@@ -5,9 +5,9 @@ using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-    internal sealed partial class XGameCore
+    internal sealed partial class XGameToolkitCore
     {
         private int motionPreview = -1;
         private PerformancePreset artworkMode;

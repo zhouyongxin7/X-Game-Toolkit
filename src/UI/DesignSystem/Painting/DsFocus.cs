@@ -1,16 +1,16 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class DsFocus
     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static bool ForceCuesForTest;
 #endif
         public static bool Wants(bool focused, bool showCues, bool interactive)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ForceCuesForTest) return interactive;
 #endif
             if (focused && showCues)

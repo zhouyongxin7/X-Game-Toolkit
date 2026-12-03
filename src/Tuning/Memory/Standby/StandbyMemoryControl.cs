@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class StandbyMemoryControl : IStandbyMemoryControl
     {
@@ -66,7 +66,7 @@ namespace XGameApp
 
             private static void RefuseNativeInTests()
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 throw new InvalidOperationException("Standby memory native access requires an injected test double.");
 #endif
             }

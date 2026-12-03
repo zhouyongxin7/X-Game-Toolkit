@@ -6,7 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 贡献者卡片墙 头像圆形裁切 读不出头像时画首字母 点卡片打开对方的 GitHub 主页
     internal sealed class ContributorWall : Control

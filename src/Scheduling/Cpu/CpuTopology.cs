@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class CpuTopology
     {
@@ -1153,7 +1153,7 @@ namespace XGameApp
             return CountSetBits(mask) + Lang.T("t.cputopology.2") + string.Join(",", list.ToArray());
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static void InjectTopologyForTest(ulong all, ulong[] cores, ulong[] dies,
             ulong perf, ulong eff, ulong bigL3, ulong smallL3, bool hybrid, bool asym)
         {

@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal class TechSelect : FxControl
     {
@@ -348,7 +348,7 @@ namespace XGameApp
             if (contextMenuStrip != null)
             {
                 dropdown.Show(contextMenuStrip);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (false)
 #endif
                 if (dropdown.Menu == contextMenuStrip && selectedIndex >= 0 && selectedIndex < contextMenuStrip.Items.Count)
@@ -358,7 +358,7 @@ namespace XGameApp
                 Invalidate();
             }
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
 
         internal void OpenDropDownForTest() { OpenDropDown(); }
 #endif

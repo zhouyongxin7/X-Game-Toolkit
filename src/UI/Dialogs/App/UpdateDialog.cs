@@ -6,7 +6,7 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class UpdateDialog : Form
     {
@@ -68,7 +68,7 @@ namespace XGameApp
             this.install = install;
             latestVersion = latest != null && latest.Ok && UpdateChecker.IsNewer(latest.Latest, App.Version) ? latest.Latest : null;
             Name = "SelfUpdateDialog";
-            Text = T("XGame 软件更新", "XGame software update");
+            Text = T("XGameToolkit 软件更新", "XGameToolkit software update");
             AccessibleName = Text;
             FormBorderStyle = FormBorderStyle.None;
             StartPosition = FormStartPosition.CenterParent;
@@ -83,7 +83,7 @@ namespace XGameApp
             DoubleBuffered = true;
             SetStyle(ControlStyles.ResizeRedraw | ControlStyles.OptimizedDoubleBuffer, true);
 
-            caption = Label("XGAME  //  " + T("软件更新", "SOFTWARE UPDATE"), "UpdateCaption", Theme.UI(9f, true), Theme.Dim);
+            caption = Label("X Game Toolkit  //  " + T("软件更新", "SOFTWARE UPDATE"), "UpdateCaption", Theme.UI(9f, true), Theme.Dim);
             title = Label(T("软件更新", "Software update"), "UpdateTitle", Theme.UI(17f, true), Theme.Fg);
             summary = Label("", "UpdateSummary", Theme.UI(9f, false), Theme.Dim);
             versions = Label("", "UpdateVersions", Theme.UI(9f, true), Theme.Fg);
@@ -194,8 +194,8 @@ namespace XGameApp
             {
                 stoppedRuntime = true;
                 ShowManual(failure);
-                summary.Text = T("守护已停止。请退出 XGame，下载新版后重新打开。", "The guard has stopped. Exit XGame, download the latest version, then reopen it.");
-                footer.Text = T("关闭此窗口将退出 XGame，恢复记录会保留。", "Closing this window exits XGame. Recovery records are retained.");
+                summary.Text = T("守护已停止。请退出 XGameToolkit，下载新版后重新打开。", "The guard has stopped. Exit XGameToolkit, download the latest version, then reopen it.");
+                footer.Text = T("关闭此窗口将退出 XGameToolkit，恢复记录会保留。", "Closing this window exits XGameToolkit. Recovery records are retained.");
                 Arrange();
             });
         }
@@ -361,15 +361,15 @@ namespace XGameApp
             state = value;
             bool manual = value == "manual";
             bool active = value == "checking" || value == "downloading" || value == "verifying" || value == "installing";
-            Text = manual ? T("XGame 手动更新", "XGame manual update") : T("XGame 软件更新", "XGame software update");
-            caption.Text = "XGAME  //  " + (manual ? T("手动更新", "MANUAL UPDATE") : T("软件更新", "SOFTWARE UPDATE"));
+            Text = manual ? T("XGameToolkit 手动更新", "XGameToolkit manual update") : T("XGameToolkit 软件更新", "XGameToolkit software update");
+            caption.Text = "X Game Toolkit  //  " + (manual ? T("手动更新", "MANUAL UPDATE") : T("软件更新", "SOFTWARE UPDATE"));
             title.Text = manual ? T("手动更新", "Manual update") : value == "cancelled" ? T("更新已取消", "Update cancelled") : value == "ready" ? T("发现新版本", "Update available") : value == "ahead" ? T("无需更新", "No update needed", "更新は不要です") : value == "current" ? T("已是最新版本", "You're up to date") : value == "downloading" ? T("正在下载更新", "Downloading update") : value == "verifying" ? T("正在校验更新包", "Verifying update") : value == "installing" ? T("正在准备安装", "Preparing installation") : T("正在检查更新", "Checking for updates");
             summary.Text = manual ? T("自动更新失败后已切换为手动更新，请选择下方下载入口。", "Automatic update failed. Choose a manual download below.")
                 : value == "cancelled" ? T("操作已取消，原程序未变更。可以重新检查更新或关闭窗口。", "Operation cancelled; the original program is unchanged. Check again or close this window.")
                 : value == "ahead" ? T("当前版本高于线上版本，无需更新。", "Your version is newer than the online release. No update is needed.", "現在のバージョンは公開版より新しいため、更新は不要です。")
-                : value == "current" ? T("当前运行的是 XGame v", "You are running XGame v") + App.Version
+                : value == "current" ? T("当前运行的是 XGameToolkit v", "You are running XGameToolkit v") + App.Version
                 : value == "ready" ? T("点击更新后自动下载、替换原 EXE 并启动新版；成功后删除旧版。", "Download, replace the original EXE and restart automatically; remove the old version after a successful start.")
-                : value == "installing" ? T("正在安全停止运行，更新窗口将在程序退出后继续安装。", "Safely stopping XGame. The updater will continue after the app exits.")
+                : value == "installing" ? T("正在安全停止运行，更新窗口将在程序退出后继续安装。", "Safely stopping XGameToolkit. The updater will continue after the app exits.")
                 : T("下载并校验完成后自动替换程序，然后重新启动。", "After download and verification, replace the program and restart.");
             versions.Text = T("当前 v", "Current v") + App.Version
                 + (value == "ahead" && !string.IsNullOrEmpty(latestVersion)
@@ -395,7 +395,7 @@ namespace XGameApp
             start.Text = value == "cancelled" ? T("重新检查", "Check again") : manual ? T("重试自动更新", "Retry automatic update") : T("立即更新", "Update now");
             cancel.Visible = true;
             cancel.Enabled = !installing;
-            cancel.Text = stoppedRuntime ? T("退出 XGame", "Exit XGame") : active ? T("取消更新", "Cancel update") : manual || value == "cancelled" ? T("关闭", "Close") : value == "current" || value == "ahead" ? T("完成", "Done", "完了") : T("稍后更新", "Later");
+            cancel.Text = stoppedRuntime ? T("退出 XGameToolkit", "Exit XGameToolkit") : active ? T("取消更新", "Cancel update") : manual || value == "cancelled" ? T("关闭", "Close") : value == "current" || value == "ahead" ? T("完成", "Done", "完了") : T("稍后更新", "Later");
             close.Enabled = !busy;
             footer.Text = manual ? T("更新已停止，个人数据与恢复记录保留。", "Update stopped; personal data and recovery records retained.") : T("游戏库、白名单、个人设置与恢复记录将保留", "Your library, whitelist, settings and recovery records are retained");
             Arrange();

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 进程亲和性会改变已有线程掩码 因此拒绝游戏自行设置的线程掩码或 CPU Sets 这项有界准入检查不承诺全生命周期的线程状态恢复
 

@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class NetTweak
     {
@@ -13,7 +13,7 @@ namespace XGameApp
 
         private static readonly object lk = new object();
 
-        public static bool RepairedByXGame
+        public static bool RepairedByXGameToolkit
         {
             get
             {

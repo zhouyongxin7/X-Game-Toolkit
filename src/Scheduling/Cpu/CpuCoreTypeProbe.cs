@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 物理核及同核线程关系来自 Windows 探测只报告实际采样逻辑处理器的类型
     internal static class CpuCoreTypeProbe
@@ -19,7 +19,7 @@ namespace XGameApp
             return ReadInternal(allMask, null, out reason);
         }
 
-#if XGAME_CORE_TYPE_TESTS
+#if XGAMETOOLKIT_CORE_TYPE_TESTS
         internal static int[] ReadForTest(ulong allMask, Func<uint, uint, uint[]> query, out string reason)
         {
             if (query == null) throw new ArgumentNullException("query");
@@ -57,7 +57,7 @@ namespace XGameApp
                     catch (Exception) { result = Unknown(); outcome = "cpuid-probe-failed"; }
                 });
                 worker.IsBackground = true;
-                worker.Name = "XGame CPU type inspection";
+                worker.Name = "XGameToolkit CPU type inspection";
                 worker.Start();
                 // 返回前等待有界工作线程结束 确保亲和性恢复不会超出其生命周期
                 while (true)
@@ -181,7 +181,7 @@ namespace XGameApp
             internal ushort ProcessorLevel, ProcessorRevision;
         }
 
-        // CPUID 指令由原生组件执行 见 NativeCpu 和 src/Native/XGameCpu.cpp
+        // CPUID 指令由原生组件执行 见 NativeCpu 和 src/Native/XGameToolkitCpu.cpp
         private sealed class CpuIdReader : IDisposable
         {
             private NativeCpu.CpuidFunction invoke;

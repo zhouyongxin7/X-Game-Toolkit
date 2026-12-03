@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 仅调度已接管属性的运行期维护 不授予首次写入 换角色或恢复的重试权限
     internal sealed class ThreadRuntimeCorrectionPolicy

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SpiOwnerEvidence
     {
@@ -48,7 +48,7 @@ namespace XGameApp
             OwnerDigest = owner;
             EvidenceDigest = evidence;
         }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal static SpiOwnerEvidence ForTest(SpiOwnerRecord record, string evidence)
         { return new SpiOwnerEvidence(SpiOwnerRecord.Digest(record.Bytes()), evidence); }
 #endif

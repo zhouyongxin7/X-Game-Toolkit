@@ -2,9 +2,9 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-    internal static class XGameWordmark
+    internal static class XGameToolkitWordmark
     {
         internal static GraphicsPath Create(Rectangle bounds)
         {

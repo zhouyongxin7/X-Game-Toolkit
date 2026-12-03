@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class OptionalServiceControl : IOptionalServiceControl, IOptionalServiceStopClassification
     {
@@ -851,7 +851,7 @@ namespace XGameApp
 
         private static void RefuseNativeInTests()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             throw new InvalidOperationException("Optional service checks must use a mocked service control in tests.");
 #endif
         }

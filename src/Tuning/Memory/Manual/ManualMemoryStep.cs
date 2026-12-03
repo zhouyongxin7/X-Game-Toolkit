@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum ManualMemoryStep
     {
@@ -8,6 +8,6 @@ namespace XGameApp
         RegistryCache,
         ModifiedPages,
         StandbyLists,
-        XGameMemory
+        XGameToolkitMemory
     }
 }

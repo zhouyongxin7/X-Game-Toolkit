@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 每个游戏单独保存自动双核或手动选核
     // 优先级在深度调优里逐游戏设置 这里没有资源或提优开关

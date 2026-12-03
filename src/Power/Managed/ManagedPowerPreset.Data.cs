@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class ManagedPowerPreset
     {

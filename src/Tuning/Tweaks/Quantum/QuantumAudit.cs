@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class QuantumAudit
     {
@@ -13,7 +13,7 @@ namespace XGameApp
 
             internal bool Warn;
 
-            // 前台时间片已下线 只剩 XGame 自己留下的记录可以在体检里一键恢复
+            // 前台时间片已下线 只剩 XGameToolkit 自己留下的记录可以在体检里一键恢复
             internal bool CanRestore;
         }
 
@@ -89,7 +89,7 @@ namespace XGameApp
             if (owned != null && owned == current)
             {
                 finding.Value = PerformancePolicy.Text("待恢复原值", "Original pending restore");
-                finding.Note = Shown(current) + PerformancePolicy.Text("由已下线的「前台时间片」设置，XGame 会自动恢复原值，也可点「恢复」立即还原。", " Set by the retired Foreground quantum option. XGame restores the original automatically, or choose Restore now.");
+                finding.Note = Shown(current) + PerformancePolicy.Text("由已下线的「前台时间片」设置，XGameToolkit 会自动恢复原值，也可点「恢复」立即还原。", " Set by the retired Foreground quantum option. XGameToolkit restores the original automatically, or choose Restore now.");
                 finding.CanRestore = true;
                 return finding;
             }

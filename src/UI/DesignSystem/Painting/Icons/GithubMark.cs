@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // GitHub 标志 取自 octicons mark-github 16 像素路径 按 SVG 路径语法解析成矢量 任意缩放都清晰
     internal static class GithubMark

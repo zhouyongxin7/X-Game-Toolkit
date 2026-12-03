@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class DropdownHost : IDisposable
     {
@@ -188,7 +188,7 @@ namespace XGameApp
                 {
                     next.Size = rectangle2.Size;
                 }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (false)
 #endif
                 try

@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class LaboratorySelection
     {
@@ -67,7 +67,7 @@ namespace XGameApp
         private long recoveryNext;
         private string failure = "";
         private readonly Dictionary<string, string> states = new Dictionary<string, string>();
-#if XGAME_SELFTEST && !XGAME_LAB_COMPOSITION
+#if XGAMETOOLKIT_SELFTEST && !XGAMETOOLKIT_LAB_COMPOSITION
         internal Action<LaboratorySelection> ApplyForTest;
         internal Func<bool> RestoreForTest;
         internal Func<long> ClockForTest;
@@ -76,7 +76,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST && !XGAME_LAB_COMPOSITION
+#if XGAMETOOLKIT_SELFTEST && !XGAMETOOLKIT_LAB_COMPOSITION
                 if (ClockForTest != null) return ClockForTest();
 #endif
                 return DateTime.UtcNow.Ticks;
@@ -86,7 +86,7 @@ namespace XGameApp
         {
             this.powerGate = powerGate;
             restored = !recoveryRequired;
-#if !XGAME_SELFTEST || XGAME_LAB_COMPOSITION
+#if !XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_LAB_COMPOSITION
             restored = restored && !LaboratoryPower.HasResidue && !LaboratoryGpu.HasResidue;
 #endif
             powerDirty = gpuDirty = !restored;
@@ -99,7 +99,7 @@ namespace XGameApp
                 if (value <= session) return;
                 session = value; failedIntents.Clear(); recovery.BeginSession(value); recoveryNext = 0;
             }
-#if !XGAME_SELFTEST || XGAME_LAB_COMPOSITION
+#if !XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_LAB_COMPOSITION
             LaboratoryPower.BeginAutomaticCycle(value);
             LaboratoryGpu.BeginAutomaticCycle(value);
 #endif
@@ -110,7 +110,7 @@ namespace XGameApp
         { lock (gate) { string state; return states.TryGetValue(key, out state) ? state : PerformancePolicy.Text("等待执行", "Pending"); } }
         private void PublishStates()
         {
-#if !XGAME_SELFTEST || XGAME_LAB_COMPOSITION
+#if !XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_LAB_COMPOSITION
             var next = new Dictionary<string, string>();
             next[LaboratoryPower.EppKey] = LaboratoryPower.State(LaboratoryPower.EppKey);
             next[LaboratoryPower.IdleKey] = LaboratoryPower.State(LaboratoryPower.IdleKey);
@@ -133,7 +133,7 @@ namespace XGameApp
                 if (desired.Any) restored = false;
                 if (worker == null && (desired.Any || !restored))
                 {
-                    worker = new Thread(Loop) { IsBackground = true, Name = "XGame.Laboratory", Priority = ThreadPriority.BelowNormal };
+                    worker = new Thread(Loop) { IsBackground = true, Name = "XGameToolkit.Laboratory", Priority = ThreadPriority.BelowNormal };
                     worker.Start();
                 }
                 wake.Set();
@@ -141,7 +141,7 @@ namespace XGameApp
         }
         private void Apply(LaboratorySelection value, long expectedSession)
         {
-#if XGAME_SELFTEST && !XGAME_LAB_COMPOSITION
+#if XGAMETOOLKIT_SELFTEST && !XGAMETOOLKIT_LAB_COMPOSITION
             if (ApplyForTest == null) throw new InvalidOperationException("Unmocked laboratory apply");
             ApplyForTest(value); return;
 #else
@@ -156,7 +156,7 @@ namespace XGameApp
         }
         private bool Restore(long expectedSession)
         {
-#if XGAME_SELFTEST && !XGAME_LAB_COMPOSITION
+#if XGAMETOOLKIT_SELFTEST && !XGAMETOOLKIT_LAB_COMPOSITION
             if (RestoreForTest == null) throw new InvalidOperationException("Unmocked laboratory restore");
             return RestoreForTest();
 #else
@@ -212,7 +212,7 @@ namespace XGameApp
         {
             long capturedSession;
             lock (gate) capturedSession = session;
-#if XGAME_SELFTEST && !XGAME_LAB_COMPOSITION
+#if XGAMETOOLKIT_SELFTEST && !XGAMETOOLKIT_LAB_COMPOSITION
             lock (gate) if (!recovery.CanAttempt("restore", Now, 3)) { recovery.ReportRecovery("restore", 3); return false; }
             bool ok = false;
             try { ok = Restore(capturedSession); return ok; }
@@ -230,7 +230,7 @@ namespace XGameApp
         }
         private bool RecoveryExhausted()
         {
-#if XGAME_SELFTEST && !XGAME_LAB_COMPOSITION
+#if XGAMETOOLKIT_SELFTEST && !XGAMETOOLKIT_LAB_COMPOSITION
             lock (gate) return recovery.Exhausted("restore", 3);
 #else
             bool powerPending, gpuPending;

@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SelfUpdateInstallerWindow : Form
     {
@@ -14,11 +14,11 @@ namespace XGameApp
 
         internal SelfUpdateInstallerWindow()
         {
-            Text = "XGAME // " + T("软件更新", "Software update");
+            Text = "X Game Toolkit // " + T("软件更新", "Software update");
             Font = Theme.UI(9f, false); BackColor = Theme.Card; ForeColor = Theme.Fg;
             FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = true; ControlBox = false;
             StartPosition = FormStartPosition.CenterScreen; ClientSize = new Size(Theme.S(600), Theme.S(350));
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
             if (SelfUpdateInstaller.FixtureRoot != null) { StartPosition = FormStartPosition.Manual; Location = new Point(-32000, -32000); ShowInTaskbar = false; }
 #endif
             heading = MakeLabel(T("正在准备更新", "Preparing update"), 24, 24, 552, 36); heading.Font = Theme.UI(16f, true);
@@ -50,14 +50,14 @@ namespace XGameApp
             Post(delegate
             {
                 busy = false; ControlBox = true;
-                Text = "XGAME // " + T("手动更新", "Manual update");
+                Text = "X Game Toolkit // " + T("手动更新", "Manual update");
                 heading.Text = T("手动更新", "Manual update"); detail.Text = T("自动更新未完成，请通过备用入口下载最新版。", "Automatic update did not complete. Download the latest release using an alternate link.");
                 progress.Visible = false; status.SetBounds(Theme.S(24), Theme.S(130), Theme.S(552), Theme.S(112)); status.Text = reason;
                 warning.Visible = false; buttons.Controls.Clear();
                 AddButton(T("关闭", "Close"), delegate { Close(); });
                 AddButton("GitHub", delegate { Open(App.ManualUpdateGithubUrl); });
                 AddButton(T("夸克下载入口", "Quark download"), delegate { Open(App.ManualUpdateQuarkUrl); });
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
                 if (SelfUpdateInstaller.FixtureRoot != null)
                 {
                     Timer timer = new Timer { Interval = 700 }; timer.Tick += delegate { timer.Stop(); timer.Dispose(); if (!IsDisposed) Close(); }; timer.Start();

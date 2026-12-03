@@ -5,7 +5,7 @@ using System.Security.Principal;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SharedSpiBootstrap
     {
@@ -80,7 +80,7 @@ namespace XGameApp
 
         internal static SpiBootstrapResult Initialize(Program.MainInstanceBootstrapLease originalMain)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             throw new InvalidOperationException("Unmocked SPI bootstrap store access is forbidden in isolated checks");
 #endif
             if (originalMain == null)
@@ -100,7 +100,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal static SpiBootstrapResult InitializeForTest(Program.MainInstanceBootstrapLease originalMain, string sid, SpiOwnerFileStore store, SpiOwnership owner)
         { originalMain.ClaimBootstrap(); return InitializeCore(originalMain, sid, store, owner); }
 #endif
@@ -140,7 +140,7 @@ namespace XGameApp
             }
             SpiLegacyMigrationPlan spiLegacyMigrationPlan = ((list.Count == 0 && !hasLegacyMigration) ? null : SpiLegacyMigrationPlan.Prepare(sid, store, list, hasLegacyMigration));
             originalMain.RequireCurrent();
-            byte[] bytes = new UTF8Encoding(false, true).GetBytes("xgame-spi-initialization-3\nuser_sid\t" + sid + "\nnonce\t" + Guid.NewGuid().ToString("N") + "\nlegacy_closure\tnone\nmain\toriginal-single-instance-lease-v1\n");
+            byte[] bytes = new UTF8Encoding(false, true).GetBytes("xgametoolkit-spi-initialization-3\nuser_sid\t" + sid + "\nnonce\t" + Guid.NewGuid().ToString("N") + "\nlegacy_closure\tnone\nmain\toriginal-single-instance-lease-v1\n");
             BootstrapProof proof = new BootstrapProof(mintWitness, originalMain, sid, store.PathName, bytes, spiLegacyMigrationPlan);
             if (spiLegacyMigrationPlan == null)
             {

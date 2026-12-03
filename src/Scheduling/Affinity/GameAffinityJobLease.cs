@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GameAffinityJobRecord
     {
@@ -80,7 +80,7 @@ namespace XGameApp
 
     internal static class GameAffinityJobReceiptStore
     {
-        private const string MutexName = "Local\\XGame.GameAffinity.ReceiptWriter.V1";
+        private const string MutexName = "Local\\XGameToolkit.GameAffinity.ReceiptWriter.V1";
 
         private static bool Access(Func<List<GameAffinityJobRecord>, bool> action, bool write)
         {
@@ -421,7 +421,7 @@ namespace XGameApp
                 entry.Record.Original = entry.Original; entry.Record.Desired = desiredMask; entry.Record.Phase = "armed";
                 entry.Record.ThreadRecoveryRoot = threadRoot;
                 if (!GameAffinityJobReceiptStore.Save(entry.Record)) { entry.Pending = true; reason = "receipt-arm"; return false; }
-                // 写入前先往游戏进程里放锚点 XGame 中途退出后下次启动能按回执里的名字重开 Job 解除限制并写回原范围
+                // 写入前先往游戏进程里放锚点 XGameToolkit 中途退出后下次启动能按回执里的名字重开 Job 解除限制并写回原范围
                 // 锚点放不进去就不加限制 绝不持有崩溃后无法解除的限制
                 string failure = null;
                 if (!entry.Anchored)

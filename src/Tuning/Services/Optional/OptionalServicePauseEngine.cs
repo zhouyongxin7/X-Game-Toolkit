@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class OptionalServicePauseEngine
     {

@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class MpoTweak
     {
@@ -10,11 +10,11 @@ namespace XGameApp
 
         private static readonly ReversibleReg Overlay = new ReversibleReg(Registry.LocalMachine, "SOFTWARE\\Microsoft\\Windows\\Dwm", Val, RegistryValueKind.DWord, "PrevMpoOverlay");
 
-        public static bool DisabledByXGame
+        public static bool DisabledByXGameToolkit
         {
             get
             {
-                return Settings.Load("MpoOffByXGame", false);
+                return Settings.Load("MpoOffByXGameToolkit", false);
             }
         }
 
@@ -49,7 +49,7 @@ namespace XGameApp
                     restored = Overlay.Restore();
                     hadOwnedSetting = true;
                 }
-                else if (DisabledByXGame && CurrentlyDisabled())
+                else if (DisabledByXGameToolkit && CurrentlyDisabled())
                 {
                     restored = RemoveValue();
                     hadOwnedSetting = true;
@@ -58,8 +58,8 @@ namespace XGameApp
                 {
                     return false;
                 }
-                Settings.Save("MpoOffByXGame", false);
-                if (Settings.Load("MpoOffByXGame", true))
+                Settings.Save("MpoOffByXGameToolkit", false);
+                if (Settings.Load("MpoOffByXGameToolkit", true))
                 {
                     return false;
                 }

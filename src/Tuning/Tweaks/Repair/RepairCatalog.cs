@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class RepairCatalog
     {
         private static readonly RepairTweak[] Items = new RepairTweak[4]
         {
-            new RepairTweak("net", () => NetTweak.NeedsRepair(), () => NetTweak.Repair(), () => NetTweak.Restore(), () => NetTweak.Describe(), () => NetTweak.RepairedByXGame),
-            new RepairTweak("quantum", () => QuantumTweak.NeedsRepair(), () => QuantumTweak.Repair(), () => QuantumTweak.Restore(), () => QuantumTweak.Describe(), () => QuantumTweak.RepairedByXGame),
-            new RepairTweak("linkmetric", () => LinkMetricTweak.NeedsRepair(), () => LinkMetricTweak.Repair(), () => LinkMetricTweak.Restore(), () => LinkMetricTweak.Describe(), () => LinkMetricTweak.RepairedByXGame),
-            new RepairTweak("fth", () => FthTweak.NeedsRepair(), () => FthTweak.Repair(), () => FthTweak.Restore(), () => FthTweak.Describe(), () => FthTweak.RepairedByXGame)
+            new RepairTweak("net", () => NetTweak.NeedsRepair(), () => NetTweak.Repair(), () => NetTweak.Restore(), () => NetTweak.Describe(), () => NetTweak.RepairedByXGameToolkit),
+            new RepairTweak("quantum", () => QuantumTweak.NeedsRepair(), () => QuantumTweak.Repair(), () => QuantumTweak.Restore(), () => QuantumTweak.Describe(), () => QuantumTweak.RepairedByXGameToolkit),
+            new RepairTweak("linkmetric", () => LinkMetricTweak.NeedsRepair(), () => LinkMetricTweak.Repair(), () => LinkMetricTweak.Restore(), () => LinkMetricTweak.Describe(), () => LinkMetricTweak.RepairedByXGameToolkit),
+            new RepairTweak("fth", () => FthTweak.NeedsRepair(), () => FthTweak.Repair(), () => FthTweak.Restore(), () => FthTweak.Describe(), () => FthTweak.RepairedByXGameToolkit)
         };
 
         public static IEnumerable<RepairTweak> All

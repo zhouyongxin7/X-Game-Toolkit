@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 识别不设次数上限 失败后每 30 秒重试 只在游戏前台采集
     internal sealed class ThreadLayoutCaptureRequest
@@ -206,7 +206,7 @@ namespace XGameApp
             UnifiedThreadCaptureEvidence evidence;
             bool changedDuringCapture, reservationUnavailable, recoveringReservation, frozen = false, final, firstFailure = false;
             int retrySeconds = 0;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             bool usable;
 #endif
             int completedAttempts;
@@ -275,7 +275,7 @@ namespace XGameApp
                     finalFailureKey = sample == null ? "lib.runtime.capture.failed" : sample.LibraryFailureKey();
                 pendingFailure = final || reservationUnavailable ? null : ShortReason(evidence.FailureReason);
                 completedAttempts = attempts;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 usable = frozen;
                 if (sample != null && sample.Relation != null)
                     usable = !canceled && sample.Pid == Pid && sample.Birth == Birth
@@ -308,7 +308,7 @@ namespace XGameApp
                 if (sample.ThreadIdentityReadFailures > 0)
                     detail += Logger.Text("；首个未核验TID=", "; firstUnverifiedTid=") + sample.FirstUnverifiedThreadId + Logger.Text("；身份错误码=", "; identityError=") + sample.FirstThreadIdentityError
                         + Logger.Text("；身份失败阶段=", "; identityFailurePhase=") + sample.FirstThreadIdentityStage;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (sample.Relation != null)
                 {
                     detail += Logger.Text("；关系可用=", "; relationUsable=") + usable

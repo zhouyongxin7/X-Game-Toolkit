@@ -5,9 +5,9 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-    internal sealed class XGameDialog : Form
+    internal sealed class XGameToolkitDialog : Form
     {
         private const int DlgW = 468;
 
@@ -211,14 +211,14 @@ namespace XGameApp
             }
         }
 
-        private XGameDialog(string dlgTitle, string dlgBody, DlgKind dlgKind, string okText, string cancelText, Control extra, int width)
+        private XGameToolkitDialog(string dlgTitle, string dlgBody, DlgKind dlgKind, string okText, string cancelText, Control extra, int width)
             : this(dlgTitle, dlgBody, dlgKind, okText, cancelText, extra, width, null)
         {
         }
 
-        private XGameDialog(string dlgTitle, string dlgBody, DlgKind dlgKind, string okText, string cancelText, Control extra, int width, IWin32Window owner)
+        private XGameToolkitDialog(string dlgTitle, string dlgBody, DlgKind dlgKind, string okText, string cancelText, Control extra, int width, IWin32Window owner)
         {
-            XGameDialog xgameDialog = this;
+            XGameToolkitDialog xgametoolkitDialog = this;
             title = dlgTitle ?? "";
             body = dlgBody ?? "";
             kind = dlgKind;
@@ -279,9 +279,9 @@ namespace XGameApp
             ok.Name = "dialogAccept";
             ok.Click += delegate
             {
-                if (xgameDialog.CloseDelayPending) return;
-                xgameDialog.DialogResult = DialogResult.OK;
-                xgameDialog.Close();
+                if (xgametoolkitDialog.CloseDelayPending) return;
+                xgametoolkitDialog.DialogResult = DialogResult.OK;
+                xgametoolkitDialog.Close();
             };
             base.Controls.Add(ok);
             PillButton pillButton = null;
@@ -308,27 +308,27 @@ namespace XGameApp
             base.AcceptButton = null;
             base.KeyDown += delegate(object s, KeyEventArgs e)
             {
-                if (xgameDialog.CloseDelayPending && (e.KeyCode == Keys.Return || (e.KeyCode == Keys.Escape && !xgameDialog.cancelDuringDelay)))
+                if (xgametoolkitDialog.CloseDelayPending && (e.KeyCode == Keys.Return || (e.KeyCode == Keys.Escape && !xgametoolkitDialog.cancelDuringDelay)))
                 {
                     e.SuppressKeyPress = e.Handled = true;
                     return;
                 }
                 if (e.KeyCode == Keys.Escape)
                 {
-                    xgameDialog.DialogResult = ((!xgameDialog.cancellable) ? DialogResult.OK : DialogResult.Cancel);
-                    xgameDialog.Close();
+                    xgametoolkitDialog.DialogResult = ((!xgametoolkitDialog.cancellable) ? DialogResult.OK : DialogResult.Cancel);
+                    xgametoolkitDialog.Close();
                 }
                 else if (e.KeyCode == Keys.Return)
                 {
-                    if (xgameDialog.secondaryActionButton != null && xgameDialog.secondaryActionButton.ContainsFocus)
+                    if (xgametoolkitDialog.secondaryActionButton != null && xgametoolkitDialog.secondaryActionButton.ContainsFocus)
                     {
                         e.SuppressKeyPress = e.Handled = true;
-                        xgameDialog.secondaryActionButton.PerformClick();
+                        xgametoolkitDialog.secondaryActionButton.PerformClick();
                     }
                     else
                     {
-                        xgameDialog.DialogResult = DialogResult.OK;
-                        xgameDialog.Close();
+                        xgametoolkitDialog.DialogResult = DialogResult.OK;
+                        xgametoolkitDialog.Close();
                     }
                 }
             };
@@ -373,9 +373,9 @@ namespace XGameApp
             }
         }
 
-        internal static XGameDialog CreateTuningIntro(IWin32Window owner)
+        internal static XGameToolkitDialog CreateTuningIntro(IWin32Window owner)
         {
-            var dialog = new XGameDialog(Lang.T("tuning.intro.title"), Lang.T("tuning.intro.body"),
+            var dialog = new XGameToolkitDialog(Lang.T("tuning.intro.title"), Lang.T("tuning.intro.body"),
                 DlgKind.Info, Lang.T("tuning.intro.accept"), null, null, 600, owner);
             var accept = (PillButton)dialog.Controls["dialogAccept"];
             dialog.closeDelay = new Stopwatch();
@@ -404,9 +404,9 @@ namespace XGameApp
         }
 
         // 带倒计时的确认框 倒计时结束前确认和回车都不生效 取消 Esc 和关闭窗口随时可用
-        internal static XGameDialog CreateDelayedConfirm(IWin32Window owner, string title, string body, DlgKind kind, int seconds)
+        internal static XGameToolkitDialog CreateDelayedConfirm(IWin32Window owner, string title, string body, DlgKind kind, int seconds)
         {
-            var dialog = new XGameDialog(title, body, kind, Lang.T("dlg.confirm"), Lang.T("dlg.cancel"), null, DlgW, owner);
+            var dialog = new XGameToolkitDialog(title, body, kind, Lang.T("dlg.confirm"), Lang.T("dlg.cancel"), null, DlgW, owner);
             var accept = (PillButton)dialog.Controls["dialogAccept"];
             var cancel = (PillButton)dialog.Controls["dialogCancel"];
             dialog.closeDelaySeconds = Math.Max(1, seconds);
@@ -437,7 +437,7 @@ namespace XGameApp
 
         public static bool ConfirmAfterDelay(IWin32Window owner, string title, string body, DlgKind kind, int seconds)
         {
-            using (XGameDialog dialog = CreateDelayedConfirm(owner, title, body, kind, seconds))
+            using (XGameToolkitDialog dialog = CreateDelayedConfirm(owner, title, body, kind, seconds))
             {
                 return ((owner != null) ? dialog.ShowDialog(owner) : dialog.ShowDialog()) == DialogResult.OK;
             }
@@ -511,14 +511,14 @@ namespace XGameApp
 
         private static DialogResult Run(IWin32Window owner, string title, string body, DlgKind kind, string okText, string cancelText)
         {
-            using (XGameDialog xgameDialog = new XGameDialog(title, body, kind, okText, cancelText, null, DlgW, owner))
+            using (XGameToolkitDialog xgametoolkitDialog = new XGameToolkitDialog(title, body, kind, okText, cancelText, null, DlgW, owner))
             {
                 Form form = owner as Form;
                 if (form == null || !form.Visible)
                 {
-                    xgameDialog.StartPosition = FormStartPosition.CenterScreen;
+                    xgametoolkitDialog.StartPosition = FormStartPosition.CenterScreen;
                 }
-                return (owner != null) ? xgameDialog.ShowDialog(owner) : xgameDialog.ShowDialog();
+                return (owner != null) ? xgametoolkitDialog.ShowDialog(owner) : xgametoolkitDialog.ShowDialog();
             }
         }
 
@@ -544,29 +544,29 @@ namespace XGameApp
 
         public static void Show(IWin32Window owner, string title, string body, Control content, int width)
         {
-            using (XGameDialog xgameDialog = new XGameDialog(title, body, DlgKind.Info, null, null, content, width, owner))
+            using (XGameToolkitDialog xgametoolkitDialog = new XGameToolkitDialog(title, body, DlgKind.Info, null, null, content, width, owner))
             {
                 Form form = owner as Form;
                 if (form == null || !form.Visible)
                 {
-                    xgameDialog.StartPosition = FormStartPosition.CenterScreen;
+                    xgametoolkitDialog.StartPosition = FormStartPosition.CenterScreen;
                 }
                 if (owner != null)
                 {
-                    xgameDialog.ShowDialog(owner);
+                    xgametoolkitDialog.ShowDialog(owner);
                 }
                 else
                 {
-                    xgameDialog.ShowDialog();
+                    xgametoolkitDialog.ShowDialog();
                 }
             }
         }
 
-        internal static XGameDialog CreateNoticeWithSecondaryAction(IWin32Window owner, string title, string body,
+        internal static XGameToolkitDialog CreateNoticeWithSecondaryAction(IWin32Window owner, string title, string body,
             string secondaryText, string secondaryFailureText, Func<bool> secondaryAction, int width)
         {
             if (secondaryAction == null) throw new ArgumentNullException("secondaryAction");
-            var dialog = new XGameDialog(title, body, DlgKind.Info, null, null, null, width, owner);
+            var dialog = new XGameToolkitDialog(title, body, DlgKind.Info, null, null, null, width, owner);
             var ok = (PillButton)dialog.Controls["dialogAccept"];
             var secondary = new PillButton(secondaryText, BtnKind.Normal) { Name = "dialogSecondary", Bg = Theme.Card, TabIndex = 0 };
             int textWidth = Math.Max(TextRenderer.MeasureText(secondaryText, secondary.Font).Width,
@@ -609,14 +609,14 @@ namespace XGameApp
 
         public static bool Confirm(IWin32Window owner, string title, string body, DlgKind kind, Control content, int width)
         {
-            using (XGameDialog xgameDialog = new XGameDialog(title, body, kind, Lang.T("dlg.confirm"), Lang.T("dlg.cancel"), content, width, owner))
+            using (XGameToolkitDialog xgametoolkitDialog = new XGameToolkitDialog(title, body, kind, Lang.T("dlg.confirm"), Lang.T("dlg.cancel"), content, width, owner))
             {
                 Form form = owner as Form;
                 if (form == null || !form.Visible)
                 {
-                    xgameDialog.StartPosition = FormStartPosition.CenterScreen;
+                    xgametoolkitDialog.StartPosition = FormStartPosition.CenterScreen;
                 }
-                return ((owner != null) ? xgameDialog.ShowDialog(owner) : xgameDialog.ShowDialog()) == DialogResult.OK;
+                return ((owner != null) ? xgametoolkitDialog.ShowDialog(owner) : xgametoolkitDialog.ShowDialog()) == DialogResult.OK;
             }
         }
 
@@ -624,19 +624,19 @@ namespace XGameApp
         {
             TextBox box = Theme.MakeTextBox(0, 0, Theme.S(DlgW) - Theme.S(26) * 2);
             box.Text = initial ?? "";
-            using (XGameDialog xgameDialog = new XGameDialog(title, body, DlgKind.Info, Lang.T("dlg.confirm"), Lang.T("dlg.cancel"), box, DlgW, owner))
+            using (XGameToolkitDialog xgametoolkitDialog = new XGameToolkitDialog(title, body, DlgKind.Info, Lang.T("dlg.confirm"), Lang.T("dlg.cancel"), box, DlgW, owner))
             {
                 Form form = owner as Form;
                 if (form == null || !form.Visible)
                 {
-                    xgameDialog.StartPosition = FormStartPosition.CenterScreen;
+                    xgametoolkitDialog.StartPosition = FormStartPosition.CenterScreen;
                 }
-                xgameDialog.Shown += delegate
+                xgametoolkitDialog.Shown += delegate
                 {
                     box.Focus();
                     box.SelectAll();
                 };
-                DialogResult dialogResult = ((owner != null) ? xgameDialog.ShowDialog(owner) : xgameDialog.ShowDialog());
+                DialogResult dialogResult = ((owner != null) ? xgametoolkitDialog.ShowDialog(owner) : xgametoolkitDialog.ShowDialog());
                 return (dialogResult == DialogResult.OK) ? box.Text.Trim() : null;
             }
         }

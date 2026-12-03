@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class StandbyCleanerRunner
     {
@@ -134,7 +134,7 @@ namespace XGameApp
                 {
                     Thread thread = new Thread(Loop);
                     thread.IsBackground = true;
-                    thread.Name = "XGame.StandbyCleaner";
+                    thread.Name = "XGameToolkit.StandbyCleaner";
                     worker = thread;
                     try
                     {

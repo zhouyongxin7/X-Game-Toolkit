@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class DoTweak
     {
@@ -113,7 +113,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         // 自检构建不查真实的域成员身份 也不写 HKLM 的传递优化带宽策略 都交给替身
         internal static System.Func<bool> DomainJoinedForTest = null;
         internal static System.Func<bool> BandwidthApplyForTest = null, BandwidthRestoreForTest = null;
@@ -121,12 +121,12 @@ namespace XGameApp
 
         private static bool IsDomainJoined()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (DomainJoinedForTest == null) throw new System.InvalidOperationException("Unmocked domain membership read");
 #endif
             try
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 return DomainJoinedForTest == null || DomainJoinedForTest();
 #else
                 return Native.IsDomainJoined();
@@ -152,12 +152,12 @@ namespace XGameApp
 
         private static bool ApplyBandwidth()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BandwidthApplyForTest == null) throw new System.InvalidOperationException("Unmocked delivery optimization bandwidth write");
 #endif
             try
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 return BandwidthApplyForTest != null && BandwidthApplyForTest();
 #else
                 return BgBw.Apply(1);
@@ -171,12 +171,12 @@ namespace XGameApp
 
         private static bool RestoreBandwidth()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BandwidthRestoreForTest == null) throw new System.InvalidOperationException("Unmocked delivery optimization bandwidth restore");
 #endif
             try
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 return BandwidthRestoreForTest != null && BandwidthRestoreForTest();
 #else
                 return BgBw.Restore();

@@ -4,7 +4,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class SystemAudit
     {

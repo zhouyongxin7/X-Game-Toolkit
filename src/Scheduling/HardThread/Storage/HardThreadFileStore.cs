@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Xml;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class HardThreadFileStore : IHardThreadStore, IDisposable
     {

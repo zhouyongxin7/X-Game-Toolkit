@@ -5,7 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class Theme
     {
@@ -46,9 +46,9 @@ namespace XGameApp
 
         private static bool light;
 
-        private static Color accent = Color.FromArgb(214, 180, 81); // XGame black-and-gold accent (#D6B451)
+        private static Color accent = Color.FromArgb(214, 180, 81); // XGameToolkit black-and-gold accent (#D6B451)
 
-        private static Color accent2 = Color.FromArgb(146, 116, 38); // XGame dark gold
+        private static Color accent2 = Color.FromArgb(146, 116, 38); // XGameToolkit dark gold
 
         private static Color fromAccent = accent;
 

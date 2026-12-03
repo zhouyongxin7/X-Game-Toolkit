@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class ManualMemoryReport
     {
@@ -27,7 +27,7 @@ namespace XGameApp
                 if (Busy || Cancelled) return false;
                 if (!GameProtected) return SucceededCount == ExpectedSteps;
                 foreach (ManualMemoryStepResult step in Steps)
-                    if (step.Step == ManualMemoryStep.XGameMemory && step.State == ManualMemoryStepState.Succeeded) return true;
+                    if (step.Step == ManualMemoryStep.XGameToolkitMemory && step.State == ManualMemoryStepState.Succeeded) return true;
                 return false;
             }
         }

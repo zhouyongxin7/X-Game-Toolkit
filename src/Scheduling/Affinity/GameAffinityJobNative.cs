@@ -1,11 +1,11 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GameAffinityJobNative
     {
-        internal const string Prefix = "Local\\XGame.GameAffinity.V1.";
+        internal const string Prefix = "Local\\XGameToolkit.GameAffinity.V1.";
         internal const uint AffinityLimit = 0x10;
         internal const uint SilentBreakaway = 0x1000;
         private const uint AllowedFlags = AffinityLimit | SilentBreakaway;
@@ -118,7 +118,7 @@ namespace XGameApp
         private static extern IntPtr GetCurrentProcess();
 
         // 往目标进程里放一个只读的 Job 句柄当锚点 目标活着 Job 的名字就在
-        // XGame 中途退出后 下次启动按回执里的名字重开 Job 解除限制 不需要守护进程
+        // XGameToolkit 中途退出后 下次启动按回执里的名字重开 Job 解除限制 不需要守护进程
         // 锚点只有查询权限 目标拿着它改不了限制 本方从不去关它 免得误关目标自己复用的句柄值
         internal static bool Anchor(IntPtr job, IntPtr process, out string reason)
         {

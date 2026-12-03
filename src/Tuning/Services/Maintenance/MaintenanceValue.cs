@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class MaintenanceValue
     {

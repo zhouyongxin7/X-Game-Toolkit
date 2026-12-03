@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // DSTS 仅报告能力 当前模式须核对 G-Helper 选择和驱动回执 控制只通过专用接收窗口
 
@@ -32,7 +32,7 @@ namespace XGameApp
         }
 
         private static readonly IRuntime native = new ControllerRuntime();
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static IRuntime RuntimeForTest;
 #endif
         private static Selection observed;
@@ -42,7 +42,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 return RuntimeForTest;
 #else
                 return native;

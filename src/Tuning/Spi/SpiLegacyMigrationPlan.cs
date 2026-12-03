@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SpiLegacyMigrationPlan
     {
@@ -26,7 +26,7 @@ namespace XGameApp
             UserSid = sid;
             Nonce = nonce;
             Members = members;
-            StringBuilder stringBuilder = new StringBuilder("xgame-spi-legacy-migration-1\nuser_sid\t" + sid + "\nnonce\t" + nonce + "\n");
+            StringBuilder stringBuilder = new StringBuilder("xgametoolkit-spi-legacy-migration-1\nuser_sid\t" + sid + "\nnonce\t" + nonce + "\n");
             foreach (SpiLegacyMigrationMember value in members.Values)
             {
                 stringBuilder.Append(value.Slot).Append('\t').Append(value.Target)
@@ -102,7 +102,7 @@ namespace XGameApp
                 throw new InvalidDataException("Legacy SPI migration evidence missing");
             }
             string[] getStringParts = new UTF8Encoding(false, true).GetString(bytes).Split('\n');
-            if (getStringParts.Length < 5 || getStringParts.Length > 14 || getStringParts[0] != "xgame-spi-legacy-migration-1" || getStringParts[1] != "user_sid\t" + sid || !getStringParts[2].StartsWith("nonce\t", StringComparison.Ordinal) || getStringParts[getStringParts.Length - 1] != "")
+            if (getStringParts.Length < 5 || getStringParts.Length > 14 || getStringParts[0] != "xgametoolkit-spi-legacy-migration-1" || getStringParts[1] != "user_sid\t" + sid || !getStringParts[2].StartsWith("nonce\t", StringComparison.Ordinal) || getStringParts[getStringParts.Length - 1] != "")
             {
                 throw new InvalidDataException("Invalid legacy SPI migration header");
             }
@@ -209,7 +209,7 @@ namespace XGameApp
 
         internal byte[] ClosureBytes()
         {
-            StringBuilder stringBuilder = new StringBuilder("xgame-spi-legacy-close-1\nuser_sid\t" + UserSid + "\nmigration\t" + SpiOwnerRecord.Digest(Manifest) + "\n");
+            StringBuilder stringBuilder = new StringBuilder("xgametoolkit-spi-legacy-close-1\nuser_sid\t" + UserSid + "\nmigration\t" + SpiOwnerRecord.Digest(Manifest) + "\n");
             foreach (SpiLegacyMigrationMember value in Members.Values)
             {
                 stringBuilder.Append(value.Slot).Append('\t').Append(value.TerminalHash)

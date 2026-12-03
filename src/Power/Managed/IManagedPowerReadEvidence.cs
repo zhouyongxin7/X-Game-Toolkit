@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum ManagedPowerReadState { Value, ConfirmedUnregistered, Unavailable }
 

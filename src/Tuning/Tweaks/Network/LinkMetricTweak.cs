@@ -4,7 +4,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LinkMetricTweak
     {
@@ -20,11 +20,11 @@ namespace XGameApp
 
         private static readonly object lk = new object();
 
-        private static readonly string ApplyScript = string.Join("\r\n", "$ErrorActionPreference = 'SilentlyContinue'", "$i = [int]$env:XGAME_LM_INDEX", "$m = [int]$env:XGAME_LM_METRIC", "if ($null -eq (Get-NetAdapter -InterfaceIndex $i -ErrorAction SilentlyContinue)) { Write-Output 'APPLYFAIL'; exit }", "try { Set-NetIPInterface -InterfaceIndex $i -InterfaceMetric $m -ErrorAction Stop } catch { Write-Output 'APPLYFAIL'; exit }", "$chk = Get-NetIPInterface -InterfaceIndex $i -AddressFamily IPv4 -ErrorAction SilentlyContinue", "if ($null -ne $chk -and $chk.InterfaceMetric -eq $m) { Write-Output 'APPLYOK' } else { Write-Output 'APPLYFAIL' }");
+        private static readonly string ApplyScript = string.Join("\r\n", "$ErrorActionPreference = 'SilentlyContinue'", "$i = [int]$env:XGAMETOOLKIT_LM_INDEX", "$m = [int]$env:XGAMETOOLKIT_LM_METRIC", "if ($null -eq (Get-NetAdapter -InterfaceIndex $i -ErrorAction SilentlyContinue)) { Write-Output 'APPLYFAIL'; exit }", "try { Set-NetIPInterface -InterfaceIndex $i -InterfaceMetric $m -ErrorAction Stop } catch { Write-Output 'APPLYFAIL'; exit }", "$chk = Get-NetIPInterface -InterfaceIndex $i -AddressFamily IPv4 -ErrorAction SilentlyContinue", "if ($null -ne $chk -and $chk.InterfaceMetric -eq $m) { Write-Output 'APPLYOK' } else { Write-Output 'APPLYFAIL' }");
 
-        private static readonly string RestoreScript = string.Join("\r\n", "$ErrorActionPreference = 'SilentlyContinue'", "$i = [int]$env:XGAME_LM_INDEX", "if ($null -eq (Get-NetAdapter -InterfaceIndex $i -ErrorAction SilentlyContinue)) { Write-Output 'RESTOREOK'; exit }", "try { Set-NetIPInterface -InterfaceIndex $i -AutomaticMetric Enabled -ErrorAction Stop; Write-Output 'RESTOREOK' } catch { Write-Output 'RESTOREFAIL' }");
+        private static readonly string RestoreScript = string.Join("\r\n", "$ErrorActionPreference = 'SilentlyContinue'", "$i = [int]$env:XGAMETOOLKIT_LM_INDEX", "if ($null -eq (Get-NetAdapter -InterfaceIndex $i -ErrorAction SilentlyContinue)) { Write-Output 'RESTOREOK'; exit }", "try { Set-NetIPInterface -InterfaceIndex $i -AutomaticMetric Enabled -ErrorAction Stop; Write-Output 'RESTOREOK' } catch { Write-Output 'RESTOREFAIL' }");
 
-        public static bool RepairedByXGame
+        public static bool RepairedByXGameToolkit
         {
             get
             {
@@ -132,7 +132,7 @@ namespace XGameApp
 
         public static bool NeedsRepair()
         {
-            if (RepairedByXGame)
+            if (RepairedByXGameToolkit)
             {
                 return false;
             }
@@ -149,7 +149,7 @@ namespace XGameApp
 
         public static string Describe()
         {
-            if (RepairedByXGame)
+            if (RepairedByXGameToolkit)
             {
                 return Lang.T("linkmetric.repaired");
             }
@@ -176,7 +176,7 @@ namespace XGameApp
         {
             lock (lk)
             {
-                if (RepairedByXGame)
+                if (RepairedByXGameToolkit)
                 {
                     return true;
                 }
@@ -194,8 +194,8 @@ namespace XGameApp
                     return true;
                 }
                 Dictionary<string, string> dictionary = new Dictionary<string, string>();
-                dictionary.Add("XGAME_LM_INDEX", probe.WiredIndex.ToString());
-                dictionary.Add("XGAME_LM_METRIC", 5.ToString());
+                dictionary.Add("XGAMETOOLKIT_LM_INDEX", probe.WiredIndex.ToString());
+                dictionary.Add("XGAMETOOLKIT_LM_METRIC", 5.ToString());
                 Dictionary<string, string> args = dictionary;
                 string stdout;
                 if (!PsRunner.Run(ApplyScript, "link-metric-apply", 30000, args, out stdout) || stdout.IndexOf("APPLYOK", StringComparison.Ordinal) < 0)
@@ -238,7 +238,7 @@ namespace XGameApp
         private static bool RestoreIndex(int index)
         {
             Dictionary<string, string> dictionary = new Dictionary<string, string>();
-            dictionary.Add("XGAME_LM_INDEX", index.ToString());
+            dictionary.Add("XGAMETOOLKIT_LM_INDEX", index.ToString());
             Dictionary<string, string> args = dictionary;
             string stdout;
             if (PsRunner.Run(RestoreScript, "link-metric-restore", 30000, args, out stdout))

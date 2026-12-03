@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 显示信息与控制身份分开 缺少驱动绑定既不能隐藏 GPU 也不能授予控制权限
     internal sealed class OverviewGpuReader

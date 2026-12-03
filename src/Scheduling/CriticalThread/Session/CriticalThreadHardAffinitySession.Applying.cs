@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 未写入线程的准入次数归属规则阶段 不随承载重建或配置切换重置
     internal sealed class HardThreadWorkerAdmissionBudget

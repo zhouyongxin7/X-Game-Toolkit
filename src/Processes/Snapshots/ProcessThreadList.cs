@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 优先枚举目标进程自己的线程 避免逐个目标遍历全系统线程
     // 仅在 64 位下启用 枚举不可用时 由调用方依次回退到系统进程信息查询和 Toolhelp

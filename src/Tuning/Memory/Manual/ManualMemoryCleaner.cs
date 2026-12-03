@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class ManualMemoryCleaner
     {
@@ -75,7 +75,7 @@ namespace XGameApp
                     {
                         manualMemoryReport.GameProtected = true;
                         manualMemoryReport.EscalatedToGameProtection = manualMemoryReport.Steps.Count > 0;
-                        orderedSteps = new[] { ManualMemoryStep.XGameMemory };
+                        orderedSteps = new[] { ManualMemoryStep.XGameToolkitMemory };
                         stepIndex = 0;
                         manualMemoryReport.ExpectedSteps = 1;
                     }
@@ -102,7 +102,7 @@ namespace XGameApp
                         manualMemoryReport.GameProtected = true;
                         manualMemoryReport.EscalatedToGameProtection = manualMemoryReport.Steps.Count > 0;
                         manualMemoryReport.ExpectedSteps = 1;
-                        orderedSteps = new[] { ManualMemoryStep.XGameMemory };
+                        orderedSteps = new[] { ManualMemoryStep.XGameToolkitMemory };
                         stepIndex = -1;
                         continue;
                     }
@@ -126,7 +126,7 @@ namespace XGameApp
                     {
                         manualMemoryReport.GameProtected = true;
                         manualMemoryReport.EscalatedToGameProtection = true;
-                        orderedSteps = new[] { ManualMemoryStep.XGameMemory };
+                        orderedSteps = new[] { ManualMemoryStep.XGameToolkitMemory };
                         manualMemoryReport.ExpectedSteps = 1;
                         stepIndex = -1;
                         continue;

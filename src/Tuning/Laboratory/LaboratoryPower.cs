@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class LaboratoryPowerSample
     {
@@ -164,7 +164,7 @@ namespace XGameApp
             lock (gate)
             {
                 string value = key == LaboratoryPower.IdleKey ? idleState : eppState;
-#if XGAME_LAB_POWER_ISOLATED
+#if XGAMETOOLKIT_LAB_POWER_ISOLATED
                 return value;
 #else
                 return PerformancePolicy.Text(value, EnglishState(value));
@@ -179,9 +179,9 @@ namespace XGameApp
                 case "操作失败，等待恢复": return "Operation failed; recovery is pending";
                 case "恢复未完成": return "Recovery is pending";
                 case "原设置已恢复，本次会话停止试探": return "Original settings restored; trials stopped for this session";
-                case "需要交流供电和 XGame 托管方案": return "Requires AC power and the XGame managed plan";
+                case "需要交流供电和 XGameToolkit 托管方案": return "Requires AC power and the XGameToolkit managed plan";
                 case "需要交流供电和可读取的当前电源方案": return "Requires AC power and an accessible current power plan";
-                case "不适用：需要 XGame 托管方案": return "Not applicable: requires the XGame managed plan";
+                case "不适用：需要 XGameToolkit 托管方案": return "Not applicable: requires the XGameToolkit managed plan";
                 case "跟随原电源策略": return "Following the original power policy";
                 case "检测到外部修改，本次会话已让出": return "External modification detected; yielded for this session";
                 case "设置不支持或应用失败": return "Setting is unsupported or could not be applied";
@@ -251,7 +251,7 @@ namespace XGameApp
             {
                 bool restored = Restore();
                 idleState = restored ? "需要交流供电和可读取的当前电源方案" : "恢复未完成";
-                eppState = restored ? "需要交流供电和 XGame 托管方案" : "恢复未完成";
+                eppState = restored ? "需要交流供电和 XGameToolkit 托管方案" : "恢复未完成";
                 return;
             }
             if (plan != Guid.Empty && plan != current)
@@ -295,7 +295,7 @@ namespace XGameApp
             if (platform.ActiveManagedPlan() != plan)
             {
                 bool ok = RestoreCore(true); ResetEpp();
-                eppState = ok ? "不适用：需要 XGame 托管方案" : "恢复未完成";
+                eppState = ok ? "不适用：需要 XGameToolkit 托管方案" : "恢复未完成";
                 return;
             }
             if (!platform.HasBattery || !platform.EppSupported(plan))

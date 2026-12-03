@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SpiManualClosureManifest
     {
         private static string Header(SpiOwnerStamp stamp)
         {
-            return "xgame-manual-spi-close-1\nowner\t" + stamp.ManualReceiptOwner + "\n";
+            return "xgametoolkit-manual-spi-close-1\nowner\t" + stamp.ManualReceiptOwner + "\n";
         }
 
         internal static byte[] Bytes(SpiOwnerStamp stamp, IList<string> rows)

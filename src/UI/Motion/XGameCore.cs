@@ -6,9 +6,9 @@ using System.Drawing.Imaging;
 using System.Drawing.Text;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-    internal sealed partial class XGameCore : Control
+    internal sealed partial class XGameToolkitCore : Control
     {
         private sealed class CoreLayers : IDisposable
         {
@@ -483,7 +483,7 @@ namespace XGameApp
             }
         }
 
-        public XGameCore()
+        public XGameToolkitCore()
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.Opaque | ControlStyles.ResizeRedraw | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
             BackColor = Theme.Bg;

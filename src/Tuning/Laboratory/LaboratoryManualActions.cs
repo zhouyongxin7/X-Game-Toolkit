@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 这些动作已下线 只为旧记录做恢复 不接受新的应用请求
     internal static class LaboratoryManualActions
@@ -15,7 +15,7 @@ namespace XGameApp
         private static Thread worker;
         private static bool closing;
         private static string busyKey = "";
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<string, LaboratoryManualState> InspectForTest;
         internal static Func<string, bool, FileFilterCandidate, string> ExecuteForTest;
         internal static Func<bool> RuntimeRestoreForTest, ResetRestoreForTest, StartupRestoreForTest;
@@ -70,7 +70,7 @@ namespace XGameApp
                 LaboratoryManualState value;
                 try
                 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     value = InspectForTest != null ? InspectForTest(key) : new LaboratoryManualState { Summary = "Not checked" };
 #else
                     value = key == LaboratoryFileFilter.Key ? LaboratoryFileFilter.Inspect()
@@ -101,7 +101,7 @@ namespace XGameApp
                             lock (gate) { worker = null; busyKey = ""; idle.Set(); }
                             try { if (completed != null) completed(); } catch { }
                         }
-                    }) { IsBackground = true, Priority = ThreadPriority.BelowNormal, Name = "XGame.ManualLaboratory" };
+                    }) { IsBackground = true, Priority = ThreadPriority.BelowNormal, Name = "XGameToolkit.ManualLaboratory" };
                     worker.Start(); return true;
                 }
                 catch (Exception error)
@@ -122,7 +122,7 @@ namespace XGameApp
                 bool ok = admission(delegate
                 {
                     entered = true;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (ExecuteForTest == null) { error = "Native writes are disabled in isolated checks"; return false; }
                     error = ExecuteForTest(key, restore, target) ?? ""; return error.Length == 0;
 #else
@@ -147,7 +147,7 @@ namespace XGameApp
         }
         internal static bool RecoverStartup()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (StartupRestoreForTest != null) return StartupRestoreForTest();
             return !HasRecoveryRecords;
 #else
@@ -162,7 +162,7 @@ namespace XGameApp
         {
             lock (gate) { closing = true; if (worker == Thread.CurrentThread) return false; }
             if (!idle.WaitOne(Math.Max(0, timeoutMs))) return false;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return RuntimeRestoreForTest != null ? RuntimeRestoreForTest() : !HasRecoveryRecords;
 #else
             string error; bool ok = true;
@@ -175,7 +175,7 @@ namespace XGameApp
         internal static bool RestoreAllForReset()
         {
             if (!CloseAndRestoreRuntime(8000)) return false;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return ResetRestoreForTest != null ? ResetRestoreForTest() : !LaboratoryClockRepair.HasReceipt;
 #else
             string error;

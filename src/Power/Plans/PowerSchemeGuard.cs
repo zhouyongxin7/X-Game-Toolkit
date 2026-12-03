@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 监视电源方案存储变更 及时触发已有核对入口
     // 写回由电源应用门禁串行执行 会话 失败预算和恢复仍归电源控制器管理
@@ -48,7 +48,7 @@ namespace XGameApp
         {
             this.open = open; this.signal = signal; this.corrections = corrections; this.clock = clock;
             this.pause = pause ?? ((handle, milliseconds) => handle.WaitOne(milliseconds));
-            thread = new Thread(Run) { IsBackground = true, Name = "XGame power guard" };
+            thread = new Thread(Run) { IsBackground = true, Name = "XGameToolkit power guard" };
             thread.Start();
         }
 

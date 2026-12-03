@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SecurityProbeTerminationException : Exception
     {
@@ -19,8 +19,8 @@ namespace XGameApp
     internal static class SecurityStartupProbe
     {
         internal const string HelperArgument = "--security-startup-snapshot";
-        private const string TokenVariable = "XGAME_SECURITY_STARTUP_TOKEN";
-        private const string LanguageVariable = "XGAME_SECURITY_STARTUP_LANGUAGE";
+        private const string TokenVariable = "XGAMETOOLKIT_SECURITY_STARTUP_TOKEN";
+        private const string LanguageVariable = "XGAMETOOLKIT_SECURITY_STARTUP_LANGUAGE";
         private const int TimeoutMs = 8000, MaxProducts = 32, MaxRoots = 64;
         private const int MaxWireBytes = 262144;
         private static readonly string[] Providers = { "AntiVirusProduct", "FirewallProduct", "AntiSpywareProduct" };

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal interface IHardThreadPlacementReads
     {
@@ -167,7 +167,7 @@ namespace XGameApp
             Status = (Pending() ? HardThreadStatus.RecoveryPending : HardThreadStatus.Ready);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static CriticalThreadHardAffinitySession OpenFake(IHardThreadGate gate, IHardThreadNative native, IHardThreadStore store)
         {
             if (native is CriticalThreadHardAffinityNative) throw new InvalidOperationException("native calls forbidden in fake checks");
@@ -175,7 +175,7 @@ namespace XGameApp
         }
 #endif
 
-        // 每次写线程前先落回执 XGame 中途退出时绑定保留 下次启动按回执写回 不起守护进程
+        // 每次写线程前先落回执 XGameToolkit 中途退出时绑定保留 下次启动按回执写回 不起守护进程
         internal static CriticalThreadHardAffinitySession OpenNative(GameMode.CriticalThreadTargetLease original)
         {
             NativeGate nativeGate = new NativeGate(original);
@@ -207,7 +207,7 @@ namespace XGameApp
             }
         }
 
-        // 接管上次 XGame 留下的回执 只做恢复 store 已绑定该回执的会话锁 失败时由调用方释放
+        // 接管上次 XGameToolkit 留下的回执 只做恢复 store 已绑定该回执的会话锁 失败时由调用方释放
         internal static CriticalThreadHardAffinitySession OpenHistorical(HardThreadTarget target, HardThreadFileStore store)
         {
             CriticalThreadHardAffinityNative native = CriticalThreadHardAffinityNative.Open(target, true);

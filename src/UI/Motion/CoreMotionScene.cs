@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class CoreMotionScene : IDisposable
     {
@@ -17,7 +17,7 @@ namespace XGameApp
         private Graphics g;
         private Color accent, high, second, dark;
         private bool light;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal bool UnclippedForTest;
         internal bool PanelGeometryForTest;
 #endif
@@ -48,7 +48,7 @@ namespace XGameApp
             GraphicsState state = g.Save();
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (!UnclippedForTest) g.SetClip(bounds, CombineMode.Intersect);
 #else
                 g.SetClip(bounds, CombineMode.Intersect);
@@ -72,7 +72,7 @@ namespace XGameApp
         private static PointF P(double x, double y) { return new PointF((float)x, (float)y); }
         private static double Fract(double x) { return x - Math.Floor(x); }
         private Color A(Color c, double alpha) {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PanelGeometryForTest) return Color.Transparent;
 #endif
             return Color.FromArgb((int)Math.Max(0,Math.Min(255,alpha*(light?1.08:1))),c); }
@@ -81,7 +81,7 @@ namespace XGameApp
         private void Arc(double r,double a,double length,Color c,float width) { pen.Color=c;pen.Width=width;g.DrawArc(pen,(float)-r,(float)-r,(float)r*2,(float)r*2,(float)(a*180/Math.PI),(float)(length*180/Math.PI)); }
         private void Halo(double x,double y,double radius,Color c,double alpha)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PanelGeometryForTest) return;
 #endif
             tint.Matrix00=c.R/255f;tint.Matrix11=c.G/255f;tint.Matrix22=c.B/255f;tint.Matrix33=(float)Math.Max(0,Math.Min(1,alpha));

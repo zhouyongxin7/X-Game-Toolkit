@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 选择器按需发现进程 不依赖游戏渲染窗口的准入条件
     internal static class RunningProgramWindows

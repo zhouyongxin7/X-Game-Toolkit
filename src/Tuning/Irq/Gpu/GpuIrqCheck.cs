@@ -6,7 +6,7 @@ using System.Globalization;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GpuIrqCheck
     {
@@ -638,7 +638,7 @@ namespace XGameApp
         private static InterruptAttributionResult Capture(Func<bool> cancelled, Action<float> progress, out string error, int windowMs = 120000)
         {
             error = "";
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (CaptureForTest == null) throw new InvalidOperationException("Unmocked interrupt attribution capture");
             return CaptureForTest(cancelled, progress, out error, windowMs);
 #else
@@ -739,7 +739,7 @@ namespace XGameApp
             return status.Plan;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<string, IrqRebootState> RebootStateForTest;
         internal delegate InterruptAttributionResult CaptureHook(Func<bool> cancelled, Action<float> progress, out string error, int windowMs);
         internal delegate bool WriteHook(string deviceId, ulong mask, out string failure);
@@ -751,7 +751,7 @@ namespace XGameApp
 
         private static IrqRebootState RebootState(string deviceId)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RebootStateForTest != null) return RebootStateForTest(deviceId);
 #endif
             return engine.GetRebootState(deviceId);
@@ -760,7 +760,7 @@ namespace XGameApp
         private static bool Write(string deviceId, ulong mask, out string failure)
         {
             failure = "";
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WriteForTest == null) throw new InvalidOperationException("Unmocked GPU interrupt affinity write");
             return WriteForTest(deviceId, mask, out failure);
 #else
@@ -775,7 +775,7 @@ namespace XGameApp
 
         private static bool Restore(string deviceId)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RestoreForTest == null) throw new InvalidOperationException("Unmocked GPU interrupt affinity restore");
             return RestoreForTest(deviceId);
 #else
@@ -785,7 +785,7 @@ namespace XGameApp
 
         private static bool HooksRestoreAll()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RestoreForTest == null) throw new InvalidOperationException("Unmocked GPU interrupt affinity restore all");
             return RestoreForTest(null);
 #else

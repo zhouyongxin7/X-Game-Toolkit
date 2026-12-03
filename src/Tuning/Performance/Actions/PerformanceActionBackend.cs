@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     [Flags]
     internal enum MultimediaParts
@@ -87,11 +87,11 @@ namespace XGameApp
 
     internal static class PerformanceActionBackend
     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<string> QuantumReadForTest;
         internal static Func<string, bool> QuantumWriteForTest;
 #endif
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<string, string, string> ReadForTest;
         internal static Func<string, string, string, bool> WriteForTest;
         internal static Func<string, string[]> TargetsForTest;
@@ -108,7 +108,7 @@ namespace XGameApp
 
         internal static bool DefenderRunning()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (DefenderServiceForTest == null) throw new InvalidOperationException("Unmocked Defender service query");
             return DefenderServiceForTest() == 4;
 #endif
@@ -158,7 +158,7 @@ namespace XGameApp
 
         internal static string Read(string id, string target)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (id == PerformanceActionCatalog.Quantum && target == QuantumRecovery.Target && QuantumReadForTest != null)
                 return QuantumReadForTest();
 #endif
@@ -170,7 +170,7 @@ namespace XGameApp
             {
                 throw new DefenderInactiveException();
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ReadForTest == null) throw new InvalidOperationException("Unmocked performance read");
             return ReadForTest(id, target);
 #endif
@@ -197,7 +197,7 @@ namespace XGameApp
             {
                 if (!QuantumLiveUpdate.PrepareWrite()) return false;
                 bool written;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 // 自检构建没注入时间片写入替身就直接拒绝 不能落到真实的 HKLM
                 if (QuantumWriteForTest == null) throw new InvalidOperationException("Unmocked quantum write");
                 written = QuantumWriteForTest(value);
@@ -220,7 +220,7 @@ namespace XGameApp
             {
                 throw new DefenderInactiveException();
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WriteForTest == null) throw new InvalidOperationException("Unmocked performance write");
             return WriteForTest(id, target, value);
 #endif
@@ -401,7 +401,7 @@ namespace XGameApp
             {
                 return PerformancePolicy.Text("Defender 未运行，已保留恢复记录", "Defender is not running; recovery record retained");
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (r.Id == "AutoBackgroundFpsV1")
             {
                 if (NvAvailableForTest != null && !NvAvailableForTest())
@@ -564,7 +564,7 @@ namespace XGameApp
 
         internal static string[] EnvironmentTargets(string id)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (TargetsForTest == null) throw new InvalidOperationException("Unmocked performance target discovery");
             return TargetsForTest(id);
 #endif

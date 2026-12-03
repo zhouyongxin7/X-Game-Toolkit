@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 映像劫持选项的读写 测试换成内存实现 正式版走 64 位注册表视图
     internal interface IIfeoStore
@@ -26,14 +26,14 @@ namespace XGameApp
 
     // 逐游戏关闭控制流防护 CFG
     // 写在映像劫持选项里并按完整路径过滤 只影响这一个 exe 下次启动游戏生效
-    // 只增删 XGame 自己的过滤子键 别人按路径做的程序设置一律不改
+    // 只增删 XGameToolkit 自己的过滤子键 别人按路径做的程序设置一律不改
     internal static class CfgTweak
     {
         internal const string ListKey = "CfgExeList";
 
-        internal const string FilterPrefix = "XGameCfg-";
+        internal const string FilterPrefix = "XGameToolkitCfg-";
 
-        internal const string UseFilterOriginal = "XGameCfgUseFilterOriginal";
+        internal const string UseFilterOriginal = "XGameToolkitCfgUseFilterOriginal";
 
         private const char ListSep = '\u001f';
 
@@ -50,7 +50,7 @@ namespace XGameApp
         // 外部设置每分钟复查一次 同一路径只提示一次 外部设置撤掉后重新计
         private static readonly HashSet<string> foreignNoted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static IIfeoStore StoreForTest;
 
         private static IIfeoStore Store
@@ -195,7 +195,7 @@ namespace XGameApp
             }
         }
 
-        // 别人按路径做的程序设置还开着 CFG 时为真 这时 XGame 不叠加 由用户在安全中心处理
+        // 别人按路径做的程序设置还开着 CFG 时为真 这时 XGameToolkit 不叠加 由用户在安全中心处理
         internal static bool HeldByForeignSetting(string exePath)
         {
             string image = ImageName(exePath);
@@ -292,7 +292,7 @@ namespace XGameApp
             return useFilter is int && (int)useFilter != 0 && CfgOff(store.Read(image, subKey, "MitigationOptions"));
         }
 
-        // ours 为 true 找 XGame 的过滤子键 为 false 找别人指向同一路径的过滤子键
+        // ours 为 true 找 XGameToolkit 的过滤子键 为 false 找别人指向同一路径的过滤子键
         private static string FindFilter(IIfeoStore store, string image, string exePath, bool ours)
         {
             string[] names = store.SubKeyNames(image);

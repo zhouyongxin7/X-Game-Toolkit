@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 调用方需持有所属控制器的锁 只有执行失败才消耗预算
     internal sealed class LaboratoryFailureBudget

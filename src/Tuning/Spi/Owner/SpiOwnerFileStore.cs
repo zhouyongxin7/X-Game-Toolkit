@@ -4,14 +4,14 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SpiOwnerFileStore
     {
-        internal const string InitializationSchema = "xgame-spi-initialization-3";
+        internal const string InitializationSchema = "xgametoolkit-spi-initialization-3";
 
         internal readonly string PathName;
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal Action<string> BeforePublishForTest;
 #endif
 
@@ -33,7 +33,7 @@ namespace XGameApp
             {
                 throw new IOException("Canonical SPI ownership storage unavailable");
             }
-            return Path.Combine(folderPath, "XGameAuto", "SharedSpi", sid, "visual-effects-owner.tsv");
+            return Path.Combine(folderPath, "XGameToolkitAuto", "SharedSpi", sid, "visual-effects-owner.tsv");
         }
 
         private static void CheckPath(string path)
@@ -141,7 +141,7 @@ namespace XGameApp
                     fileStream.Write(bytes, 0, bytes.Length);
                     fileStream.Flush(true);
                 }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 var hook = BeforePublishForTest; if (hook != null) hook(legacyPathResult);
 #endif
                 CheckPath(legacyPathResult);
@@ -175,7 +175,7 @@ namespace XGameApp
                     fileStream.Write(bytes, 0, bytes.Length);
                     fileStream.Flush(true);
                 }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 var hook = BeforePublishForTest; if (hook != null) hook(initializationPath);
 #endif
                 CheckPath(initializationPath);
@@ -200,16 +200,16 @@ namespace XGameApp
             }
             string @string = new UTF8Encoding(false, true).GetString(initialization);
             List<string> list = new List<string>(@string.Split('\n'));
-            if (list.Count == 8 && list[0] == "xgame-spi-initialization-2")
+            if (list.Count == 8 && list[0] == "xgametoolkit-spi-initialization-2")
             {
                 if (!list[3].StartsWith("known_root64\t", StringComparison.Ordinal) || !list[4].StartsWith("root_ledger\t", StringComparison.Ordinal))
                 {
                     throw new InvalidDataException("Invalid SPI owner initialization evidence");
                 }
                 list.RemoveRange(3, 2);
-                list[0] = "xgame-spi-initialization-3";
+                list[0] = "xgametoolkit-spi-initialization-3";
             }
-            if (list.Count != 6 || list[0] != "xgame-spi-initialization-3" || list[1] != "user_sid\t" + sid || !list[2].StartsWith("nonce\t", StringComparison.Ordinal) || !list[3].StartsWith("legacy_closure\t", StringComparison.Ordinal) || list[4] != "main\toriginal-single-instance-lease-v1" || list[5] != "")
+            if (list.Count != 6 || list[0] != "xgametoolkit-spi-initialization-3" || list[1] != "user_sid\t" + sid || !list[2].StartsWith("nonce\t", StringComparison.Ordinal) || !list[3].StartsWith("legacy_closure\t", StringComparison.Ordinal) || list[4] != "main\toriginal-single-instance-lease-v1" || list[5] != "")
             {
                 throw new InvalidDataException("Invalid SPI owner initialization evidence");
             }
@@ -258,7 +258,7 @@ namespace XGameApp
                     fileStream.Write(bytes, 0, bytes.Length);
                     fileStream.Flush(true);
                 }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 var hook = BeforePublishForTest; if (hook != null) hook(closurePathResult);
 #endif
                 CheckPath(closurePathResult);
@@ -299,7 +299,7 @@ namespace XGameApp
                     fileStream.Write(after, 0, after.Length);
                     fileStream.Flush(true);
                 }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 var hook = BeforePublishForTest; if (hook != null) hook(PathName);
 #endif
                 CheckPath(PathName);

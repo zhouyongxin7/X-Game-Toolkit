@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 限频记录待命与识别循环停顿 不参与入场判定
     internal sealed class EntryStandbyNotes

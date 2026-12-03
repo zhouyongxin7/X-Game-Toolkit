@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class ManualMemoryText
     {
@@ -36,7 +36,7 @@ namespace XGameApp
             }
         }
         internal static string GameButton { get { return T("轻量清理", "Light clean", "軽量解放"); } }
-        internal static string GameHint { get { return T("游戏中 · 仅回收 XGame 自身内存", "In game · XGame memory only", "ゲーム中 · XGame自身のメモリのみ"); } }
+        internal static string GameHint { get { return T("游戏中 · 仅回收 XGameToolkit 自身内存", "In game · XGameToolkit memory only", "ゲーム中 · XGameToolkit自身のメモリのみ"); } }
 
         internal static string T(string chinese, string english, string japanese)
         {
@@ -47,7 +47,7 @@ namespace XGameApp
         {
             switch (step)
             {
-            case ManualMemoryStep.XGameMemory:
+            case ManualMemoryStep.XGameToolkitMemory:
                 return GameHint;
             case ManualMemoryStep.CombinePages:
                 return T("合并重复页", "Combining duplicate pages", "重複ページを統合");

@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Management;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 每局只确认一次是否有后台下载 查询经 WMI 代价不在本进程 对局中不反复轮询
     // 结果在本局内保持到下一局 读取或入队失败仍按每局三次的预算间隔重试
@@ -17,7 +17,7 @@ namespace XGameApp
         private static int readFailures, queueFailures;
         private static long observedCycle = -1;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<long> ClockForTest;
         internal static Func<bool> ReadForTest;
         internal static Action<Action> QueueForTest;
@@ -31,7 +31,7 @@ namespace XGameApp
 
         private static long Now()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ClockForTest != null) return ClockForTest();
 #endif
             return DateTime.UtcNow.Ticks;
@@ -63,7 +63,7 @@ namespace XGameApp
                     Exception failure = null;
                     try
                     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         active = ReadForTest != null ? ReadForTest() : ReadActivity();
 #else
                         active = ReadActivity();
@@ -87,7 +87,7 @@ namespace XGameApp
                         probing = false;
                     }
                 };
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (QueueForTest != null) QueueForTest(read);
                 else
 #endif
