@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm
     {
@@ -270,7 +270,7 @@ namespace XGameApp
                             RefreshFocusEntries();
                             SyncFocusActions();
                             if (showWhitelistWarning)
-                                XGameDialog.Warn(this, Lang.T("background.focus.title"), Lang.T(reason));
+                                XGameToolkitDialog.Warn(this, Lang.T("background.focus.title"), Lang.T(reason));
                         });
                     }
                     catch (InvalidOperationException) { Interlocked.Exchange(ref focusOpPending, 0); }

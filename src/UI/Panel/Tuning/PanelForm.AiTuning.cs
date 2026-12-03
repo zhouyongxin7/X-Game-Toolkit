@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm
     {
@@ -37,7 +37,7 @@ namespace XGameApp
             catch (Exception)
             {
                 if (!IsDisposed && !Disposing && UiActive)
-                    XGameDialog.Warn(this, PerformancePolicy.Text("AI 调优提示词", "AI tuning prompt"),
+                    XGameToolkitDialog.Warn(this, PerformancePolicy.Text("AI 调优提示词", "AI tuning prompt"),
                         PerformancePolicy.Text("未能生成完整功能说明，请重试。", "Could not generate the complete feature description. Please retry."));
             }
             finally { aiTuningPromptOpen = false; }

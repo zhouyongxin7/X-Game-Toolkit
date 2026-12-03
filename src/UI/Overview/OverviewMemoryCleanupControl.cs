@@ -2,7 +2,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class OverviewMemoryCleanupControl : Control
     {
@@ -95,9 +95,9 @@ namespace XGameApp
         internal void ShowProgress(int number, ManualMemoryStep step)
         {
             CleanButton.Busy = true;
-            if (step == ManualMemoryStep.XGameMemory) SetGamePolicy(true);
+            if (step == ManualMemoryStep.XGameToolkitMemory) SetGamePolicy(true);
             CleanButton.Text = ManualMemoryText.T("清理中…", "Cleaning…", "解放中…");
-            SetStatus(number + "/" + (step == ManualMemoryStep.XGameMemory ? 1 : ManualMemoryCleaner.OrderedSteps.Length) + " " + ManualMemoryText.Stage(step));
+            SetStatus(number + "/" + (step == ManualMemoryStep.XGameToolkitMemory ? 1 : ManualMemoryCleaner.OrderedSteps.Length) + " " + ManualMemoryText.Stage(step));
         }
 
         internal void ShowReport(ManualMemoryReport report)

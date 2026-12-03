@@ -1,6 +1,6 @@
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 文件暂存期间 由唯一进程内所有者阻止退出 重置和重叠更新
     internal static class SelfUpdateGate

@@ -1,6 +1,6 @@
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm
     {

@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SelfUpdateDownload
     {
@@ -17,7 +17,7 @@ namespace XGameApp
         private const int DownloadTimeoutMilliseconds = 600000;
         private const int MaxRedirects = 5;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         // 逻辑地址仍通过生产版 HTTPS 主机及重定向规则 仅自测试中的连接端点可以映射到本机回环 HTTP 服务
 
         internal static Func<Uri, Uri> FixtureTransportEndpoint;
@@ -34,7 +34,7 @@ namespace XGameApp
             SelfUpdatePackage older = null;
             Version currentVersion = new Version(App.Version);
             int feedTimeout = FeedTimeoutMilliseconds;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             feedTimeout = FixtureTimeout(FixtureFeedTimeoutMilliseconds, feedTimeout);
 #endif
             foreach (string feed in feeds)
@@ -82,7 +82,7 @@ namespace XGameApp
             Stopwatch elapsed = Stopwatch.StartNew();
             Exception last = null;
             int totalTimeout = DownloadTimeoutMilliseconds, mirrorTimeout = MirrorTimeoutMilliseconds;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             totalTimeout = FixtureTimeout(FixtureDownloadTimeoutMilliseconds, totalTimeout);
             mirrorTimeout = FixtureTimeout(FixtureMirrorTimeoutMilliseconds, mirrorTimeout);
 #endif
@@ -91,7 +91,7 @@ namespace XGameApp
                 cancel.ThrowIfCancellationRequested();
                 int remaining = totalTimeout - (int)Math.Min(elapsed.ElapsedMilliseconds, totalTimeout);
                 if (remaining <= 0) throw new TimeoutException(Lang.Text("更新下载超过总时间限制，请稍后重试或使用备用下载。", "The update download exceeded its total time limit. Try again later or use an alternate download."));
-                string path = Path.Combine(directory, "XGame.update." + Guid.NewGuid().ToString("N") + ".exe");
+                string path = Path.Combine(directory, "XGameToolkit.update." + Guid.NewGuid().ToString("N") + ".exe");
                 bool keep = false;
                 try
                 {
@@ -225,7 +225,7 @@ namespace XGameApp
                 int remaining = timeoutMilliseconds - (int)Math.Min(elapsed.ElapsedMilliseconds, timeoutMilliseconds);
                 if (remaining <= 0) throw new TimeoutException(Lang.Text("更新连接超时。", "The update connection timed out."));
                 Uri endpoint = current;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (FixtureTransportEndpoint != null)
                 {
                     endpoint = FixtureTransportEndpoint(current);
@@ -235,17 +235,17 @@ namespace XGameApp
                 }
 #endif
                 HttpWebRequest request = (HttpWebRequest)WebRequest.Create(endpoint);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (FixtureTransportEndpoint != null) request.Proxy = null;
 #endif
                 request.Method = "GET";
-                request.UserAgent = "XGame-SelfUpdate/1";
+                request.UserAgent = "XGameToolkit-SelfUpdate/1";
                 request.Accept = "application/octet-stream, application/json";
                 request.AllowAutoRedirect = false;
                 request.AutomaticDecompression = DecompressionMethods.None;
                 request.Timeout = Math.Min(15000, remaining);
                 request.ReadWriteTimeout = Math.Min(15000, remaining);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 request.ReadWriteTimeout = FixtureTimeout(FixtureReadTimeoutMilliseconds, request.ReadWriteTimeout);
 #endif
                 request.KeepAlive = false;

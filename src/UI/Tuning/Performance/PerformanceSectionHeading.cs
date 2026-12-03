@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class PerformanceSectionHeading : Label
     {
@@ -55,7 +55,7 @@ namespace XGameApp
             case PerformanceLifetime.Session:
                 return PerformancePolicy.Text("退局时恢复", "Restored after the match");
             case PerformanceLifetime.Protection:
-                return PerformancePolicy.Text("关闭保护或退出时恢复", "Restored when protection stops or XGame exits");
+                return PerformancePolicy.Text("关闭保护或退出时恢复", "Restored when protection stops or XGameToolkit exits");
             default:
                 return PerformancePolicy.Text("退局保留配置", "Configuration kept after the match");
             }

@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -112,12 +112,12 @@ namespace XGameApp
             coreSaveError = saveCoreConfigurationWithRenderResult;
             CoreDraftChanged();
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static string CpuNameOverride;
 #endif
         private static string CpuDisplayName()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (!string.IsNullOrEmpty(CpuNameOverride)) return CpuNameOverride;
 #endif
             try
@@ -310,7 +310,7 @@ namespace XGameApp
             if (SchedulingRiskConfirmForTest != null) return SchedulingRiskConfirmForTest();
             string warning = Lang.T("lib.threads.enable.warn");
             if (usesDefault) warning += "\n\n" + Lang.T("lib.threads.enable.default");
-            return XGameDialog.Confirm(LibraryDialogOwner, Lang.T("lib.threads.title"), warning, DlgKind.Warn);
+            return XGameToolkitDialog.Confirm(LibraryDialogOwner, Lang.T("lib.threads.title"), warning, DlgKind.Warn);
         }
 
         private void SaveCriticalThreadSwitch(bool enabled)

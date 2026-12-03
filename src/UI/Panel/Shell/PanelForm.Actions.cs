@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -36,7 +36,7 @@ namespace XGameApp
                             .AppendLine()
                             .AppendLine();
                     }
-                    XGameDialog.Show(this, Lang.T("notes.title") + "  " + current.Tag, stringBuilder.ToString().TrimEnd(), null, 640);
+                    XGameToolkitDialog.Show(this, Lang.T("notes.title") + "  " + current.Tag, stringBuilder.ToString().TrimEnd(), null, 640);
                     // 确认失败留到下次启动处理 不能每次托盘激活都重试
                     releaseNotesAutoHandled = true;
                     if (!ReleaseNotes.MarkSeen()) Logger.Info(Logger.Text("更新说明已展示，但版本确认状态未能保存", "Release notes shown; version acknowledgement could not be saved"));
@@ -57,7 +57,7 @@ namespace XGameApp
             btnAuditStart.BringToFront();
             LayoutAuditViewport();
         }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal Func<int, Func<bool>, Action<float, string>, AuditReport> AuditCollectForTest;
         internal Func<AuditReport, GpuIrqResult, AuditReport> AuditRefreshForTest;
 #endif
@@ -82,7 +82,7 @@ namespace XGameApp
                         {
                             ReportAuditProgressForRun(version, ratio, caption);
                         };
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                         if (AuditCollectForTest == null) throw new InvalidOperationException("Audit collection was not mocked");
                         if (AuditCollectForTest != null) report = AuditCollectForTest(120000, cancelIrq, progress);
                         else
@@ -163,7 +163,7 @@ namespace XGameApp
             if (auditBusy != 0 || wipeBusy != 0 || AuditFixUiClosing()) return false;
             if (!elevated)
             {
-                XGameDialog.Warn(this, "XGAME AUTO", Lang.T("env.performance.needadmin"));
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.needadmin"));
                 return false;
             }
             Interlocked.Exchange(ref auditBusy, AuditFixInProgress);
@@ -317,7 +317,7 @@ namespace XGameApp
         }
         private void ShowManualPerformanceSaveFailure()
         {
-            XGameDialog.Warn(this, "XGAME AUTO", Lang.T("env.performance.savefail"));
+            XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
         }
         private void OpenGameCoreScheduling(string profileId)
         {
@@ -334,7 +334,7 @@ namespace XGameApp
         }
         private void ShowCoreInformation(string title, string body)
         {
-            XGameDialog.Info(this, title, body);
+            XGameToolkitDialog.Info(this, title, body);
         }
         private void ShowDataOperationProgress(string message)
         {
@@ -361,7 +361,7 @@ namespace XGameApp
             SyncEnvironmentGameDvr();
             if (!setGameDvrSuppressionSucceeded)
             {
-                XGameDialog.Warn(this, "XGAME AUTO", Lang.T("env.performance.savefail"));
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
             }
         }
         private void OnIrqRestore(object sender, EventArgs e)
@@ -372,11 +372,11 @@ namespace XGameApp
             }
             if (gameMode.IsActive)
             {
-                XGameDialog.Warn(this, Lang.T("nav.audit"), Lang.T("irqcheck.ingame"));
+                XGameToolkitDialog.Warn(this, Lang.T("nav.audit"), Lang.T("irqcheck.ingame"));
             }
             else
             {
-                if (!XGameDialog.Confirm(this, Lang.T("irqcheck.restore.btn"), Lang.T("irqcheck.restore.confirm"), DlgKind.Warn))
+                if (!XGameToolkitDialog.Confirm(this, Lang.T("irqcheck.restore.btn"), Lang.T("irqcheck.restore.confirm"), DlgKind.Warn))
                 {
                     return;
                 }
@@ -394,11 +394,11 @@ namespace XGameApp
                 }
                 if (allRestored)
                 {
-                    XGameDialog.Success(this, Lang.T("irqcheck.restore.btn"), Lang.T("irqcheck.restore.done"));
+                    XGameToolkitDialog.Success(this, Lang.T("irqcheck.restore.btn"), Lang.T("irqcheck.restore.done"));
                 }
                 else
                 {
-                    XGameDialog.Warn(this, Lang.T("irqcheck.restore.btn"), Lang.T("irqcheck.restore.failed"));
+                    XGameToolkitDialog.Warn(this, Lang.T("irqcheck.restore.btn"), Lang.T("irqcheck.restore.failed"));
                 }
             }
         }
@@ -441,7 +441,7 @@ namespace XGameApp
                     }
                     else if (lastError != null)
                     {
-                        XGameDialog.Warn(this, "XGAME AUTO", lastError);
+                        XGameToolkitDialog.Warn(this, "X Game Toolkit", lastError);
                     }
                 }
             }
@@ -551,7 +551,7 @@ namespace XGameApp
             Action<int> wait = null;
             manualMemoryReport = null;
             manualMemoryProgressNumber = 1;
-            manualMemoryProgressStep = gameMode.IsActive ? ManualMemoryStep.XGameMemory : ManualMemoryCleaner.OrderedSteps[0];
+            manualMemoryProgressStep = gameMode.IsActive ? ManualMemoryStep.XGameToolkitMemory : ManualMemoryCleaner.OrderedSteps[0];
             overviewMemoryCleanup.ShowProgress(1, manualMemoryProgressStep);
             Action work = delegate
             {
@@ -668,23 +668,23 @@ namespace XGameApp
             }
             catch
             {
-                XGameDialog.Warn(this, "XGAME AUTO", Lang.T("v211.link.failed"));
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("v211.link.failed"));
             }
         }
         private void ShowShaderCleanupMessage(bool failed, string message)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (ShaderCleanupMessageForTest == null) throw new InvalidOperationException("Shader result dialog was not mocked");
             ShaderCleanupMessageForTest(failed, message);
             return;
 #endif
             if (failed)
             {
-                XGameDialog.Warn(this, "XGAME AUTO", message);
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", message);
             }
             else
             {
-                XGameDialog.Info(this, "XGAME AUTO", message);
+                XGameToolkitDialog.Info(this, "X Game Toolkit", message);
             }
         }
         private void OnBackdropPick()
@@ -752,9 +752,9 @@ namespace XGameApp
                 {
                     tuningNav.RefreshLogo();
                 }
-                if (xgameCore != null)
+                if (xgametoolkitCore != null)
                 {
-                    xgameCore.RefreshVisual();
+                    xgametoolkitCore.RefreshVisual();
                 }
             }
             if (UiActive)
@@ -812,7 +812,7 @@ namespace XGameApp
             }
             else if (gameMode != null && gameMode.IsActive)
             {
-                XGameDialog.Warn(this, "XGAME AUTO", Lang.T("shader.ingame"));
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("shader.ingame"));
             }
             else
             {
@@ -822,7 +822,7 @@ namespace XGameApp
                 }
                 if (gameMode != null && gameMode.IsActive)
                 {
-                    XGameDialog.Warn(this, "XGAME AUTO", Lang.T("shader.ingame"));
+                    XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("shader.ingame"));
                 }
                 else
                 {
@@ -905,12 +905,12 @@ namespace XGameApp
         }
         private void ShowSettingsOperationWarning(string message)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (SettingsOperationWarningForTest == null) throw new InvalidOperationException("Data operation warning was not mocked");
             SettingsOperationWarningForTest(message);
             return;
 #endif
-            XGameDialog.Warn(this, "XGAME AUTO", message);
+            XGameToolkitDialog.Warn(this, "X Game Toolkit", message);
         }
         private void OnWipeAll()
         {
@@ -942,11 +942,11 @@ namespace XGameApp
             RefreshStandbyCleanerPresentation();
             if (!trySetStandbyCleanerEnabled)
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (StandbyCleanerSaveFailureForTest != null) StandbyCleanerSaveFailureForTest();
                 else
 #endif
-                XGameDialog.Warn(this, "XGAME AUTO", Lang.T("standbycleaner.switch.savefailed"));
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("standbycleaner.switch.savefailed"));
             }
         }
         private void OnWhiteDragEnter(object sender, DragEventArgs e)
@@ -972,7 +972,7 @@ namespace XGameApp
             }
             if (whitelistItem.AccessHistory)
             {
-                XGameDialog.ShowWithSecondaryAction(this, whitelistItem.Title, whitelistItem.Details, Lang.T("btn.roster.clear"), AutoText("清空失败", "Clear failed"), delegate
+                XGameToolkitDialog.ShowWithSecondaryAction(this, whitelistItem.Title, whitelistItem.Details, Lang.T("btn.roster.clear"), AutoText("清空失败", "Clear failed"), delegate
                 {
                     ProtectedGameRoster.Clear();
                     RefreshWhitelist(false);
@@ -994,7 +994,7 @@ namespace XGameApp
             textBox.SelectionStart = 0;
             textBox.SelectionLength = 0;
             Native.Dark(textBox);
-            XGameDialog.Show(this, whitelistItem.Title, Lang.T("white.auto.details.body"), textBox, 720);
+            XGameToolkitDialog.Show(this, whitelistItem.Title, Lang.T("white.auto.details.body"), textBox, 720);
             return true;
         }
         private void OnWhiteMenuOpening(object sender, CancelEventArgs e)
@@ -1218,9 +1218,9 @@ namespace XGameApp
             uiActive = false;
             uiActivityKnown = true;
             UiClock.Suspended = true;
-            if (xgameCore != null)
+            if (xgametoolkitCore != null)
             {
-                xgameCore.SetAnimationEnabled(false);
+                xgametoolkitCore.SetAnimationEnabled(false);
             }
             DetachFormFrame();
             DisposeGameIcons();
@@ -1480,7 +1480,7 @@ namespace XGameApp
         {
             if (!Settings.Save(UpdateChecker.DisabledSetting, swUpdateOff.Checked))
             {
-                XGameDialog.Warn(this, "XGAME AUTO", Lang.T("env.performance.savefail"));
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
             }
             swUpdateOff.SetSilently(UpdateChecker.Disabled);
             RefreshUpdatePresentation();

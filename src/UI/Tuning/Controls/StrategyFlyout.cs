@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class StrategyFlyout : RoundPanel, IMessageFilter
     {
@@ -334,7 +334,7 @@ namespace XGameApp
                 graphics.DrawLine(pen, Theme.S(16), Theme.S(36), Theme.S(21), Theme.S(24));
             }
             if (ClientSize.Width >= Theme.S(420))
-                TextRenderer.DrawText(graphics, "XGAME // STRATEGY", Theme.Mono(7f), new Rectangle(ClientSize.Width - Theme.S(160), Theme.S(20), Theme.S(136), Theme.S(20)), Theme.Dim, TextFormatFlags.Right | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(graphics, "X Game Toolkit // STRATEGY", Theme.Mono(7f), new Rectangle(ClientSize.Width - Theme.S(160), Theme.S(20), Theme.S(136), Theme.S(20)), Theme.Dim, TextFormatFlags.Right | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
 
         private void DrawRowLabel(Graphics g, int row, string label, Control info, bool enabled)

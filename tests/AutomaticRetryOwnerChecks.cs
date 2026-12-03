@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-namespace XGameApp {
+namespace XGameToolkitApp {
 internal static class Logger { internal static string Text(string chinese, string english) { return chinese; } internal static string Format(string chinese, string english, params object[] args) { return string.Format(chinese, args); } internal static void Log(string chinese, string english) { Log(chinese); } internal static void LogFormat(string chinese, string english, params object[] args) { Log(string.Format(chinese, args)); } internal static void Log(System.Func<string> build) { Log(build()); } internal static int Logs; internal static void Log(string s) { Logs++; } internal static void Warn(string s) { Logs++; } internal static void Error(string text) { Warn(text); } internal static void Info(string text) { Warn(text); } }
 internal static class PowerPlan { internal static string Selected = "A"; internal static long Session; internal static void BeginAutomaticSession(long session) { Session = session; } internal static string AutomaticPolicySignature(bool aggressive) { return Selected + ":" + aggressive; } }
 internal static class ActionFailureStore {

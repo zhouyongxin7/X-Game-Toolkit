@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Linq;
-namespace XGameApp {
+namespace XGameToolkitApp {
     internal static class Settings {
         private static readonly Dictionary<string,string> Values = new Dictionary<string,string>();
         public static string LoadStr(string key, string fallback) { string value; return Values.TryGetValue(key, out value) ? value : fallback; }
@@ -114,7 +114,7 @@ namespace XGameApp {
             foreach (var pair in promptFragments) {
                 Check(pair.Key.Trim().Length == 0 || !string.IsNullOrWhiteSpace(pair.Value), "Empty prompt translation: " + pair.Key);
                 Check(pair.Key.Count(c => c == '\n') == pair.Value.Count(c => c == '\n'), "Prompt line breaks changed: " + pair.Key);
-                Check(!pair.Value.Contains("QPX") && !pair.Value.Contains("[XGAME"), "Unresolved translation marker: " + pair.Key);
+                Check(!pair.Value.Contains("QPX") && !pair.Value.Contains("[XGAMETOOLKIT"), "Unresolved translation marker: " + pair.Key);
             }
             Lang.Set(Lang.English); Check(Settings.LoadStr("Lang", "") == "en", "English setting changed");
             Check(Lang.TranslateChinese("未命名游戏") == "未命名游戏", "Other languages must preserve source prompt strings");

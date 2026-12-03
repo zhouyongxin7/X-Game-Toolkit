@@ -1,6 +1,6 @@
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm
     {
@@ -8,7 +8,7 @@ namespace XGameApp
         private void BuildMotionAppearance(Control parent)
         {
             motionAppearance=new MotionAppearancePanel(gameMode.ActivePreset);
-            motionAppearance.Applied+=delegate{if(xgameCore!=null&&!xgameCore.IsDisposed)xgameCore.RefreshVisual();};
+            motionAppearance.Applied+=delegate{if(xgametoolkitCore!=null&&!xgametoolkitCore.IsDisposed)xgametoolkitCore.RefreshVisual();};
             parent.Controls.Add(motionAppearance);
         }
     }

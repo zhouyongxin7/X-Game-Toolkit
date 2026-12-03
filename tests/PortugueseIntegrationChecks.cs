@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
-namespace XGameApp {
+namespace XGameToolkitApp {
     internal static class PortugueseIntegrationChecks {
         private static void Check(bool ok, string message) { if (!ok) throw new Exception(message); }
         private static void CheckAntiCheatCopy(int language, string summary, string aceScope, string protectedServices,

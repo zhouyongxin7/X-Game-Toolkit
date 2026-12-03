@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm
     {
@@ -30,7 +30,7 @@ namespace XGameApp
                     if (Settings.Load("TuningIntroSeenV1", false)) return;
                     try
                     {
-                        using (var dialog = XGameDialog.CreateTuningIntro(this))
+                        using (var dialog = XGameToolkitDialog.CreateTuningIntro(this))
                         {
                             if (dialog.ShowDialog(this) != DialogResult.OK) return;
                         }

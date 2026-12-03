@@ -1,9 +1,9 @@
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
 using System;
 using System.IO;
 using System.Reflection;
 using System.Threading;
-namespace XGameApp
+namespace XGameToolkitApp
 {
  internal static class TimerRetryBoundaryChecks
  {
@@ -152,7 +152,7 @@ namespace XGameApp
    Fresh();var started=new System.Collections.Generic.List<string>();var calls=new System.Collections.Generic.List<string>();
    TimerTickTweak.BcdForTest=null;TimerTickTweak.BcdStartForTest=delegate(string args,out int code){started.Add(args);code=-1;return "";};
    try{
-    Check(Settings.Save("TimerTickByXGame",true)&&Settings.SaveStr("PrevTimerTick","no|no|__xgame_absent__")&&TimerTickTweak.OwnsState,"timer tick receipt fixture");
+    Check(Settings.Save("TimerTickByXGameToolkit",true)&&Settings.SaveStr("PrevTimerTick","no|no|__xgametoolkit_absent__")&&TimerTickTweak.OwnsState,"timer tick receipt fixture");
     string refusal="no refusal";
     try{TimerTickTweak.Restore();}catch(Exception e){refusal=e.Message;}
     Check(refusal=="Unmocked bcdedit call"&&started.Count==0&&TimerTickTweak.OwnsState,"timer tick restore without an injected bcdedit double is refused: refusal="+refusal+" seam="+string.Join(";",started.ToArray()));
@@ -171,7 +171,7 @@ namespace XGameApp
    Fresh();var started=new System.Collections.Generic.List<string>();var calls=new System.Collections.Generic.List<string>();int disables=0,restores=0;
    VbsTweak.DisableForTest=null;VbsTweak.RestoreForTest=null;VbsTweak.BcdForTest=null;VbsTweak.BcdStartForTest=delegate(string args,out int code){started.Add(args);code=-1;return "";};
    try{
-    Check(Settings.Save("VbsDisabledByXGame",true)&&Settings.SaveStr("PrevHvLaunch","auto")&&VbsTweak.OwnsState,"vbs receipt fixture");
+    Check(Settings.Save("VbsDisabledByXGameToolkit",true)&&Settings.SaveStr("PrevHvLaunch","auto")&&VbsTweak.OwnsState,"vbs receipt fixture");
     string refusal=Refusal(delegate{VbsTweak.Disable();});
     Check(refusal=="Unmocked VBS disable"&&started.Count==0,"vbs disable without an injected double is refused: refusal="+refusal+" seam="+string.Join(";",started.ToArray()));
     refusal=Refusal(delegate{VbsTweak.Restore();});

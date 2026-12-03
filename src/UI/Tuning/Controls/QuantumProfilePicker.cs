@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal class PerformanceProfilePicker : FxControl
     {
@@ -408,7 +408,7 @@ namespace XGameApp
 
         private int selected;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Action<ToolStripDropDown> PopupCreatedForTest;
 
 #endif
@@ -626,7 +626,7 @@ namespace XGameApp
                 DropShadowEnabled = false
             };
             popup = next;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PopupCreatedForTest != null) PopupCreatedForTest(popup);
 #endif
             ProfileList profileList = CreateProfileList();
@@ -686,7 +686,7 @@ namespace XGameApp
             };
             dropdown.Show(next);
             open = object.ReferenceEquals(dropdown.Menu, next);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (false)
 #endif
             if (open && base.CanInteract)
@@ -711,7 +711,7 @@ namespace XGameApp
             if (SelectionChanged != null) SelectionChanged(this, EventArgs.Empty);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal void SelectForTest(int index)
         {
             CommitSelection(index);

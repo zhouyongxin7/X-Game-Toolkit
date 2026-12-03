@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SelfTests { internal static bool TryHandleRuntimeMode(string[] args) { throw new InvalidOperationException("Product startup forbidden in isolated recovery checks"); } }
     // 生产方法仅使用内存委托及临时 Settings 执行
@@ -110,7 +110,7 @@ namespace XGameApp
             entryType.GetField("Creation").SetValue(entry, 13L);
             string priorPath = Logger.LogPath;
             bool priorWrites = Logger.WritesEnabled;
-            string path = Path.Combine(Path.GetTempPath(), "XGame-Reconcile-" + Guid.NewGuid().ToString("N") + ".log");
+            string path = Path.Combine(Path.GetTempPath(), "XGameToolkit-Reconcile-" + Guid.NewGuid().ToString("N") + ".log");
             try
             {
                 Logger.LogPath = path; Logger.WritesEnabled = true;

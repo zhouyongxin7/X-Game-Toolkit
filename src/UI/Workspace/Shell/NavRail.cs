@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal class NavRail : FxControl
     {
@@ -1146,7 +1146,7 @@ namespace XGameApp
                 }
                 if (!CompactRail)
                 {
-                    TextRenderer.DrawText(graphics, "XGAME", Theme.UI(16.5f, true), new Rectangle(Dpi.S(78), Dpi.S(24), base.Width - Dpi.S(84), Dpi.S(30)), Theme.Fg, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                    TextRenderer.DrawText(graphics, "X Game Toolkit", Theme.UI(16.5f, true), new Rectangle(Dpi.S(78), Dpi.S(24), base.Width - Dpi.S(84), Dpi.S(30)), Theme.Fg, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
                 }
                 if (!CompactRail)
                 {

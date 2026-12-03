@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class UninstallFinalizer
     {
@@ -27,13 +27,13 @@ namespace XGameApp
             internal List<string> Managed = new List<string>();
         }
 
-        private const string Prefix = "XGame-Uninstall-";
+        private const string Prefix = "XGameToolkit-Uninstall-";
 
-        private const string HelperName = "XGame.Uninstall.exe";
+        private const string HelperName = "XGameToolkit.Uninstall.exe";
 
         private const string ManifestName = "cleanup.dat";
 
-        private const string Signature = "XGame uninstall 1";
+        private const string Signature = "XGameToolkit uninstall 1";
 
         // 父进程身份读不到时最多重读 10 次 每次隔 100 毫秒
         private const int ParentIdentityAttempts = 10;
@@ -43,7 +43,7 @@ namespace XGameApp
         // 清理脚本最多等辅助进程 60 秒 辅助进程排好清理后马上退出 正常只要几毫秒
         private const int HelperCleanupWaitMilliseconds = 60000;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static string LastLaunchedDirectoryForTest;
 
         // 测试替换父进程身份的读取 稳定模拟父进程退出途中读不到主模块的情形
@@ -80,27 +80,27 @@ namespace XGameApp
                 plan.Managed = SnapshotManaged(plan.ManagedRoot);
                 string legacyRoot = StartupPayload.LegacyRoot;
                 if (!string.IsNullOrEmpty(legacyRoot)) plan.Managed.AddRange(SnapshotManaged(Path.GetFullPath(legacyRoot)));
-                workingDirectoryValue = Path.Combine(Path.GetTempPath(), "XGame-Uninstall-" + Guid.NewGuid().ToString("N"));
+                workingDirectoryValue = Path.Combine(Path.GetTempPath(), "XGameToolkit-Uninstall-" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(workingDirectoryValue);
                 RejectRedirects(workingDirectoryValue);
-                string xgameUninstallPath = Path.Combine(workingDirectoryValue, "XGame.Uninstall.exe");
+                string xgametoolkitUninstallPath = Path.Combine(workingDirectoryValue, "XGameToolkit.Uninstall.exe");
                 using (FileStream fileStream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     plan.Hash = Hash(fileStream);
                     fileStream.Position = 0L;
-                    using (FileStream fileStream2 = new FileStream(xgameUninstallPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    using (FileStream fileStream2 = new FileStream(xgametoolkitUninstallPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                     {
                         fileStream.CopyTo(fileStream2);
                         fileStream2.Flush(true);
                     }
                 }
-                if (!string.Equals(HashFile(xgameUninstallPath), plan.Hash, StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(HashFile(xgametoolkitUninstallPath), plan.Hash, StringComparison.OrdinalIgnoreCase))
                 {
                     throw new IOException("Helper copy failed verification");
                 }
                 string cleanupPath = Path.Combine(workingDirectoryValue, ManifestName);
                 WritePlan(cleanupPath, plan);
-                ProcessStartInfo processStartInfo = new ProcessStartInfo(xgameUninstallPath, "--finish-uninstall " + Quote(cleanupPath));
+                ProcessStartInfo processStartInfo = new ProcessStartInfo(xgametoolkitUninstallPath, "--finish-uninstall " + Quote(cleanupPath));
                 processStartInfo.UseShellExecute = false;
                 processStartInfo.CreateNoWindow = true;
                 processStartInfo.WindowStyle = ProcessWindowStyle.Hidden;
@@ -112,7 +112,7 @@ namespace XGameApp
                         throw new IOException("Helper did not start");
                     }
                 }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 LastLaunchedDirectoryForTest = workingDirectoryValue;
 #endif
                 return true;
@@ -136,7 +136,7 @@ namespace XGameApp
             {
                 string fileName = Process.GetCurrentProcess().MainModule.FileName;
                 directoryName = Path.GetDirectoryName(Path.GetFullPath(fileName));
-                if (!IsHelperDirectory(directoryName) || !Same(fileName, Path.Combine(directoryName, "XGame.Uninstall.exe")) || !Same(manifest, Path.Combine(directoryName, ManifestName)))
+                if (!IsHelperDirectory(directoryName) || !Same(fileName, Path.Combine(directoryName, "XGameToolkit.Uninstall.exe")) || !Same(manifest, Path.Combine(directoryName, ManifestName)))
                 {
                     return false;
                 }
@@ -190,25 +190,25 @@ namespace XGameApp
             {
                 return false;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             string expectedRoot = plan.ManagedRoot;
             string testParent = Path.GetDirectoryName(expectedRoot);
             if (!IsUnder(testParent, Path.GetTempPath())
-                || !Path.GetFileName(testParent).StartsWith("XGame-UninstallFixture-", StringComparison.Ordinal)
+                || !Path.GetFileName(testParent).StartsWith("XGameToolkit-UninstallFixture-", StringComparison.Ordinal)
                 || !string.Equals(Path.GetFileName(expectedRoot), "Autostart", StringComparison.Ordinal)) return false;
             if (!Same(expectedRoot, plan.ManagedRoot)) return false;
             foreach (string target in plan.Managed)
                 if (!StartupPayload.IsManagedExecutable(target, expectedRoot)) return false;
             return true;
 #endif
-            string xgameAutoPath = StartupPayload.ManagedRoot;
-            if (!Same(xgameAutoPath, plan.ManagedRoot))
+            string xgametoolkitAutoPath = StartupPayload.ManagedRoot;
+            if (!Same(xgametoolkitAutoPath, plan.ManagedRoot))
             {
                 return false;
             }
             foreach (string item in plan.Managed)
             {
-                if (!StartupPayload.IsManagedExecutable(item, xgameAutoPath) && !StartupPayload.IsLegacyManagedExecutable(item))
+                if (!StartupPayload.IsManagedExecutable(item, xgametoolkitAutoPath) && !StartupPayload.IsLegacyManagedExecutable(item))
                 {
                     return false;
                 }
@@ -269,7 +269,7 @@ namespace XGameApp
 
         private static string ParentModule(Process parent)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ParentReaderForTest != null)
             {
                 return ParentReaderForTest.Module(parent);
@@ -280,7 +280,7 @@ namespace XGameApp
 
         private static bool ParentExited(Process parent)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ParentReaderForTest != null)
             {
                 return ParentReaderForTest.Exited(parent);
@@ -309,10 +309,10 @@ namespace XGameApp
                 string[] directories = Directory.GetDirectories(root, "*", SearchOption.TopDirectoryOnly);
                 foreach (string path in directories)
                 {
-                    string xgameAutoPath = Path.Combine(path, "XGameAuto.exe");
-                    if (StartupPayload.IsVerifiedExecutable(xgameAutoPath, root))
+                    string xgametoolkitAutoPath = Path.Combine(path, "XGameToolkitAuto.exe");
+                    if (StartupPayload.IsVerifiedExecutable(xgametoolkitAutoPath, root))
                     {
-                        list.Add(xgameAutoPath);
+                        list.Add(xgametoolkitAutoPath);
                     }
                 }
             }
@@ -395,7 +395,7 @@ namespace XGameApp
             {
                 string fileName = Path.GetFileName(directory);
                 Guid result;
-                return fileName.StartsWith("XGame-Uninstall-", StringComparison.Ordinal) && Guid.TryParseExact(fileName.Substring("XGame-Uninstall-".Length), "N", out result) && Same(Path.GetDirectoryName(directory), Path.GetTempPath());
+                return fileName.StartsWith("XGameToolkit-Uninstall-", StringComparison.Ordinal) && Guid.TryParseExact(fileName.Substring("XGameToolkit-Uninstall-".Length), "N", out result) && Same(Path.GetDirectoryName(directory), Path.GetTempPath());
             }
             catch
             {
@@ -409,7 +409,7 @@ namespace XGameApp
             {
                 using (BinaryWriter binaryWriter = new BinaryWriter(output, new UTF8Encoding(false)))
                 {
-                    binaryWriter.Write("XGame uninstall 1");
+                    binaryWriter.Write("XGameToolkit uninstall 1");
                     binaryWriter.Write(plan.Pid);
                     binaryWriter.Write(plan.Started);
                     binaryWriter.Write(plan.Executable);
@@ -430,7 +430,7 @@ namespace XGameApp
             {
                 using (BinaryReader binaryReader = new BinaryReader(fileStream, new UTF8Encoding(false)))
                 {
-                    if (fileStream.Length > 65536 || binaryReader.ReadString() != "XGame uninstall 1")
+                    if (fileStream.Length > 65536 || binaryReader.ReadString() != "XGameToolkit uninstall 1")
                     {
                         throw new IOException("Invalid cleanup plan");
                     }
@@ -547,7 +547,7 @@ namespace XGameApp
             {
                 return;
             }
-            string[] textEntries = new string[2] { ManifestName, "XGame.Uninstall.exe" };
+            string[] textEntries = new string[2] { ManifestName, "XGameToolkit.Uninstall.exe" };
             foreach (string path in textEntries)
             {
                 try
@@ -564,7 +564,7 @@ namespace XGameApp
 
         private static void QueueHelperCleanup(string directory)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return;
 #endif
             try
@@ -587,7 +587,7 @@ namespace XGameApp
         }
 
         // 按 PID 加创建时间认辅助进程 PID 不在或已被别的进程复用 说明辅助进程已经退出 直接清理
-        // 等待超时就以退出码 2 结束 不删任何文件 辅助目录留在 TEMP 里 XGame 已经卸载 之后只由系统的临时文件清理或用户删除
+        // 等待超时就以退出码 2 结束 不删任何文件 辅助目录留在 TEMP 里 XGameToolkit 已经卸载 之后只由系统的临时文件清理或用户删除
         internal static string HelperCleanupScript(string directory, int helperId, long helperStartedTicks, int waitMilliseconds)
         {
             string quoted = "'" + directory.Replace("'", "''") + "'";
@@ -595,7 +595,7 @@ namespace XGameApp
                 + "if($p){try{$s=$p.StartTime.ToUniversalTime().Ticks}catch{$s=0};"
                 + "if($s -eq " + helperStartedTicks.ToString(CultureInfo.InvariantCulture) + "){"
                 + "if(-not $p.WaitForExit(" + waitMilliseconds.ToString(CultureInfo.InvariantCulture) + ")){exit 2}}};"
-                + "for($i=0;$i -lt 40;$i++){@('XGame.Uninstall.exe','cleanup.dat','result.txt')|ForEach-Object{$f=Join-Path " + quoted + " $_;if(Test-Path -LiteralPath $f -PathType Leaf){Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue}};Remove-Item -LiteralPath " + quoted + " -ErrorAction SilentlyContinue;if(!(Test-Path -LiteralPath " + quoted + ")){break};Start-Sleep -Milliseconds 100}";
+                + "for($i=0;$i -lt 40;$i++){@('XGameToolkit.Uninstall.exe','cleanup.dat','result.txt')|ForEach-Object{$f=Join-Path " + quoted + " $_;if(Test-Path -LiteralPath $f -PathType Leaf){Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue}};Remove-Item -LiteralPath " + quoted + " -ErrorAction SilentlyContinue;if(!(Test-Path -LiteralPath " + quoted + ")){break};Start-Sleep -Milliseconds 100}";
         }
 
         internal static ProcessStartInfo HelperCleanupStart(string script)

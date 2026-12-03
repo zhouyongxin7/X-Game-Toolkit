@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -101,7 +101,7 @@ namespace XGameApp
             dictionary.Add("msi", new AuditFix
             {
                 CanFix = () => MsiModeTweak.Disabled().Count > 0,
-                CanRevert = () => MsiModeTweak.EnabledByXGame,
+                CanRevert = () => MsiModeTweak.EnabledByXGameToolkit,
                 Fix = delegate
                 {
                     MsiModeTweak.Enable();
@@ -112,7 +112,7 @@ namespace XGameApp
                 },
                 ConfirmKey = "audit.msi.confirm"
             });
-            // 前台时间片已下线 体检只负责把 XGame 自己留下的时间片记录恢复回去
+            // 前台时间片已下线 体检只负责把 XGameToolkit 自己留下的时间片记录恢复回去
             dictionary.Add("quantum", new AuditFix
             {
                 CanFix = () => false,
@@ -122,7 +122,7 @@ namespace XGameApp
             dictionary.Add("net", new AuditFix
             {
                 CanFix = () => NetTweak.NeedsRepair(),
-                CanRevert = () => NetTweak.RepairedByXGame,
+                CanRevert = () => NetTweak.RepairedByXGameToolkit,
                 Fix = delegate
                 {
                     NetTweak.Repair();
@@ -132,15 +132,15 @@ namespace XGameApp
             dictionary.Add("linkmetric", new AuditFix
             {
                 CanFix = () => auditReport != null && auditReport.Machine.Exists(row => row.FixKey == "linkmetric" && row.Warn),
-                CanRevert = () => LinkMetricTweak.RepairedByXGame,
+                CanRevert = () => LinkMetricTweak.RepairedByXGameToolkit,
                 FixWithResult = LinkMetricTweak.Repair,
-                RevertWithResult = () => LinkMetricTweak.Restore() && !LinkMetricTweak.RepairedByXGame,
+                RevertWithResult = () => LinkMetricTweak.Restore() && !LinkMetricTweak.RepairedByXGameToolkit,
                 UseWorker = true
             });
             dictionary.Add("fth", new AuditFix
             {
                 CanFix = () => FthTweak.NeedsRepair(),
-                CanRevert = () => FthTweak.RepairedByXGame,
+                CanRevert = () => FthTweak.RepairedByXGameToolkit,
                 Fix = delegate
                 {
                     FthTweak.Repair();
@@ -219,7 +219,7 @@ namespace XGameApp
                 if (index >= 0 && index < exitGraceChoices.Length && !gameMode.TrySetExitGraceSeconds(exitGraceChoices[index]))
                 {
                     pickExitGrace.Index = Array.IndexOf(exitGraceChoices, gameMode.ExitGraceSeconds);
-                    XGameDialog.Warn(this, "XGAME AUTO", Lang.T("set.exitgrace.fail"));
+                    XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("set.exitgrace.fail"));
                 }
             };
             AddSettingsTile(scroll, "SettingsExitGrace", Lang.T("set.exitgrace"), Lang.T("set.exitgrace.n"), "clock", pickExitGrace).Summary = AutoText("默认 8 秒 · 修改后立即生效", "Default: 8 s · Changes apply immediately");
@@ -238,7 +238,7 @@ namespace XGameApp
             {
                 if (!Lang.Set(index == 2 ? Lang.Portuguese : index))
                 {
-                    XGameDialog.Warn(this, "XGAME AUTO", Lang.T("env.performance.savefail"));
+                    XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
                 }
                 // 失败时按原语言重建 选择器也回到原值
                 BeginInvoke(new MethodInvoker(RebuildUi));
@@ -267,7 +267,7 @@ namespace XGameApp
             {
                 OnWipeAll();
             };
-            AddSettingsTile(scroll, "SettingsReset", Lang.T("btn.wipe"), Lang.T("set.reset.desc"), "reset", btnWipeAll).Summary = AutoText("恢复本软件修改并清除配置", "Restore XGame changes and clear its settings");
+            AddSettingsTile(scroll, "SettingsReset", Lang.T("btn.wipe"), Lang.T("set.reset.desc"), "reset", btnWipeAll).Summary = AutoText("恢复本软件修改并清除配置", "Restore XGameToolkit changes and clear its settings");
             btnUninstall = new PillButton(Lang.T("btn.uninstall"), BtnKind.Danger)
             {
                 Bg = Theme.Card,
@@ -277,7 +277,7 @@ namespace XGameApp
             {
                 OnUninstall();
             };
-            AddSettingsTile(scroll, "SettingsUninstall", Lang.T("btn.uninstall"), Lang.T("set.uninstall.desc"), "uninstall", btnUninstall).Summary = AutoText("恢复修改后移除 XGame", "Restore changes, then remove XGame");
+            AddSettingsTile(scroll, "SettingsUninstall", Lang.T("btn.uninstall"), Lang.T("set.uninstall.desc"), "uninstall", btnUninstall).Summary = AutoText("恢复修改后移除 XGameToolkit", "Restore changes, then remove XGameToolkit");
             btnShaderGo = new PillButton(Lang.T("btn.clean"))
             {
                 Size = new Size(Theme.S(112), Theme.S(40))
@@ -319,7 +319,7 @@ namespace XGameApp
                 if (!Settings.SaveStr("UiScalePercent", storedValue))
                 {
                     picker.SetSilently(Dpi.ScalePreferencePercent == 0 ? 0 : 1 + (Dpi.ScalePreferencePercent - 100) / 25);
-                    XGameDialog.Warn(this, "XGAME AUTO", Lang.T("set.scale.fail"));
+                    XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("set.scale.fail"));
                     return;
                 }
                 Dpi.UpdateWindowEnvironment(base.Handle);

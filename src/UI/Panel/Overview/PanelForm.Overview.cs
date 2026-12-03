@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -611,14 +611,14 @@ namespace XGameApp
             pageOverview.AutoScroll = false;
             Native.Dark(pageOverview);
             pageOverview.AutoScrollMinSize = Size.Empty;
-            xgameCore = new XGameCore
+            xgametoolkitCore = new XGameToolkitCore
             {
                 Name = "overviewAnimatedCore",
                 Immersive = true,
                 TabStop = false
             };
-            xgameCore.SetState(gameMode.ActivePreset, gameMode.Enabled, gameMode.IsActive);
-            pageOverview.Controls.Add(xgameCore);
+            xgametoolkitCore.SetState(gameMode.ActivePreset, gameMode.Enabled, gameMode.IsActive);
+            pageOverview.Controls.Add(xgametoolkitCore);
             statusDot = new StatusDot
             {
                 Name = "overviewStatusDot",

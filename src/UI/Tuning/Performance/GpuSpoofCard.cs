@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GpuSpoofCard : PerformanceFeatureCard
     {
@@ -42,7 +42,7 @@ namespace XGameApp
 
         private bool DisplayActive { get { return pageActive && Visible && IsHandleCreated && !Disposing && !IsDisposed; } }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<string, string, DlgKind, bool> ConfirmForTest;
         internal Action<string, string, bool> ShowResultForTest;
         internal bool GameStatusPollEnabledForTest { get { return gameStateTimer.Enabled; } }
@@ -429,11 +429,11 @@ namespace XGameApp
             bool confirmed;
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (ConfirmForTest != null) confirmed = ConfirmForTest(title, prompt, kind);
                 else
 #endif
-                confirmed = XGameDialog.Confirm(FindForm(), title, prompt, kind);
+                confirmed = XGameToolkitDialog.Confirm(FindForm(), title, prompt, kind);
             }
             catch
             {
@@ -497,15 +497,15 @@ namespace XGameApp
                         QueueGameStateRead();
                         string message = ResultText(before, written, tier, restarted, rebootRequired, error, snapshot);
                         bool warning = !string.IsNullOrEmpty(error) || rebootRequired || !ReadbackConfirmed(snapshot);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         if (ShowResultForTest != null)
                         {
                             ShowResultForTest(title, message, warning);
                             return;
                         }
 #endif
-                        if (warning) XGameDialog.Warn(FindForm(), title, message);
-                        else XGameDialog.Info(FindForm(), title, message);
+                        if (warning) XGameToolkitDialog.Warn(FindForm(), title, message);
+                        else XGameToolkitDialog.Info(FindForm(), title, message);
                     })) Interlocked.Exchange(ref changeBusy, 0);
                 })) return;
             }

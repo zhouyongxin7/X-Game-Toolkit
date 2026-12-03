@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm
     {
@@ -31,12 +31,12 @@ namespace XGameApp
                 if (button != null) button.Enabled = false;
                 await Task.Run(delegate { Logger.ExportTo(destination); });
                 if (!IsDisposed && !Disposing)
-                    XGameDialog.Info(this, title, Lang.Ui("log.export.diagnostics.saved") + "\r\n" + destination);
+                    XGameToolkitDialog.Info(this, title, Lang.Ui("log.export.diagnostics.saved") + "\r\n" + destination);
             }
             catch (Exception error)
             {
                 if (!IsDisposed && !Disposing)
-                    XGameDialog.Warn(this, title, Lang.Ui("log.export.failed") + "\r\n" + error.Message);
+                    XGameToolkitDialog.Warn(this, title, Lang.Ui("log.export.failed") + "\r\n" + error.Message);
             }
             finally
             {
@@ -46,7 +46,7 @@ namespace XGameApp
 
         private static string LogExportFileName(DateTime time)
         {
-            return "XGame-Diagnostics-" + time.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".log";
+            return "XGameToolkit-Diagnostics-" + time.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".log";
         }
     }
 }

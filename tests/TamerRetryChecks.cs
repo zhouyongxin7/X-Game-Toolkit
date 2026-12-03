@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class Logger
     { internal static string Text(string chinese, string english) { return chinese; } internal static string Format(string chinese, string english, params object[] args) { return string.Format(chinese, args); } internal static void Log(string chinese, string english) { Log(chinese); } internal static void LogFormat(string chinese, string english, params object[] args) { Log(string.Format(chinese, args)); } internal static void Log(System.Func<string> build) { Log(build()); }

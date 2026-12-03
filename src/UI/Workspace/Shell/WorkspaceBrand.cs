@@ -5,7 +5,7 @@ using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class WorkspaceBrand : Control
     {
@@ -46,7 +46,7 @@ namespace XGameApp
                 EnsureTypography();
                 if (wordmarkPath == null)
                 {
-                    wordmarkPath = XGameWordmark.Create(WordmarkBounds);
+                    wordmarkPath = XGameToolkitWordmark.Create(WordmarkBounds);
                 }
                 return wordmarkPath;
             }
@@ -84,7 +84,7 @@ namespace XGameApp
         internal WorkspaceBrand()
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
-            base.AccessibleName = "XGAME " + App.Version;
+            base.AccessibleName = "X Game Toolkit " + App.Version;
             base.AccessibleDescription = "AUTO GUARD " + App.Version;
             base.AccessibleRole = AccessibleRole.StaticText;
             BackColor = Theme.Bg;
@@ -231,7 +231,7 @@ namespace XGameApp
                 if (basic)
                 {
                     // GDI 文字使用控件字体 与三个 GDI+ 缓存分别管理
-                    TextRenderer.DrawText(graphics, "XGAME", Font, WordmarkBounds, Theme.Fg,
+                    TextRenderer.DrawText(graphics, "X GAME TOOLKIT", Font, WordmarkBounds, Theme.Fg,
                         TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
                     TextRenderer.DrawText(graphics, VersionText, Font, VersionBounds, Theme.Dim,
                         TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);

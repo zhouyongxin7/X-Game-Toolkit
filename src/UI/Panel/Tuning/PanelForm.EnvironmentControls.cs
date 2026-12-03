@@ -4,7 +4,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -16,7 +16,7 @@ namespace XGameApp
             parent.Controls.Add(gpuSpoofCard);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<EnvironmentGraphicsObservation> EnvironmentReadForTest;
         internal Action<Action> EnvironmentQueueForTest;
         internal Action<Action> EnvironmentPostForTest;
@@ -64,7 +64,7 @@ namespace XGameApp
             {
                 return;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (SuppressUiWorkersForTest && EnvironmentReadForTest == null) return;
 #endif
             EnvironmentObservationCycle cycle = environmentObservation;
@@ -90,7 +90,7 @@ namespace XGameApp
                 EnvironmentGraphicsObservation observed = null;
                 try
                 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (EnvironmentReadForTest != null) observed = EnvironmentReadForTest();
                     else
 #endif
@@ -126,7 +126,7 @@ namespace XGameApp
                 };
                 try
                 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (EnvironmentPostForTest != null) { EnvironmentPostForTest(apply); return; }
 #endif
                     if (!base.IsDisposed && base.IsHandleCreated)
@@ -148,7 +148,7 @@ namespace XGameApp
             };
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (EnvironmentQueueForTest != null) { EnvironmentQueueForTest(work); return; }
 #endif
                 if (!ThreadPool.QueueUserWorkItem(delegate
@@ -230,7 +230,7 @@ namespace XGameApp
                 SyncEnvironmentPerformanceOptions();
                 if (!setEnvironmentPreferenceSucceeded)
                 {
-                    XGameDialog.Warn(this, "XGAME AUTO", Lang.T("env.performance.savefail"));
+                    XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
                 }
             }
         }

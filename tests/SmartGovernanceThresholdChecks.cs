@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class Logger
     {
@@ -191,7 +191,7 @@ namespace XGameApp
             {
                 SmartBoundaries(); OtherConsumersUnchanged(); GuardTiming(); InvalidInput(); NativeCounterScope(); ExhaustedAdaptiveRoundSkipsNativeReads();
                 Console.WriteLine("PASS Smart governance thresholds assertions=" + checks
-                    + "; Smart=70/60; other_users=90/80; confirmation=10s; exit_hold=5s; relaxation=120s; native_samples=false; XGame_started=false");
+                    + "; Smart=70/60; other_users=90/80; confirmation=10s; exit_hold=5s; relaxation=120s; native_samples=false; XGameToolkit_started=false");
                 return 0;
             }
             catch (Exception error) { Console.Error.WriteLine(error); return 1; }

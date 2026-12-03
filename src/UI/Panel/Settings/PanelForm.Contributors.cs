@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm
     {
@@ -16,7 +16,7 @@ namespace XGameApp
             var panel = new DBPanel { Visible = false };
             contributorsTitle = ContributorsLabel(PerformancePolicy.Text("致谢", "Acknowledgements"), 12f, true, Theme.Fg);
             contributorsTitle.Name = "ContributorsTitle";
-            contributorsHint = ContributorsLabel(PerformancePolicy.Text("感谢以下开发者对 XGame 的贡献", "We thank the following developers for their contributions to XGame"), 9f, false, Theme.Dim);
+            contributorsHint = ContributorsLabel(PerformancePolicy.Text("感谢以下开发者对 XGameToolkit 的贡献", "We thank the following developers for their contributions to XGameToolkit"), 9f, false, Theme.Dim);
             contributorsHint.Name = "ContributorsHint";
             contributorWall = new ContributorWall { Name = "ContributorWall", BackColor = Theme.Card };
             contributorWall.OpenRequested = OpenExternal;

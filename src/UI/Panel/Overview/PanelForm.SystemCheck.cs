@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -185,11 +185,11 @@ namespace XGameApp
         {
             if (done)
             {
-                XGameDialog.Info(this, "XGAME AUTO", Lang.T(restore ? "log.memcompress.6" : "audit.mem.enabled"));
+                XGameToolkitDialog.Info(this, "X Game Toolkit", Lang.T(restore ? "log.memcompress.6" : "audit.mem.enabled"));
             }
             else
             {
-                XGameDialog.Warn(this, "XGAME AUTO", Lang.T("audit.mem.failed"));
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("audit.mem.failed"));
             }
         }
         private static string IrqReasonText(string key)
@@ -273,17 +273,17 @@ namespace XGameApp
         {
             if (!Native.IsElevated())
             {
-                XGameDialog.Warn(this, Lang.T("nav.irq"), Lang.T("irqcheck.needadmin"));
+                XGameToolkitDialog.Warn(this, Lang.T("nav.irq"), Lang.T("irqcheck.needadmin"));
                 return null;
             }
             if (gameMode.IsActive)
             {
-                XGameDialog.Warn(this, Lang.T("nav.irq"), Lang.T("irqcheck.ingame"));
+                XGameToolkitDialog.Warn(this, Lang.T("nav.irq"), Lang.T("irqcheck.ingame"));
                 return null;
             }
             if (GpuIrqCheck.AwaitingReboot(GpuIrqCheck.LoadState()))
             {
-                XGameDialog.Info(this, Lang.T("nav.irq"), Lang.T("irqcheck.out.awaiting"));
+                XGameToolkitDialog.Info(this, Lang.T("nav.irq"), Lang.T("irqcheck.out.awaiting"));
                 return null;
             }
             GpuIrqResult result;
@@ -301,16 +301,16 @@ namespace XGameApp
             switch (kind)
             {
             case DlgKind.Success:
-                XGameDialog.Success(this, Lang.T("irqcheck.dialog.title"), body);
+                XGameToolkitDialog.Success(this, Lang.T("irqcheck.dialog.title"), body);
                 break;
             case DlgKind.Danger:
-                XGameDialog.Error(this, Lang.T("irqcheck.dialog.title"), body);
+                XGameToolkitDialog.Error(this, Lang.T("irqcheck.dialog.title"), body);
                 break;
             case DlgKind.Warn:
-                XGameDialog.Warn(this, Lang.T("irqcheck.dialog.title"), body);
+                XGameToolkitDialog.Warn(this, Lang.T("irqcheck.dialog.title"), body);
                 break;
             default:
-                XGameDialog.Info(this, Lang.T("irqcheck.dialog.title"), body);
+                XGameToolkitDialog.Info(this, Lang.T("irqcheck.dialog.title"), body);
                 break;
             }
             return result;

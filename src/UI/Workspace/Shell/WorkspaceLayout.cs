@@ -1,6 +1,6 @@
 using System.Drawing;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class WorkspaceLayout
     {

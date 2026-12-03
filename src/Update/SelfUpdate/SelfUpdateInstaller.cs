@@ -12,7 +12,7 @@ using System.Threading;
 using System.Windows.Forms;
 using System.Xml;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SelfUpdateTarget
     {
@@ -36,10 +36,10 @@ namespace XGameApp
         internal const string PendingKey = "SelfUpdatePendingV1";
         internal const string OriginKey = "SelfUpdateOriginExeV1";
         internal const string CommittedVersionKey = "SelfUpdateCommittedVersionV1";
-        private const string HelperName = "XGame.Update.exe";
+        private const string HelperName = "XGameToolkit.Update.exe";
         private const string PlanName = "transaction.xml";
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
         internal static string FixtureRoot;
         internal static Func<string> CaptureTaskForTests;
         internal static Action<string> BeforeApplicationStartForTests;
@@ -49,11 +49,11 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
                 if (FixtureRoot != null) return Path.GetFullPath(FixtureRoot);
 #endif
                 using (WindowsIdentity identity = WindowsIdentity.GetCurrent())
-                    return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "XGameAuto.Update", identity.User.Value);
+                    return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "XGameToolkitAuto.Update", identity.User.Value);
             }
         }
 
@@ -70,7 +70,7 @@ namespace XGameApp
         private static void EnsurePrivateDirectory(string directory)
         {
             RejectRedirects(directory);
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
             if (FixtureRoot != null) { System.IO.Directory.CreateDirectory(directory); return; }
 #endif
             SecurityIdentifier admins = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null);
@@ -91,12 +91,12 @@ namespace XGameApp
             {
                 ValidateDirectory(directory);
                 if (File.Exists(Path.Combine(directory, PlanName))) return;
-                foreach (string name in new[] { "XGame.update.exe", "XGame.update.exe.part", "XGame.download.exe", "XGame.download.exe.part", "candidate.exe", "candidate.exe.part", "update.exe", "update.exe.part" })
+                foreach (string name in new[] { "XGameToolkit.update.exe", "XGameToolkit.update.exe.part", "XGameToolkit.download.exe", "XGameToolkit.download.exe.part", "candidate.exe", "candidate.exe.part", "update.exe", "update.exe.part" })
                     DeleteExact(Path.Combine(directory, name));
-                foreach (string file in System.IO.Directory.GetFiles(directory, "XGame.update.*.exe", SearchOption.TopDirectoryOnly))
+                foreach (string file in System.IO.Directory.GetFiles(directory, "XGameToolkit.update.*.exe", SearchOption.TopDirectoryOnly))
                 {
                     string name = Path.GetFileName(file); Guid id;
-                    if (name.Length == "XGame.update.".Length + 32 + ".exe".Length && Guid.TryParseExact(name.Substring("XGame.update.".Length, 32), "N", out id)) DeleteExact(file);
+                    if (name.Length == "XGameToolkit.update.".Length + 32 + ".exe".Length && Guid.TryParseExact(name.Substring("XGameToolkit.update.".Length, 32), "N", out id)) DeleteExact(file);
                 }
                 if (System.IO.Directory.GetFileSystemEntries(directory).Length == 0) System.IO.Directory.Delete(directory, false);
             }
@@ -135,7 +135,7 @@ namespace XGameApp
             if (!string.IsNullOrEmpty(origin) && !StartupPayload.IsManagedExecutable(origin) && File.Exists(origin) && Same(HashFile(origin), tx.ParentHash))
                 AddTarget(tx, Path.GetFullPath(origin));
             if (!managed && tx.Targets.Count == 0) throw new IOException("The original executable could not be verified.");
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
             tx.TaskXml = CaptureTaskForTests == null ? TaskHelper.CaptureStartupTaskForUpdate() : CaptureTaskForTests();
 #else
             tx.TaskXml = TaskHelper.CaptureStartupTaskForUpdate();
@@ -245,7 +245,7 @@ namespace XGameApp
                 parent = OpenExactProcess(tx.ParentPid, tx.ParentBirth, tx.ParentExecutable);
                 if (parent == null) throw new IOException("The original process could not be verified.");
                 WriteMarker(tx, "ready", tx.Nonce + "|" + Process.GetCurrentProcess().Id.ToString(CultureInfo.InvariantCulture) + "|" + Process.GetCurrentProcess().StartTime.ToUniversalTime().Ticks.ToString(CultureInfo.InvariantCulture));
-                window.Progress(8, Text("正在等待 XGame 安全退出", "Waiting for XGame to exit safely"));
+                window.Progress(8, Text("正在等待 XGameToolkit 安全退出", "Waiting for XGameToolkit to exit safely"));
                 DateTime deadline = DateTime.UtcNow.AddSeconds(100);
                 while (ReadMarker(tx, "safe-exit") != tx.Nonce)
                 {
@@ -253,11 +253,11 @@ namespace XGameApp
                     if (parent.HasExited || DateTime.UtcNow > deadline) throw new IOException("Safe shutdown was not confirmed; the original program was not replaced.");
                     Thread.Sleep(100);
                 }
-                if (!parent.WaitForExit(60000)) throw new IOException("XGame has not exited. No files were replaced.");
+                if (!parent.WaitForExit(60000)) throw new IOException("XGameToolkit has not exited. No files were replaced.");
                 if (ReadMarker(tx, "abort") == tx.Nonce) { window.FinishSilently(); return; }
                 using (MutexLease lease = AcquireApplicationMutex())
                 {
-                if (AnyTargetProcessActive(tx)) throw new IOException("Another XGame instance is still using the update target.");
+                if (AnyTargetProcessActive(tx)) throw new IOException("Another XGameToolkit instance is still using the update target.");
                 VerifyCandidate(Path.Combine(tx.Directory, "candidate.exe"), package);
                 window.Progress(30, Text("正在替换原位置的程序", "Replacing the executable in its original location"));
                 WriteMarker(tx, "applied", tx.Nonce);
@@ -301,7 +301,7 @@ namespace XGameApp
                         window.Progress(25, Text("更新未完成，正在恢复旧版", "Update incomplete; restoring the previous version"));
                         using (MutexLease lease = AcquireApplicationMutex())
                         {
-                        if (AnyTargetProcessActive(tx)) throw new IOException("A XGame instance is still running; recovery did not overwrite it.");
+                        if (AnyTargetProcessActive(tx)) throw new IOException("A XGameToolkit instance is still running; recovery did not overwrite it.");
                         RollbackFiles(tx);
                         if (installedTaskXml != null) TaskHelper.RestoreStartupTaskIfStillOwned(tx.TaskXml, installedTaskXml, tx.Directory);
                         }
@@ -313,7 +313,7 @@ namespace XGameApp
                     catch (Exception restoreError) { error = new IOException(error.Message + "\r\n" + restoreError.Message); }
                 }
                 string detail = newRunning
-                    ? Text("新版仍在运行，但尚未确认初始化完成。恢复文件已保留，请先正常退出 XGame 后再手动更新。", "The new version is still running but startup is unconfirmed. Recovery files were retained. Exit XGame normally before updating manually.")
+                    ? Text("新版仍在运行，但尚未确认初始化完成。恢复文件已保留，请先正常退出 XGameToolkit 后再手动更新。", "The new version is still running but startup is unconfirmed. Recovery files were retained. Exit XGameToolkit normally before updating manually.")
                     : restored ? Text("原程序已保留或恢复。请使用下方入口手动下载最新版。", "The original program was retained or restored. Download the latest release manually below.")
                     : Text("自动恢复未完成，恢复文件已保留。请勿删除更新恢复目录，先按下载页说明处理。", "Automatic recovery is incomplete. Recovery files were retained. Keep the update recovery directory and follow the download-page instructions.");
                 try { WriteMarker(tx, "manual", tx.Nonce); } catch { }
@@ -339,7 +339,7 @@ namespace XGameApp
                 if (!Same(actual, rollback ? tx.ParentHash : tx.CandidateHash))
                     throw new IOException("The executable changed before startup; it was not run.");
                 RejectRedirects(executable);
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
                 if (BeforeApplicationStartForTests != null) BeforeApplicationStartForTests(executable);
 #endif
                 return Process.Start(start);
@@ -375,7 +375,7 @@ namespace XGameApp
         private static void ReplaceExact(string source, string target, string expectedHash, string nonce)
         {
             RejectRedirects(source); RejectRedirects(target);
-            string stage = target + ".XGameUpdate." + nonce + ".tmp";
+            string stage = target + ".XGameToolkitUpdate." + nonce + ".tmp";
             RejectRedirects(stage);
             if (File.Exists(stage)) throw new IOException("An update staging file already exists.");
             try
@@ -438,7 +438,7 @@ namespace XGameApp
                 SelfUpdateTransaction tx = ReadPlan(pending);
                 if (HelperAlive(tx) || ReadMarker(tx, "complete") == tx.Nonce || ReadMarker(tx, "restored") == tx.Nonce) return null;
                 return ReadMarker(tx, "applied") == tx.Nonce
-                    ? Text("上次更新中断，新版启动或恢复尚未确认。请保留恢复目录，正常退出 XGame 后，按下载页说明通过夸克网盘或 GitHub 手动更新。当前版本可继续使用。", "The last update was interrupted; startup or recovery is unconfirmed. Keep the recovery folder, exit XGame normally and follow the download-page instructions to update through Quark or GitHub. The current version remains usable.")
+                    ? Text("上次更新中断，新版启动或恢复尚未确认。请保留恢复目录，正常退出 XGameToolkit 后，按下载页说明通过夸克网盘或 GitHub 手动更新。当前版本可继续使用。", "The last update was interrupted; startup or recovery is unconfirmed. Keep the recovery folder, exit XGameToolkit normally and follow the download-page instructions to update through Quark or GitHub. The current version remains usable.")
                     : Text("上次自动更新在替换程序前中断，原程序未被替换，当前版本可以继续使用。请通过夸克网盘或 GitHub 手动更新。", "The previous automatic update stopped before replacing the executable. The original application is unchanged and remains usable. Update manually using Quark or GitHub.");
             }
             catch { return null; }
@@ -504,13 +504,13 @@ namespace XGameApp
         }
         private static MutexLease AcquireApplicationMutex()
         {
-            string name = "Global\\XGame_SingleInstance";
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
-            if (FixtureRoot != null) name = "Local\\XGame_UpdateFixture_" + HashText(FixtureRoot);
+            string name = "Global\\XGameToolkit_SingleInstance";
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
+            if (FixtureRoot != null) name = "Local\\XGameToolkit_UpdateFixture_" + HashText(FixtureRoot);
 #endif
             Mutex mutex = new Mutex(false, name);
             bool owns = false;
-            try { try { owns = mutex.WaitOne(3000); } catch (AbandonedMutexException) { owns = true; } if (!owns) throw new IOException("Another XGame instance still owns the application runtime."); return new MutexLease { Mutex = mutex }; }
+            try { try { owns = mutex.WaitOne(3000); } catch (AbandonedMutexException) { owns = true; } if (!owns) throw new IOException("Another XGameToolkit instance still owns the application runtime."); return new MutexLease { Mutex = mutex }; }
             catch { if (owns) mutex.ReleaseMutex(); mutex.Dispose(); throw; }
         }
         private static string HashText(string value)
@@ -643,12 +643,12 @@ namespace XGameApp
                 string backup = Path.Combine(tx.Directory, target.Backup);
                 if (File.Exists(backup) && Same(HashFile(backup), target.PreviousHash)) DeleteExact(backup);
             }
-            foreach (string name in new[] { "candidate.exe", "XGame.update.exe", "XGame.update.exe.part", "XGame.download.exe", "XGame.download.exe.part", "update.exe", "update.exe.part", HelperName, HelperName + ".config", "ready", "safe-exit", "abort", "healthy", "applied", "complete", "restored", "manual" })
+            foreach (string name in new[] { "candidate.exe", "XGameToolkit.update.exe", "XGameToolkit.update.exe.part", "XGameToolkit.download.exe", "XGameToolkit.download.exe.part", "update.exe", "update.exe.part", HelperName, HelperName + ".config", "ready", "safe-exit", "abort", "healthy", "applied", "complete", "restored", "manual" })
                 DeleteExact(Path.Combine(tx.Directory, name));
-            foreach (string file in System.IO.Directory.GetFiles(tx.Directory, "XGame.update.*.exe", SearchOption.TopDirectoryOnly))
+            foreach (string file in System.IO.Directory.GetFiles(tx.Directory, "XGameToolkit.update.*.exe", SearchOption.TopDirectoryOnly))
             {
                 string name = Path.GetFileName(file); Guid id;
-                if (name.Length == "XGame.update.".Length + 32 + ".exe".Length && Guid.TryParseExact(name.Substring("XGame.update.".Length, 32), "N", out id)) DeleteExact(file);
+                if (name.Length == "XGameToolkit.update.".Length + 32 + ".exe".Length && Guid.TryParseExact(name.Substring("XGameToolkit.update.".Length, 32), "N", out id)) DeleteExact(file);
             }
             string[] remaining = System.IO.Directory.GetFileSystemEntries(tx.Directory);
             if (remaining.Length == 1 && Same(remaining[0], Path.Combine(tx.Directory, PlanName))) { DeleteExact(remaining[0]); remaining = System.IO.Directory.GetFileSystemEntries(tx.Directory); }
@@ -667,7 +667,7 @@ namespace XGameApp
             {
                 using (XmlWriter writer = XmlWriter.Create(file, settings))
                 {
-                    writer.WriteStartElement("XGameUpdate"); writer.WriteAttributeString("schema", "1");
+                    writer.WriteStartElement("XGameToolkitUpdate"); writer.WriteAttributeString("schema", "1");
                     Element(writer, "Nonce", tx.Nonce); Element(writer, "ParentPid", tx.ParentPid.ToString(CultureInfo.InvariantCulture)); Element(writer, "ParentBirth", tx.ParentBirth.ToString(CultureInfo.InvariantCulture));
                     Element(writer, "ParentExecutable", tx.ParentExecutable); Element(writer, "ParentHash", tx.ParentHash); Element(writer, "DataDirectory", tx.DataDirectory);
                     Element(writer, "LaunchExecutable", tx.LaunchExecutable); Element(writer, "NewManagedExecutable", tx.NewManagedExecutable); Element(writer, "TaskXml", tx.TaskXml);
@@ -692,7 +692,7 @@ namespace XGameApp
             XmlDocument document = new XmlDocument(); document.XmlResolver = null;
             using (XmlReader reader = XmlReader.Create(path, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null })) document.Load(reader);
             XmlElement root = document.DocumentElement;
-            if (root == null || root.Name != "XGameUpdate" || root.GetAttribute("schema") != "1") throw new IOException("The update recovery plan is invalid.");
+            if (root == null || root.Name != "XGameToolkitUpdate" || root.GetAttribute("schema") != "1") throw new IOException("The update recovery plan is invalid.");
             SelfUpdateTransaction tx = new SelfUpdateTransaction(); tx.Directory = Path.GetFullPath(directory);
             tx.Nonce = ReadElement(root, "Nonce"); Guid nonce;
             if (!Guid.TryParseExact(tx.Nonce, "N", out nonce)) throw new IOException("Invalid update identity.");
@@ -730,7 +730,7 @@ namespace XGameApp
             string full = Path.GetFullPath(directory); Guid id;
             if (!Guid.TryParseExact(Path.GetFileName(full), "N", out id) || !Same(Path.GetDirectoryName(full), UpdateRoot)) throw new IOException("Update files are outside the protected update directory.");
             RejectRedirects(full);
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
             if (FixtureRoot != null) return;
 #endif
             DirectorySecurity security = System.IO.Directory.GetAccessControl(full);

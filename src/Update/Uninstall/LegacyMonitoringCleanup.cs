@@ -5,13 +5,13 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LegacyMonitoringCleanup
     {
         internal const string OwnershipKey = "RtssInstallationOwnerV1";
         internal const string RetiredWorkloadVerdictPrefix = "WorkloadWideVerdictV1:";
-        internal const string ResourceName = "XGame.LegacyCleanup.RtssUninstall.ps1";
+        internal const string ResourceName = "XGameToolkit.LegacyCleanup.RtssUninstall.ps1";
         private static int queued;
         private static readonly string[] RetiredPreferences = {
             "PerfMonitorEnabledV1", "PerfMonitorEnabledV2", "GameRunReportsEnabledV1",

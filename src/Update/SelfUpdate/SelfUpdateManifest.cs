@@ -5,7 +5,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class SelfUpdatePackage
     {
@@ -31,14 +31,14 @@ namespace XGameApp
         internal const string ReleaseRepository = "dulaiduwang003/Pavise-Game";
         internal const string TrustedPublicKeyXml = "<RSAKeyValue><Modulus>2eecXkt7H/peJYi+xVPhb/RO0zTRL//AADq2621Xhx6+I5Ydna2gz4djuNUbPaXjqMvuQwQoRBgRlSfqhwGE0AdajQsSDx+dUxG/qsQ2QLYK3s8O+aoAJwuEeH9ecaDfmiqmtNt6iKmgwe76NAQxkd5E2KQUZopqgc/wcbx73Rc8HVUb1CoDPWjBJla4DS0zflvOSiR+TOmwH8/QByHsFq3yGHg1htleYVnm3DGEcS89k7RBIVm/p5v7Ep6EwUtdvjfAjWvGRPEMcYxCvcs9+jtMoUaGIgx2v1twVBbq/AArvlJuIW6Tik8LPllmobjufBO13DUTooxz6PJuiBG0fvkUfj3E6WE+SD2J6C4hEWa/puZaLt5Hrq7CmNQL/a+/qiBfc7nLfnJo4XI4XW5e80rAQ01DX4bUB9WYjko1Q+iOI7k2kLwaCg2L88A7miCdOxx4cuaVap/lBhwzeFqs4LGIMPGNqHeoCWGbXnL48J3K+s+HFIqzDz3AYdqUG1R1</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         // 隔离测试使用临时签名密钥 发布构建不包含此钩子
         internal static string FixturePublicKeyXml;
 #endif
 
         internal static SelfUpdatePackage ParseAndVerify(string manifestText)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (FixturePublicKeyXml != null) return ParseAndVerify(manifestText, FixturePublicKeyXml, DateTime.UtcNow);
 #endif
             return ParseAndVerify(manifestText, TrustedPublicKeyXml, DateTime.UtcNow);
@@ -47,13 +47,13 @@ namespace XGameApp
         // 事务受理时已验过有效期 安装和启动确认只验签名和内容 免得清单在中途过期把装好的更新卡住
         internal static SelfUpdatePackage ParseAndVerifyAccepted(string manifestText)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (FixturePublicKeyXml != null) return ParseAndVerify(manifestText, FixturePublicKeyXml, DateTime.MinValue);
 #endif
             return ParseAndVerify(manifestText, TrustedPublicKeyXml, DateTime.MinValue);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal
 #else
         private
@@ -137,8 +137,8 @@ namespace XGameApp
             Uri uri;
             if (!IsCanonicalVersion(version) || !IsHttpsUrl(value, out uri) || !string.IsNullOrEmpty(uri.Query)) return false;
             if (uri.Host == OfficialHost || uri.Host == FallbackHost)
-                return uri.AbsolutePath == "/updates/" + version + "/XGame.exe";
-            return uri.Host == "github.com" && uri.AbsolutePath == "/" + ReleaseRepository + "/releases/download/v" + version + "/XGame.exe";
+                return uri.AbsolutePath == "/updates/" + version + "/XGameToolkit.exe";
+            return uri.Host == "github.com" && uri.AbsolutePath == "/" + ReleaseRepository + "/releases/download/v" + version + "/XGameToolkit.exe";
         }
 
         internal static bool IsAllowedRedirect(Uri initial, Uri next)

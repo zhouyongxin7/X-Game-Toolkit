@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -65,7 +65,7 @@ namespace XGameApp
                         AuditReport report = null;
                         try
                         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                             if (AuditRefreshForTest == null) throw new InvalidOperationException("Audit refresh was not mocked");
                             if (AuditRefreshForTest != null) report = AuditRefreshForTest(previous, irqFix);
                             else
@@ -809,8 +809,8 @@ namespace XGameApp
                 swGame.SetSilently(gameMode.Enabled);
                 swGame.AccessibleDescription = gameMode.StatusText;
                 RefreshOverviewGuardActivity();
-                xgameCore.AccessibleName = ModeButton.ModeName(gameMode.ActivePreset);
-                xgameCore.AccessibleDescription = gameMode.StatusText;
+                xgametoolkitCore.AccessibleName = ModeButton.ModeName(gameMode.ActivePreset);
+                xgametoolkitCore.AccessibleDescription = gameMode.StatusText;
             }
         }
         private void RefreshUpdatePresentation()
@@ -1207,9 +1207,9 @@ namespace XGameApp
                     lblHeroSource.Text = ModeSourceText(sessionPolicySourceName, false);
                 }
             }
-            if (xgameCore != null)
+            if (xgametoolkitCore != null)
             {
-                xgameCore.SetState(activePreset, enabled, isActive);
+                xgametoolkitCore.SetState(activePreset, enabled, isActive);
             }
             if (activePreset != visualMode)
             {
@@ -1299,9 +1299,9 @@ namespace XGameApp
         private void SyncUiForeground(bool foreground)
         {
             uiForeground = foreground;
-            if (xgameCore != null)
+            if (xgametoolkitCore != null)
             {
-                xgameCore.SetForeground(foreground);
+                xgametoolkitCore.SetForeground(foreground);
             }
             if (foreground && UiActive)
             {
@@ -1309,14 +1309,14 @@ namespace XGameApp
                 UiClock.WakeSlow();
             }
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static bool SuppressUiWorkersForTest;
 #endif
         private void SyncUiActivity()
         {
             bool shouldRunUi = !runtimeShutdownBusy && !RealExit
                 && ShouldRunUi(base.IsHandleCreated && !base.IsDisposed && !base.Disposing && base.Visible, base.WindowState);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (SuppressUiWorkersForTest) shouldRunUi = false;
 #endif
             if (uiActivityKnown && uiActive == shouldRunUi)
@@ -1338,9 +1338,9 @@ namespace XGameApp
                 }
                 CancelAutoHide();
                 UiClock.Suspended = true;
-                if (xgameCore != null)
+                if (xgametoolkitCore != null)
                 {
-                    xgameCore.SetAnimationEnabled(false);
+                    xgametoolkitCore.SetAnimationEnabled(false);
                 }
             }
             else if (builtLang != Lang.Cur)
@@ -1386,9 +1386,9 @@ namespace XGameApp
                 statusDot.Color = ((!gameMode.Enabled) ? Theme.Dim : (frozenValue ? Theme.Green : Theme.Accent));
                 statusDot.Pulse = frozenValue;
             }
-            if (xgameCore != null)
+            if (xgametoolkitCore != null)
             {
-                xgameCore.SetState(gameMode.ActivePreset, gameMode.Enabled, frozenValue);
+                xgametoolkitCore.SetState(gameMode.ActivePreset, gameMode.Enabled, frozenValue);
             }
             if (lblSub != null && elevated)
             {

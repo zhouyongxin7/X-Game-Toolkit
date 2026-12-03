@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -25,7 +25,7 @@ namespace XGameApp
             aboutHeroLabels = new Label[4]
             {
                 CardLabel(aboutHeroPanel, Lang.T("v20.about.system"), 132, 12, 360, 20, 7.1f, true, Theme.Faint),
-                CardLabel(aboutHeroPanel, "XGAME AUTO", 130, 31, 330, 40, 24f, true, Theme.Fg),
+                CardLabel(aboutHeroPanel, "X Game Toolkit", 130, 31, 330, 40, 24f, true, Theme.Fg),
                 AccentLabel(aboutHeroPanel, "AUTO GUARD  //  " + App.VersionTag, 132, 71, 360, 22, 8f, true),
                 CardLabel(aboutHeroPanel, Lang.T("about.desc").Replace("\r\n", " "), 132, 96, 390, 27, 9f, false, Theme.Dim)
             };
@@ -109,7 +109,7 @@ namespace XGameApp
             RoundPanel roundPanel3 = MakeConsolePanel(roundPanel2, 20, 153, remainingAboutPageValue4 - 40, 54, false);
             roundPanel3.Name = "aboutWebsite";
             roundPanel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            CardLabel(roundPanel3, Lang.Effective == Lang.Portuguese ? "XGAME // SITE OFICIAL" : "XGAME // OFFICIAL WEBSITE", 14, 6, remainingAboutPageValue4 - 68, 18, 7.3f, true, Theme.Faint).Name = "aboutWebsiteHeading";
+            CardLabel(roundPanel3, Lang.Effective == Lang.Portuguese ? "X Game Toolkit // SITE OFICIAL" : "X Game Toolkit // OFFICIAL WEBSITE", 14, 6, remainingAboutPageValue4 - 68, 18, 7.3f, true, Theme.Faint).Name = "aboutWebsiteHeading";
             AccentLabel(roundPanel3, "pavise.club", 14, 25, remainingAboutPageValue4 - 68, 25, 10f, true).Name = "aboutWebsiteAddress";
             RoundPanel roundPanel4 = MakeConsolePanel(roundPanel2, 20, 218, remainingAboutPageValue4 - 40, 60, false);
             roundPanel4.Name = "aboutPrivacy";
@@ -317,7 +317,7 @@ namespace XGameApp
             pillButton3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             pillButton3.Click += delegate
             {
-                if (XGameDialog.Confirm(this, "XGAME AUTO", Lang.T("rep.clear.ask"), DlgKind.Warn))
+                if (XGameToolkitDialog.Confirm(this, "X Game Toolkit", Lang.T("rep.clear.ask"), DlgKind.Warn))
                 {
                     Logger.Clear();
                     Logger.Log(() => Lang.T("log.panelformlogpage.1"));
@@ -490,7 +490,7 @@ namespace XGameApp
             modeVisualInitialized = false;
             visualPolicySource = null;
             builtLang = Lang.Cur;
-            Text = "XGAME AUTO";
+            Text = "X Game Toolkit";
             base.Icon = appIcon;
             base.AutoScaleMode = AutoScaleMode.None;
             base.FormBorderStyle = FormBorderStyle.None;

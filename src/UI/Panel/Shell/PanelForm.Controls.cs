@@ -5,7 +5,7 @@ using System.Drawing.Imaging;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -56,7 +56,7 @@ namespace XGameApp
             {
                 return true;
             }
-            XGameDialog.Warn(this, "XGAME AUTO", Lang.T("env.performance.needadmin"));
+            XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.needadmin"));
             sw.SetSilently(restoredState);
             return false;
         }
@@ -104,7 +104,7 @@ namespace XGameApp
                 return;
             }
             bool automaticDetection = !gameProfile.ForceTrigger;
-            if (automaticDetection && !XGameDialog.Confirm(this, Lang.T("v15.library.force"), Lang.F("v15.library.force.confirm", gameProfile.Name), DlgKind.Warn))
+            if (automaticDetection && !XGameToolkitDialog.Confirm(this, Lang.T("v15.library.force"), Lang.F("v15.library.force.confirm", gameProfile.Name), DlgKind.Warn))
             {
                 return;
             }
@@ -112,7 +112,7 @@ namespace XGameApp
             {
                 if (!gameMode.ProfileStoreSaveFailed)
                 {
-                    XGameDialog.Warn(this, Lang.T("v15.library.force"), Lang.T("v15.library.force.noexe"));
+                    XGameToolkitDialog.Warn(this, Lang.T("v15.library.force"), Lang.T("v15.library.force.noexe"));
                 }
             }
             else
@@ -396,9 +396,9 @@ namespace XGameApp
             uiActive = false;
             uiActivityKnown = false;
             UiClock.Suspended = true;
-            if (xgameCore != null)
+            if (xgametoolkitCore != null)
             {
-                xgameCore.SetAnimationEnabled(false);
+                xgametoolkitCore.SetAnimationEnabled(false);
             }
             DetachFormFrame();
             List<Control> list = new List<Control>();
@@ -490,9 +490,9 @@ namespace XGameApp
                     lblHeroMode.Text = ModeButton.ModeName(performancePreset.Value);
                     lblHeroMode.ForeColor = Theme.Accent;
                 }
-                if (xgameCore != null)
+                if (xgametoolkitCore != null)
                 {
-                    xgameCore.SetState(performancePreset.Value, true, false);
+                    xgametoolkitCore.SetState(performancePreset.Value, true, false);
                 }
             }
             if (showModePicker && modeButton != null)
@@ -541,7 +541,7 @@ namespace XGameApp
                 bool demoPathReplaced = false;
                 foreach (GameLibraryItem item in lstGames.Items)
                 {
-                    if (item.Profile != null && item.Profile.ExecutablePath != null && item.Profile.ExecutablePath.IndexOf("XGameShot_", StringComparison.OrdinalIgnoreCase) >= 0)
+                    if (item.Profile != null && item.Profile.ExecutablePath != null && item.Profile.ExecutablePath.IndexOf("XGameToolkitShot_", StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         Bitmap demoIcon = GameIcon(item.Profile.ExecutablePath);
                         lock (gameIconCache)

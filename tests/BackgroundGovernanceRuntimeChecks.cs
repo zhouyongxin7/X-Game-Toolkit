@@ -8,7 +8,7 @@ using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class BackgroundGovernanceRuntimeChecks
     {

@@ -3,26 +3,26 @@ using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LegacyPurge
     {
-        private const string RegKey = "Software\\XGameAuto";
+        private const string RegKey = "Software\\XGameToolkitAuto";
 
         [ThreadStatic]
         private static Action<string> restoreProgress;
 
         private static readonly string[] DataFiles = new string[16]
         {
-            "XGame.irq-sessions.dat", "XGame.games.txt", "XGame.whitelist.txt", "XGame.targets.txt", "XGame.autoignore.txt", "XGame.profiles.dat", "XGame.renderer-observations.dat", "XGame.library-ignore.txn", "XGame.log", "XGame.log.old",
-            "crash.log", "XGame.preview.log", "XGame.freeze.state", "XGame.suppression.state", "XGame.suppression.state.once", "backdrop.img"
+            "XGameToolkit.irq-sessions.dat", "XGameToolkit.games.txt", "XGameToolkit.whitelist.txt", "XGameToolkit.targets.txt", "XGameToolkit.autoignore.txt", "XGameToolkit.profiles.dat", "XGameToolkit.renderer-observations.dat", "XGameToolkit.library-ignore.txn", "XGameToolkit.log", "XGameToolkit.log.old",
+            "crash.log", "XGameToolkit.preview.log", "XGameToolkit.freeze.state", "XGameToolkit.suppression.state", "XGameToolkit.suppression.state.once", "backdrop.img"
         };
 
         private static readonly string[] AtomicDataFiles = new string[4] {
-            "XGame.whitelist.txt", "XGame.autoignore.txt", "XGame.suppression.state",
-            "XGame.suppression.state.once" };
+            "XGameToolkit.whitelist.txt", "XGameToolkit.autoignore.txt", "XGameToolkit.suppression.state",
+            "XGameToolkit.suppression.state.once" };
 
-        private static readonly string[] UniqueTempDataFiles = new string[5] { "XGame.profiles.dat", "XGame.irq-sessions.dat", "XGame.renderer-observations.dat", "XGame.library-ignore.txn", "XGame.autoignore.txt" };
+        private static readonly string[] UniqueTempDataFiles = new string[5] { "XGameToolkit.profiles.dat", "XGameToolkit.irq-sessions.dat", "XGameToolkit.renderer-observations.dat", "XGameToolkit.library-ignore.txn", "XGameToolkit.autoignore.txt" };
 
         private static void ReportRestoreProgress(string item)
         {
@@ -38,7 +38,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<List<string>> RestoreHook;
         internal static bool SkipRegistryDelete;
         internal static Func<bool> DeleteRegistryHook;
@@ -50,7 +50,7 @@ namespace XGameApp
             restoreProgress = progress;
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (RestoreHook != null)
                 {
                     List<string> hooked = RestoreHook();
@@ -174,7 +174,7 @@ namespace XGameApp
         {
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (DeleteRegistryHook != null) return DeleteRegistryHook();
                 if (SkipRegistryDelete) return true;
 #endif
@@ -183,13 +183,13 @@ namespace XGameApp
                     if (registryKey != null)
                     {
                         bool keyExists;
-                        using (RegistryKey registryKey2 = registryKey.OpenSubKey("XGameAuto"))
+                        using (RegistryKey registryKey2 = registryKey.OpenSubKey("XGameToolkitAuto"))
                         {
                             keyExists = registryKey2 != null;
                         }
                         if (keyExists)
                         {
-                            registryKey.DeleteSubKeyTree("XGameAuto", false);
+                            registryKey.DeleteSubKeyTree("XGameToolkitAuto", false);
                             Settings.NoteExternalMutation();
                         }
                     }
@@ -275,7 +275,7 @@ namespace XGameApp
             Step(Lang.T("t.legacypurge.11"), QuantumTweak.Restore, list);
             Step("VBS", VbsTweak.Restore, list);
             StepIf(Lang.T("gm.laptopperf"), () => LaptopPerfMode.HasResidue, LaptopPerfMode.Restore, list);
-            StepIf(Lang.T("t.linkmetric.name"), () => LinkMetricTweak.RepairedByXGame, LinkMetricTweak.Restore, list);
+            StepIf(Lang.T("t.linkmetric.name"), () => LinkMetricTweak.RepairedByXGameToolkit, LinkMetricTweak.Restore, list);
             Step(Lang.T("t.legacypurge.16"), InputMythTweak.Restore, list);
             Step(Lang.T("t.legacypurge.19"), AdlxTweaks.PurgeResidue, list);
             Step(Lang.T("t.legacypurge.21"), MsiModeTweak.Restore, list);
@@ -292,7 +292,7 @@ namespace XGameApp
             StepIf("CFG", CfgTweak.HasResidue, CfgTweak.RestoreAll, list);
             StepIf("GPU name", GpuSpoof.HasResidue, GpuSpoof.RestoreAll, list);
             StepIf(Lang.T("gm.pausemaint"), () => MaintenancePause.HasResidue, MaintenancePause.Restore, list);
-            StepIf("FTH", () => FthTweak.RepairedByXGame, FthTweak.Restore, list);
+            StepIf("FTH", () => FthTweak.RepairedByXGameToolkit, FthTweak.Restore, list);
             list.AddRange(PerformanceTuning.RestoreAllFailures(ReportRestoreProgress));
             StepIf(Lang.T("irqcheck.purge"), () => GpuIrqCheck.HasResidue, GpuIrqCheck.RestoreAll, list);
             string[] textEntries = new string[10]
@@ -312,7 +312,7 @@ namespace XGameApp
             Step(Lang.T("schedule.isolation"), () => CoreIsolationRecovery.Recover(new CoreIsolationSettingsStore()), list);
             Step(Lang.T("t.legacypurge.28"), delegate
             {
-                string journal = Path.Combine(dataDir, "XGame.suppression.state");
+                string journal = Path.Combine(dataDir, "XGameToolkit.suppression.state");
                 string jobReason;
                 if (SuppressionCore.ResourceJobPlatform == null) SuppressionCore.ResourceJobPlatform = new BackgroundResourceJobPlatform();
                 return !HasHardThreadRecoveryDebt(dataDir) && GameAffinityJobLease.Recover(out jobReason) && RestoreProcessResidue(CrashGuard.HealFromCrash, delegate
@@ -367,11 +367,11 @@ namespace XGameApp
                 }
             }
             Guid result2;
-            if (name.Length == 43 && name.StartsWith("XGame_", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".xml", StringComparison.OrdinalIgnoreCase) && Guid.TryParseExact(name.Substring(7, 32), "N", out result2))
+            if (name.Length == 43 && name.StartsWith("XGameToolkit_", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".xml", StringComparison.OrdinalIgnoreCase) && Guid.TryParseExact(name.Substring(7, 32), "N", out result2))
             {
                 return true;
             }
-            if (name.StartsWith("XGame.", StringComparison.OrdinalIgnoreCase) || name.StartsWith("crash.", StringComparison.OrdinalIgnoreCase))
+            if (name.StartsWith("XGameToolkit.", StringComparison.OrdinalIgnoreCase) || name.StartsWith("crash.", StringComparison.OrdinalIgnoreCase))
             {
                 return name.EndsWith(".log", StringComparison.OrdinalIgnoreCase);
             }
@@ -391,7 +391,7 @@ namespace XGameApp
                 {
                     return false;
                 }
-                if (!Same(Path.Combine(folderPath, "XGameAuto"), dir))
+                if (!Same(Path.Combine(folderPath, "XGameToolkitAuto"), dir))
                 {
                     return false;
                 }
@@ -849,7 +849,7 @@ namespace XGameApp
             }
             if (includeSettings && !DeleteRegistryTree())
             {
-                unrestored = Lang.Text("注册表清理未完成: HKCU\\Software\\XGameAuto", "Registry cleanup incomplete: HKCU\\\\Software\\\\XGameAuto");
+                unrestored = Lang.Text("注册表清理未完成: HKCU\\Software\\XGameToolkitAuto", "Registry cleanup incomplete: HKCU\\\\Software\\\\XGameToolkitAuto");
                 return false;
             }
             return true;

@@ -5,7 +5,7 @@ using System.IO;
 using System.Reflection;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class Logger
     { internal static string Text(string chinese, string english) { return Lang.Text(chinese, english); } internal static string Format(string chinese, string english, params object[] args) { return Lang.Format(chinese, english, args); } internal static void Log(string chinese, string english) { Log(Lang.Text(chinese, english)); } internal static void LogFormat(string chinese, string english, params object[] args) { Log(Lang.Format(chinese, english, args)); } internal static void Log(System.Func<string> build) { Log(build()); }
@@ -37,8 +37,8 @@ namespace XGameApp
         private static void Check(bool value, string message) { checks++; if (!value) throw new Exception(message); }
         internal static SecurityProductSnapshot CollectFixture()
         {
-            string mode = Environment.GetEnvironmentVariable("XGAME_SECURITY_FIXTURE");
-            string log = Environment.GetEnvironmentVariable("XGAME_SECURITY_FIXTURE_LOG");
+            string mode = Environment.GetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE");
+            string log = Environment.GetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE_LOG");
             File.AppendAllText(log, Process.GetCurrentProcess().Id + Environment.NewLine);
             if (mode == "timeout" || mode == "termination" || mode == "exitquery") Thread.Sleep(30000);
             if (mode == "failure") throw new IOException("Synthetic provider denial");
@@ -132,10 +132,10 @@ namespace XGameApp
         // 经 ReadOnce 时摘要跟随父进程界面语言 直接起子进程时变量缺失或代码没登记都按中文
         private static void LanguageChecks()
         {
-            string mode = Environment.GetEnvironmentVariable("XGAME_SECURITY_FIXTURE"), oldLog = Environment.GetEnvironmentVariable("XGAME_SECURITY_FIXTURE_LOG");
-            string log = Path.Combine(Path.GetTempPath(), "xgame-security-language-" + Guid.NewGuid().ToString("N") + ".txt");
-            Environment.SetEnvironmentVariable("XGAME_SECURITY_FIXTURE", "language");
-            Environment.SetEnvironmentVariable("XGAME_SECURITY_FIXTURE_LOG", log);
+            string mode = Environment.GetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE"), oldLog = Environment.GetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE_LOG");
+            string log = Path.Combine(Path.GetTempPath(), "xgametoolkit-security-language-" + Guid.NewGuid().ToString("N") + ".txt");
+            Environment.SetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE", "language");
+            Environment.SetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE_LOG", log);
             try
             {
                 foreach (int language in new[] { 1, 0 })
@@ -154,8 +154,8 @@ namespace XGameApp
             finally
             {
                 Lang.Cur = 0;
-                Environment.SetEnvironmentVariable("XGAME_SECURITY_FIXTURE", mode);
-                Environment.SetEnvironmentVariable("XGAME_SECURITY_FIXTURE_LOG", oldLog);
+                Environment.SetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE", mode);
+                Environment.SetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE_LOG", oldLog);
                 try { File.Delete(log); } catch (IOException) { }
             }
         }
@@ -166,9 +166,9 @@ namespace XGameApp
             string token = Guid.NewGuid().ToString("N");
             var start = new ProcessStartInfo(Process.GetCurrentProcess().MainModule.FileName, SecurityStartupProbe.HelperArgument + " " + token)
             { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true };
-            start.EnvironmentVariables["XGAME_SECURITY_STARTUP_TOKEN"] = token;
-            if (language == null) start.EnvironmentVariables.Remove("XGAME_SECURITY_STARTUP_LANGUAGE");
-            else start.EnvironmentVariables["XGAME_SECURITY_STARTUP_LANGUAGE"] = language;
+            start.EnvironmentVariables["XGAMETOOLKIT_SECURITY_STARTUP_TOKEN"] = token;
+            if (language == null) start.EnvironmentVariables.Remove("XGAMETOOLKIT_SECURITY_STARTUP_LANGUAGE");
+            else start.EnvironmentVariables["XGAMETOOLKIT_SECURITY_STARTUP_LANGUAGE"] = language;
             using (Process child = Process.Start(start))
             {
                 string output = child.StandardOutput.ReadToEnd();
@@ -184,8 +184,8 @@ namespace XGameApp
             try
             {
                 PureChecks();
-                string log = Environment.GetEnvironmentVariable("XGAME_SECURITY_FIXTURE_LOG");
-                string mode = Environment.GetEnvironmentVariable("XGAME_SECURITY_FIXTURE");
+                string log = Environment.GetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE_LOG");
+                string mode = Environment.GetEnvironmentVariable("XGAMETOOLKIT_SECURITY_FIXTURE");
                 for (int i = 0; i < 100; i++) { SecurityProductCatalog.Roots(); SecurityProductCatalog.IsSecurityProduct(@"C:\FixtureSecurity\av.exe"); SecurityProductCatalog.CurrentGeneration(); GC.KeepAlive(SecurityProductCatalog.StartupSnapshot); }
                 Check(!File.Exists(log), "Getter launched inspection before explicit startup");
                 var watch = Stopwatch.StartNew();

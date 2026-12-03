@@ -2,7 +2,7 @@ using System;
 using System.Drawing;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class DonateCache
     {

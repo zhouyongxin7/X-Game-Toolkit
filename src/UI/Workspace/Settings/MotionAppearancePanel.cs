@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class MotionPresetButton : FxControl
     {
@@ -40,7 +40,7 @@ namespace XGameApp
                 if(thumbnail==null||thumbnailColor!=color||thumbnailLight!=Theme.LightMode)
                 {
                     DropThumbnail();thumbnail=new Bitmap(image.Width,image.Height,PixelFormat.Format32bppPArgb);
-                    using(Graphics draw=Graphics.FromImage(thumbnail))using(var sample=new XGameCore())
+                    using(Graphics draw=Graphics.FromImage(thumbnail))using(var sample=new XGameToolkitCore())
                     {sample.Size=thumbnail.Size;sample.Immersive=true;sample.PreviewAppearance=true;sample.SetState(mode,true,false);sample.SetMotionPreview(MotionId);sample.PaintSnapshot(draw,2.4);}
                     thumbnailColor=color;thumbnailLight=Theme.LightMode;
                 }

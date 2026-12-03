@@ -6,7 +6,7 @@ using System.Net;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class UpdateChecker
     {
@@ -292,7 +292,7 @@ namespace XGameApp
         private static HttpWebRequest NewRequest(string url)
         {
             HttpWebRequest httpWebRequest = (HttpWebRequest)WebRequest.Create(url);
-            httpWebRequest.UserAgent = "XGame-Update-Check";
+            httpWebRequest.UserAgent = "XGameToolkit-Update-Check";
             httpWebRequest.Timeout = RequestTimeoutMs;
             httpWebRequest.ReadWriteTimeout = RequestTimeoutMs;
             httpWebRequest.KeepAlive = false;

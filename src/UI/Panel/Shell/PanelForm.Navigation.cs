@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -64,9 +64,9 @@ namespace XGameApp
             pageHooks = new PageHook[(int)PageId.Count];
             pageHooks[0] = new PageHook(pageOverview, delegate(bool active)
             {
-                if (xgameCore != null)
+                if (xgametoolkitCore != null)
                 {
-                    xgameCore.SetAnimationEnabled(active);
+                    xgametoolkitCore.SetAnimationEnabled(active);
                 }
                 SetOverviewTelemetryActive(active);
                 if (active)
@@ -222,12 +222,12 @@ namespace XGameApp
             if (gameMode.IsActive && gameMode.Enabled)
             {
                 SetPowerFlyout(false);
-                XGameDialog.Info(this, "XGAME AUTO", Lang.T("mode.locked.ingame"));
+                XGameToolkitDialog.Info(this, "X Game Toolkit", Lang.T("mode.locked.ingame"));
                 return;
             }
             if (id == null || !PowerPlan.SelectPlan(id))
             {
-                XGameDialog.Warn(this, "XGAME AUTO", Lang.T("lib.family.save.failed"));
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("lib.family.save.failed"));
                 return;
             }
             gameMode.RefreshAutomaticPreferences();
@@ -270,7 +270,7 @@ namespace XGameApp
             if (!gameMode.TrySetPreset(mode))
             {
                 SetModeFlyout(false);
-                XGameDialog.Info(this, "XGAME AUTO", Lang.T(gameMode.ModeSwitchLocked ? "mode.locked.ingame" : "lib.family.save.failed"));
+                XGameToolkitDialog.Info(this, "X Game Toolkit", Lang.T(gameMode.ModeSwitchLocked ? "mode.locked.ingame" : "lib.family.save.failed"));
             }
             else
             {
@@ -307,9 +307,9 @@ namespace XGameApp
                 }
             }
             UiClock.Suspended = true;
-            if (xgameCore != null)
+            if (xgametoolkitCore != null)
             {
-                xgameCore.SetAnimationEnabled(false);
+                xgametoolkitCore.SetAnimationEnabled(false);
             }
             DisposePageReveal();
             CancelAutoHide();

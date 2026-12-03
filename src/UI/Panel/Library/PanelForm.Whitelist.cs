@@ -7,17 +7,17 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal Func<bool, List<WhitelistRuleView>> WhitelistQueryForTest;
         internal Action<string> WhitelistWarningForTest;
 #endif
         private List<WhitelistRuleView> QueryWhitelistState(bool deep)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (WhitelistQueryForTest != null) return WhitelistQueryForTest(deep);
 #endif
             if (!deep)
@@ -52,12 +52,12 @@ namespace XGameApp
         {
             if (!string.IsNullOrEmpty(error) && !base.IsDisposed && !base.Disposing)
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 if (WhitelistWarningForTest == null) throw new InvalidOperationException("Whitelist warning was not mocked");
                 WhitelistWarningForTest(error);
                 return;
 #endif
-                XGameDialog.Warn(this, "XGAME AUTO", error);
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", error);
             }
         }
         private void RunWhitelistOp(Func<string> op)
@@ -200,7 +200,7 @@ namespace XGameApp
         }
         private void RestoreWhitelistPreset()
         {
-            if (!XGameDialog.Confirm(this, "XGAME AUTO", Lang.T("white.reset.confirm"), DlgKind.Warn)) return;
+            if (!XGameToolkitDialog.Confirm(this, "X Game Toolkit", Lang.T("white.reset.confirm"), DlgKind.Warn)) return;
             RunWhitelistOp(delegate
             {
                 // 恢复默认也清掉同属自定义白名单的关键词
@@ -284,7 +284,7 @@ namespace XGameApp
         private void AddWhitelistKeyword()
         {
             if (Volatile.Read(ref whiteOpBusy) != 0) return;
-            string text = XGameDialog.Prompt(this, AutoText("添加外设关键词", "Add peripheral keyword"),
+            string text = XGameToolkitDialog.Prompt(this, AutoText("添加外设关键词", "Add peripheral keyword"),
                 AutoText("进程名、文件描述、产品名或公司名包含这个词的程序按外设驱动保护，不会被当作普通后台压制。可以填品牌名或驱动程序名，例如 flydigi、OemDrv。",
                     "Apps whose process name, file description, product or company contains this word are protected as peripheral drivers instead of being governed as ordinary background. Use a brand or driver name, for example flydigi or OemDrv."), "");
             if (text == null) return;
@@ -329,7 +329,7 @@ namespace XGameApp
             }
             if (whitelistItem.View.Required)
             {
-                XGameDialog.Info(this, "XGAME AUTO", Lang.T("white.required.locked"));
+                XGameToolkitDialog.Info(this, "X Game Toolkit", Lang.T("white.required.locked"));
                 return;
             }
             string key = whitelistItem.View.Key;

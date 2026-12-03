@@ -3,13 +3,13 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
         private int startupTaskChanging;
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal Func<bool> StartupTaskQueryForTest;
         internal Func<bool, int> StartupTaskChangeForTest;
         internal Func<long> ShaderMeasureForTest;
@@ -23,7 +23,7 @@ namespace XGameApp
 #endif
         private bool QueryStartupTaskState()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (StartupTaskQueryForTest == null) throw new InvalidOperationException("Startup task query was not mocked");
             return StartupTaskQueryForTest();
 #endif
@@ -31,7 +31,7 @@ namespace XGameApp
         }
         private static bool LatestStartupTaskState(bool observed)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             return observed;
 #else
             return TaskHelper.IsStartupTaskEnabledCached();
@@ -39,7 +39,7 @@ namespace XGameApp
         }
         private int ChangeStartupTask(bool enabled)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (StartupTaskChangeForTest == null) throw new InvalidOperationException("Startup task change was not mocked");
             return StartupTaskChangeForTest(enabled);
 #endif
@@ -51,7 +51,7 @@ namespace XGameApp
         }
         private long MeasureSettingsShaderCache()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (ShaderMeasureForTest == null) throw new InvalidOperationException("Shader cache query was not mocked");
             return ShaderMeasureForTest();
 #endif
@@ -59,7 +59,7 @@ namespace XGameApp
         }
         private CacheSweep.Result CleanSettingsShaderCache()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (ShaderCleanForTest == null) throw new InvalidOperationException("Shader cache cleanup was not mocked");
             return ShaderCleanForTest();
 #endif
@@ -67,15 +67,15 @@ namespace XGameApp
         }
         private bool ConfirmSettingsAction(string key, DlgKind kind)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (SettingsConfirmationForTest == null) throw new InvalidOperationException("Settings confirmation was not mocked");
             return SettingsConfirmationForTest(key);
 #endif
-            return XGameDialog.Confirm(this, "XGAME AUTO", Lang.T(key), kind);
+            return XGameToolkitDialog.Confirm(this, "X Game Toolkit", Lang.T(key), kind);
         }
         private void QueueUiStateWork(Action work)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (UiStateWorkQueueForTest != null) { UiStateWorkQueueForTest(work); return; }
 #endif
             if (!ThreadPool.QueueUserWorkItem(delegate
@@ -88,7 +88,7 @@ namespace XGameApp
         }
         private void PostUiStateResult(Action result)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (UiStatePostForTest != null) { UiStatePostForTest(result); return; }
 #endif
             BeginInvoke((MethodInvoker)delegate
@@ -99,12 +99,12 @@ namespace XGameApp
         private void WarnStartupTaskFailure(string reason)
         {
             string body = Lang.T("msg.taskfail") + (string.IsNullOrEmpty(reason) ? "" : ("\r\n\r\n" + reason));
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (StartupTaskWarningForTest == null) throw new InvalidOperationException("Startup task warning was not mocked");
             StartupTaskWarningForTest(body);
             return;
 #endif
-            XGameDialog.Warn(this, "XGAME AUTO", body);
+            XGameToolkitDialog.Warn(this, "X Game Toolkit", body);
         }
         internal void BeginRuntimeShutdown(string message)
         {
@@ -132,9 +132,9 @@ namespace XGameApp
                 }
                 CancelAutoHide();
                 StopPageReveal();
-                if (xgameCore != null)
+                if (xgametoolkitCore != null)
                 {
-                    xgameCore.SetAnimationEnabled(false);
+                    xgametoolkitCore.SetAnimationEnabled(false);
                 }
                 if (root != null)
                 {
@@ -394,7 +394,7 @@ namespace XGameApp
         {
             return AutoText("仅对局中达双阈值、间隔约一分钟才清理待机缓存。可能卡顿和重新读盘，不联动计时器或内存压缩。", "Purges standby cache during matches only at both thresholds, at least about a minute apart. May hitch and re-read disk; does not change timers or memory compression.");
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<bool> StandbyCleanerConfirmationForTest;
         internal Action StandbyCleanerInvalidOptionsForTest;
         internal Func<StandbyCleanerOptions, StandbyCleanerOptions> StandbyCleanerOptionsEditorForTest;
@@ -408,22 +408,22 @@ namespace XGameApp
             }
             if (!gameMode.StandbyCleaningOptionsValid)
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (StandbyCleanerInvalidOptionsForTest != null) StandbyCleanerInvalidOptionsForTest();
                 else
 #endif
-                XGameDialog.Warn(this, Lang.T("gm.standbycleaner"), Lang.T("standbycleaner.config.invalid"));
+                XGameToolkitDialog.Warn(this, Lang.T("gm.standbycleaner"), Lang.T("standbycleaner.config.invalid"));
                 return false;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (StandbyCleanerConfirmationForTest != null) return StandbyCleanerConfirmationForTest();
 #endif
-            return XGameDialog.Confirm(this, Lang.T("gm.standbycleaner"), Lang.T("standbycleaner.warn"), DlgKind.Warn);
+            return XGameToolkitDialog.Confirm(this, Lang.T("gm.standbycleaner"), Lang.T("standbycleaner.warn"), DlgKind.Warn);
         }
         private bool EditStandbyCleanerOptions()
         {
             StandbyCleanerOptions standbyCleaningOptions = gameMode.StandbyCleaningOptions;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (StandbyCleanerOptionsEditorForTest != null)
                 return ApplyStandbyCleanerOptions(StandbyCleanerOptionsEditorForTest(standbyCleaningOptions));
 #endif

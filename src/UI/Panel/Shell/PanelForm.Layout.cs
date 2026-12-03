@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -498,7 +498,7 @@ namespace XGameApp
         }
         private void LayoutOverviewPage()
         {
-            if (overviewArranging || pageOverview == null || pageOverview.IsDisposed || xgameCore == null || swGame == null || lblOverviewGuard == null || overviewViewport == pageOverview.ClientSize)
+            if (overviewArranging || pageOverview == null || pageOverview.IsDisposed || xgametoolkitCore == null || swGame == null || lblOverviewGuard == null || overviewViewport == pageOverview.ClientSize)
             {
                 return;
             }
@@ -520,7 +520,7 @@ namespace XGameApp
                 minLimit = Math.Min(minLimit, (int)Math.Round((float)maximumStatusWidth * 580f / 450f));
                 int coreY = Math.Max(0, (statusY - maximumStatusWidth) / 2);
                 int arrangeOverviewHudResult = ArrangeOverviewHud(uLimit, uLimit2, ref minLimit, ref maximumStatusWidth, ref coreY, ref statusY);
-                SetOverviewBounds(xgameCore, (uLimit - minLimit) / 2, coreY, minLimit, maximumStatusWidth);
+                SetOverviewBounds(xgametoolkitCore, (uLimit - minLimit) / 2, coreY, minLimit, maximumStatusWidth);
                 int lowerBound = ((arrangeOverviewHudResult > uLimit2) ? Math.Max(1, uLimit - Dpi.U(SystemInformation.VerticalScrollBarWidth)) : uLimit);
                 int roundedValue = (int)Math.Ceiling((float)TextRenderer.MeasureText(lblOverviewGuard.Text, lblOverviewGuard.Font, Size.Empty, TextFormatFlags.NoPadding).Width / Math.Max(0.1f, Dpi.Scale));
                 int measuredStatusWidth = (int)Math.Ceiling((float)TextRenderer.MeasureText(lblStatus.Text, Theme.UI(14.5f, true), Size.Empty, TextFormatFlags.NoPadding).Width / Math.Max(0.1f, Dpi.Scale)) + 3;

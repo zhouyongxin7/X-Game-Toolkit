@@ -2,7 +2,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm
     {
@@ -13,16 +13,16 @@ namespace XGameApp
                 "Adjusts EPP on AC-powered laptops with a managed plan when the GPU is busy and CPU capacity is available. Restores on failed checks, workload changes or game exit. FPS benefits are untested."));
             AddLaboratoryToggle(parent, ref y, LaboratoryGpu.ClockKey, AutoText("GPU 频率锁最大值", "Lock GPU to maximum clock"),
                 AutoText("支持绝对频率调节的 AMD 独显可在对局中将核心频率下限提高到当前设定的上限，关闭或退局后恢复原下限。NVIDIA 请求锁定最高核心频率，关闭或退局时恢复自动调频，其他工具的锁频设置会丢失。实际频率仍受温度和功耗限制。",
-                "On AMD discrete GPUs that support absolute clock limits, XGame raises the minimum core clock to the configured maximum and restores the previous minimum when disabled or the game exits. On NVIDIA, it requests a maximum clock lock and returns to automatic clocks when disabled or the game exits. This clears any previous NVIDIA clock lock. Temperature and power limits still apply."));
+                "On AMD discrete GPUs that support absolute clock limits, XGameToolkit raises the minimum core clock to the configured maximum and restores the previous minimum when disabled or the game exits. On NVIDIA, it requests a maximum clock lock and returns to automatic clocks when disabled or the game exits. This clears any previous NVIDIA clock lock. Temperature and power limits still apply."));
             AddLaboratoryToggle(parent, ref y, LaboratoryGpu.PowerKey, AutoText("GPU 功耗墙拉满", "Maximum GPU power limit"),
                 AutoText("对局中，在驱动支持的 AMD 或 NVIDIA 独显上，将功耗上限设为驱动允许的最高值。可能增加发热。关闭或退局时恢复原上限，保留其他工具后续的修改。",
-                "During a match, XGame sets a supported AMD or NVIDIA GPU to its highest driver-allowed power limit. This may increase heat. Disabling the option or exiting the game restores the previous limit and preserves later changes from other tools."));
+                "During a match, XGameToolkit sets a supported AMD or NVIDIA GPU to its highest driver-allowed power limit. This may increase heat. Disabling the option or exiting the game restores the previous limit and preserves later changes from other tools."));
             string detail = AutoText("插电时调整当前电源计划的 CPU 空闲策略。切档、换计划或退局时恢复，保留外部修改。",
                 "Adjusts CPU idle policy in the current power plan on AC power. Restores when changing strategy or plan, or leaving the game; preserves external edits.");
             // 不提供禁止 CPU 空闲这一档 新 CPU 上会压低睿频 帧数反而可能下降
             string[] titles = { AutoText("跟随原策略", "Follow original"), AutoText("提高空闲门槛", "Raise thresholds") };
             string[] descriptions = {
-                AutoText("恢复 XGame 写入的空闲设置，跟随当前电源计划。", "Restore idle settings written by XGame and follow the current power plan."),
+                AutoText("恢复 XGameToolkit 写入的空闲设置，跟随当前电源计划。", "Restore idle settings written by XGameToolkit and follow the current power plan."),
                 AutoText("交流供电时提高深层空闲门槛，切档或退局恢复。", "Raise deep-idle thresholds on AC; restore on strategy change or exit.") };
             var picker = new PerformanceProfilePicker(new[] { 0, 1 }, index => titles[index], index => descriptions[index],
                 () => AutoText("选择 CPU 空闲策略", "Choose CPU idle strategy")) { Name = "laboratoryCpuIdle",

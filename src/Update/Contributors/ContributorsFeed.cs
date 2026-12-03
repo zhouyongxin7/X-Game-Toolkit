@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum CreditKind { Creator, Contributor, Supporter }
 

@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -48,10 +48,10 @@ namespace XGameApp
                 return Lang.T((automaticExecutionStateResult == "applied") ? "env.dvr.active" : "env.performance.pending");
             }
         }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal Func<List<string>, Dictionary<string, bool>> RunningQueryForTest;
 #endif
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<GameProfile, GameCardExtension> LibraryExtensionForTest;
 #endif
         public void NotifyLibraryChanged()
@@ -106,7 +106,7 @@ namespace XGameApp
             string error = SaveCoreConfigurationWithRender(gameProfile, ManualCorePlan.Raw(gameProfile), PolicyResolver.For(gameProfile).ManualCores, schedulingUnavailable);
             if (error != null && !gameMode.ProfileStoreSaveFailed)
             {
-                XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.cores.range"), Lang.T(error));
+                XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.cores.range"), Lang.T(error));
             }
             RefreshGames();
             SelectProfile(id);
@@ -124,7 +124,7 @@ namespace XGameApp
                 GameProfile gameProfile = FindLibraryProfile(id);
                 if (gameProfile != null && !gameMode.SetProfileFullscreenOptimizations(id, !gameProfile.DisableFullscreenOptimizations) && !gameMode.ProfileStoreSaveFailed)
                 {
-                    XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.fso"), Lang.T("lib.fso.failed"));
+                    XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.fso"), Lang.T("lib.fso.failed"));
                 }
             }
             finally
@@ -152,7 +152,7 @@ namespace XGameApp
                 return;
             }
             bool disable = !current.DisableControlFlowGuard;
-            if (disable && !XGameDialog.Confirm(LibraryDialogOwner, Lang.T("lib.cfg"), Lang.T("lib.cfg.confirm"), DlgKind.Warn))
+            if (disable && !XGameToolkitDialog.Confirm(LibraryDialogOwner, Lang.T("lib.cfg"), Lang.T("lib.cfg.confirm"), DlgKind.Warn))
             {
                 return;
             }
@@ -161,7 +161,7 @@ namespace XGameApp
             {
                 if (!gameMode.SetProfileOverride(id, PolicyCatalog.KeyGameControlFlowGuard, disable ? "1" : "0") && !gameMode.ProfileStoreSaveFailed)
                 {
-                    XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.cfg"), Lang.T("lib.cfg.failed"));
+                    XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.cfg"), Lang.T("lib.cfg.failed"));
                 }
             }
             finally
@@ -189,7 +189,7 @@ namespace XGameApp
                 return;
             }
             bool enable = !AntiCheatSuppressionPolicy.Enabled(current);
-            if (enable && !XGameDialog.Confirm(LibraryDialogOwner, Lang.T("lib.ace"), Lang.T("lib.ace.confirm"), DlgKind.Warn))
+            if (enable && !XGameToolkitDialog.Confirm(LibraryDialogOwner, Lang.T("lib.ace"), Lang.T("lib.ace.confirm"), DlgKind.Warn))
             {
                 return;
             }
@@ -198,7 +198,7 @@ namespace XGameApp
             {
                 if (!gameMode.SetProfileOverride(id, AntiCheatSuppressionPolicy.Key, enable ? AntiCheatSuppressionPolicy.On : AntiCheatSuppressionPolicy.Off) && !gameMode.ProfileStoreSaveFailed)
                 {
-                    XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.ace"), Lang.T("lib.ace.failed"));
+                    XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.ace"), Lang.T("lib.ace.failed"));
                 }
             }
             finally
@@ -235,7 +235,7 @@ namespace XGameApp
                 bool saved = gameMode.SetProfileOverride(id, key, enable ? onValue : offValue);
                 RecordSchedulingSave(id, key, saved ? null : "lib.family.save.failed");
                 if (!saved && !gameMode.ProfileStoreSaveFailed)
-                    XGameDialog.Warn(LibraryDialogOwner, title, Lang.T("lib.family.save.failed"));
+                    XGameToolkitDialog.Warn(LibraryDialogOwner, title, Lang.T("lib.family.save.failed"));
             }
             finally
             {
@@ -282,13 +282,13 @@ namespace XGameApp
                     }
                     if (!available)
                     {
-                        XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.lowlatency"), Lang.T("lib.rebar.driver"));
+                        XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.lowlatency"), Lang.T("lib.rebar.driver"));
                         return;
                     }
                 }
                 if (!gameMode.SetProfileOverride(id, PolicyCatalog.KeyGameLowLatency, enable ? "1" : "0") && !gameMode.ProfileStoreSaveFailed)
                 {
-                    XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.lowlatency"), Lang.T("lib.family.save.failed"));
+                    XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.lowlatency"), Lang.T("lib.family.save.failed"));
                 }
             }
             finally
@@ -336,7 +336,7 @@ namespace XGameApp
                     }
                     if (blocked != null)
                     {
-                        XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.rebar"), Lang.T(blocked));
+                        XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.rebar"), Lang.T(blocked));
                         return;
                     }
                     using (TierPicker size = new TierPicker
@@ -346,7 +346,7 @@ namespace XGameApp
                         Size = new Size(Theme.S(180), Theme.S(30))
                     })
                     {
-                        if (!XGameDialog.Confirm(LibraryDialogOwner, Lang.T("lib.rebar"), Lang.T("lib.rebar.warn"), DlgKind.Warn, size, 468) || base.IsDisposed || base.Disposing)
+                        if (!XGameToolkitDialog.Confirm(LibraryDialogOwner, Lang.T("lib.rebar"), Lang.T("lib.rebar.warn"), DlgKind.Warn, size, 468) || base.IsDisposed || base.Disposing)
                         {
                             return;
                         }
@@ -360,7 +360,7 @@ namespace XGameApp
                 }
                 if (!gameMode.SetProfileOverride(id, "GameNvRebarV1", value) && !gameMode.ProfileStoreSaveFailed)
                 {
-                    XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.rebar"), Lang.T("lib.family.save.failed"));
+                    XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.rebar"), Lang.T("lib.family.save.failed"));
                 }
             }
             finally
@@ -392,7 +392,7 @@ namespace XGameApp
                 string executablePath = gameProfile.ExecutablePath;
                 if (familyProtected && !gameMode.HasRendererObservation(gameProfile))
                 {
-                    XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.family.suppress"), Lang.T("lib.family.gated.body"));
+                    XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.family.suppress"), Lang.T("lib.family.gated.body"));
                     return;
                 }
                 if (familyProtected)
@@ -411,13 +411,13 @@ namespace XGameApp
                     }
                     if (!string.Equals(gameProfile2.ExecutablePath, executablePath, StringComparison.OrdinalIgnoreCase))
                     {
-                        XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.family.suppress"), Lang.T("lib.family.changed"));
+                        XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.family.suppress"), Lang.T("lib.family.changed"));
                         return;
                     }
                 }
                 if (!gameMode.SetProfileFamilySuppression(id, familyProtected, executablePath) && !gameMode.ProfileStoreSaveFailed)
                 {
-                    XGameDialog.Warn(LibraryDialogOwner, Lang.T("lib.family.suppress"), Lang.T("lib.family.save.failed"));
+                    XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.family.suppress"), Lang.T("lib.family.save.failed"));
                 }
             }
             finally
@@ -532,7 +532,7 @@ namespace XGameApp
             GameProfile gameProfile = FindLibraryProfile(keepId);
             if (gameProfile != null)
             {
-                string promptResult = XGameDialog.Prompt(this, Lang.T("lib.rename"), Lang.F("lib.rename.sub", gameProfile.Name), gameProfile.Name);
+                string promptResult = XGameToolkitDialog.Prompt(this, Lang.T("lib.rename"), Lang.F("lib.rename.sub", gameProfile.Name), gameProfile.Name);
                 if (!string.IsNullOrEmpty(promptResult) && promptResult != gameProfile.Name)
                 {
                     gameMode.RenameProfile(keepId, promptResult);
@@ -617,7 +617,7 @@ namespace XGameApp
             }
             if (!string.IsNullOrEmpty(error) && error != Lang.T("t.gamemodelibrary.1"))
             {
-                XGameDialog.Warn(this, "XGAME AUTO", error);
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", error);
             }
             RefreshGames();
             if (list.Count > 0)
@@ -712,7 +712,7 @@ namespace XGameApp
                     return dictionary;
                 }
             }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             if (RunningQueryForTest == null) throw new InvalidOperationException("Library running state was not mocked");
             return RunningQueryForTest(paths);
 #endif
@@ -992,7 +992,7 @@ namespace XGameApp
                     string error;
                     if (!GameCoverStore.TrySet(gameProfile, openFileDialog2.FileName, out error))
                     {
-                        XGameDialog.Warn(this, "XGAME AUTO", error);
+                        XGameToolkitDialog.Warn(this, "X Game Toolkit", error);
                     }
                     else
                     {
@@ -1009,7 +1009,7 @@ namespace XGameApp
                 string error;
                 if (!GameCoverStore.TryReset(gameProfile, out error))
                 {
-                    XGameDialog.Warn(this, "XGAME AUTO", error);
+                    XGameToolkitDialog.Warn(this, "X Game Toolkit", error);
                 }
                 else
                 {

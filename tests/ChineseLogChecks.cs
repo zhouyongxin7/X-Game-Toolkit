@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class ChineseLogChecks
     {

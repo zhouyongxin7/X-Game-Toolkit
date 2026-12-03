@@ -5,7 +5,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class UninstallMode
     {
@@ -36,7 +36,7 @@ namespace XGameApp
                 uninstallReport.Failure = Lang.T("wipe.stopfail");
                 return uninstallReport;
             }
-            Report(progress, PerformancePolicy.Text("还原 XGame 的系统改动", "Restoring changes made by XGame"));
+            Report(progress, PerformancePolicy.Text("还原 XGameToolkit 的系统改动", "Restoring changes made by XGameToolkit"));
             List<string> list;
             try
             {
@@ -161,13 +161,13 @@ namespace XGameApp
             {
                 if (removeStartupTask == null || !removeStartupTask())
                 {
-                    uninstallReport.Failure = Lang.F("uninstall.taskfail", TaskHelper.LastSchtasksError ?? "XGameAuto");
+                    uninstallReport.Failure = Lang.F("uninstall.taskfail", TaskHelper.LastSchtasksError ?? "XGameToolkitAuto");
                     return uninstallReport;
                 }
             }
             catch (Exception ex2)
             {
-                uninstallReport.Failure = Lang.F("uninstall.taskfail", "XGameAuto (" + ex2.GetType().Name + ")");
+                uninstallReport.Failure = Lang.F("uninstall.taskfail", "XGameToolkitAuto (" + ex2.GetType().Name + ")");
                 return uninstallReport;
             }
             int files;
@@ -253,7 +253,7 @@ namespace XGameApp
         {
             try
             {
-                using (EventWaitHandle eventWaitHandle = EventWaitHandle.OpenExisting("Global\\XGame_Exit"))
+                using (EventWaitHandle eventWaitHandle = EventWaitHandle.OpenExisting("Global\\XGameToolkit_Exit"))
                 {
                     eventWaitHandle.Set();
                 }
@@ -261,7 +261,7 @@ namespace XGameApp
             catch
             {
             }
-            return AcquireShutdownGate("Global\\XGame_SingleInstance", 10000);
+            return AcquireShutdownGate("Global\\XGameToolkit_SingleInstance", 10000);
         }
 
         internal static Mutex AcquireShutdownGate(string mutexName, int timeoutMilliseconds)

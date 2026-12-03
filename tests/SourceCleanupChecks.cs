@@ -2,7 +2,7 @@ using System;
 using System.Reflection;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SourceCleanupChecks
     {
@@ -50,7 +50,7 @@ namespace XGameApp
                 bool formVisible = (flags & 8) != 0, activeGame = (flags & 16) != 0, foreground = (flags & 32) != 0;
                 FormWindowState state = (flags & 64) != 0 ? FormWindowState.Minimized : FormWindowState.Normal;
                 bool expected = requested && handle && visible && formVisible && !activeGame && foreground && state != FormWindowState.Minimized;
-                Check(XGameCore.ShouldAnimate(requested, handle, visible, formVisible, state, activeGame, foreground) == expected,
+                Check(XGameToolkitCore.ShouldAnimate(requested, handle, visible, formVisible, state, activeGame, foreground) == expected,
                     "Animation admission changed for flags=" + flags);
             }
         }

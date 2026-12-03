@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
@@ -401,7 +401,7 @@ namespace XGameApp
                     }
                     extension = null;
                     extensionKey = profileIdentity;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (true) extension = owner.LibraryExtensionForTest == null ? null : owner.LibraryExtensionForTest(profile);
                     else
 #endif
@@ -1018,7 +1018,7 @@ namespace XGameApp
 
         private Toggle swGame;
 
-        private XGameCore xgameCore;
+        private XGameToolkitCore xgametoolkitCore;
 
         private StatusDot statusDot;
 
