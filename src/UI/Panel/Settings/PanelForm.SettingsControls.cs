@@ -6,9 +6,9 @@ using System.Windows.Forms;
 namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
+    {
         private const int AppearanceTab = 1, AboutTab = 2;
 
-    {
         private int startupTaskChanging;
 
 #if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
