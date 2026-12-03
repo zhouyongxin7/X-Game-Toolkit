@@ -287,7 +287,7 @@ namespace XGameToolkitApp
                     case "GameExitGrace": return mode == null ? T("未取得会话对象，未读取宽限值。") : T("保存宽限=") + mode.ExitGraceSeconds.ToString(CultureInfo.InvariantCulture) + T("秒。");
                     case "AutoHideOnGame": return BoolConfiguration(key, true);
                     case "SettingsStartup": return T("启动任务未核验");
-                    case "SoftwareUpdate": return SelfUpdateGate.IsBusy ? T("正在更新，退出已锁定") : T("未开始更新");
+                    case "SoftwareUpdate": return T("未开始更新");
                     case "GameCoreIsolation": case "GameCriticalThreadHardRuleV1": return T("逐游戏设置见下文");
                     case "Whitelist": return T("保留预置及用户规则（不导出路径）");
                     default:
