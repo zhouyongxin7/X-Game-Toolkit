@@ -9,7 +9,6 @@ namespace XGameToolkitApp
         public static readonly ReleaseNote[] All = new ReleaseNote[1]
         {
             new ReleaseNote("1.0.0.0", "2026-12-01",
-                new[] { "XGameToolkit 免费开源，只有 Windows 版本，可以继续使用自己喜欢的版本。唯一官网是 https://pavise.club/ 。近期 xgametoolkit.com.cn 等仿冒网站在分发捆绑病毒的盗版，请勿下载，谨防银狐木马。如果运行 XGameToolkit 时 CPU 占用持续 100%，请立即全盘杀毒。", "XGameToolkit is free and open source, is available only for Windows, and you can keep using whichever version you like. The only official website is https://pavise.club/. Fake sites such as xgametoolkit.com.cn are distributing pirated copies bundled with malware. Do not download from them, and beware of the Silver Fox trojan. If CPU usage stays at 100% while XGameToolkit is running, run a full antivirus scan immediately." },
                 new string[][]
                 {
                     new[] { "设置新增「鸣谢」页，展示作者、代码贡献者和支持者，名单随官网更新。",
