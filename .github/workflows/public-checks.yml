@@ -20,6 +20,17 @@ jobs:
       - name: Build without starting X Game Toolkit
         shell: cmd
         run: build.cmd -b prod
+      - name: Upload built executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: XGameToolkit-windows
+          path: |
+            build/XGameToolkit.exe
+            build/XGameToolkit.exe.config
+            build/LICENSE
+            build/NOTICE
+            build/Uninstall-Rtss.ps1
+          if-no-files-found: error
       - name: Run isolated regression checks
         shell: powershell
         run: ./tools/Run-PublicTests.ps1
