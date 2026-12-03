@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace XGameToolkitApp
 {
@@ -61,18 +61,7 @@ namespace XGameToolkitApp
             messages.Add("set.nvmax", new string[2] { "NVIDIA 电源模式 最高性能优先", "NVIDIA power mode: prefer maximum performance" });
             messages.Add("set.nvmax.n", new string[2] { "保持 GPU 高性能状态；功耗、温度上升，散热不足可能降频。", "Keeps the GPU in its high-performance state. Raises power and heat; weak cooling may throttle." });
             messages.Add("site.entry", new string[3] { "访问官网", "Visit website", "公式サイト" });
-            messages.Add("site.update.available", new string[3] { "v{0} · 查看更新", "v{0} · What's new", "v{0} · 更新内容" });
-            messages.Add("site.download", new string[3] { "官网下载", "Website download", "公式サイトで入手" });
-            messages.Add("site.about.source", new string[3] { "更新来源", "UPDATE SOURCE", "更新元" });
-            messages.Add("site.about.wait", new string[3] { "尚未检查", "Not checked yet", "未確認" });
-            messages.Add("site.about.latest", new string[3] { "已是最新版本", "Up to date", "最新バージョン" });
-            messages.Add("site.about.found", new string[3] { "发现 v{0}", "v{0} available", "v{0} を利用可能" });
-            messages.Add("donate.entry", new string[3] { "捐赠", "Donate", "寄付" });
-            messages.Add("donate.loading", new string[3] { "二维码加载中…", "Loading QR code…", "QR コードを読み込み中…" });
-            messages.Add("donate.title", new string[3] { "请作者喝一杯奶茶", "Buy the author a milk tea", "作者にミルクティーを一杯" });
-            messages.Add("donate.body", new string[3] { "X Game Toolkit 免费使用。愿意支持作者，可用微信扫码捐赠，金额随意。", "X Game Toolkit is free. To support the author, scan with WeChat and donate any amount.", "X Game Toolkit は無料で、料金は一切いただきません。気に入ったら WeChat でスキャンして作者にミルクティーを一杯。金額は自由で、寄付しなくても同じように使えます。" });
-            messages.Add("donate.hint", new string[3] { "微信扫一扫", "Scan with WeChat", "WeChat でスキャン" });
-            messages.Add("donate.failed", new string[3] { "二维码加载失败，请检查网络后重试。", "Could not load the QR code. Check your connection and try again.", "QR コードを読み込めませんでした。ネットワークを確認して再試行してください。" });
+            messages.Add("site.about.source", new string[3] { "官方网站", "OFFICIAL WEBSITE", "公式サイト" });
             messages.Add("set.nvrebar", new string[2] { "ReBAR 强制开启", "Force ReBAR on" });
             messages.Add("set.nvrebar.n", new string[2] { "强制 ReBAR。可能增帧、掉帧或花屏；需 BIOS 开启，逐游戏测试。", "Forces ReBAR. It may help, hurt, or glitch; BIOS support is required. Test per game." });
             messages.Add("set.dvr", new string[2] { "关闭 Game DVR 与 Xbox 后台录制", "Disable Game DVR and Xbox background recording" });
@@ -80,36 +69,23 @@ namespace XGameToolkitApp
             messages.Add("set.autostart", new string[2] { "开机自启", "Launch at startup" });
             messages.Add("set.autostart.n", new string[3] { "管理员任务后台启动，不弹界面；原 EXE 改名不影响自启。", "Starts silently via an admin task; renaming the original EXE keeps autostart working.", "管理者タスクで画面を表示せず起動。元の EXE を改名しても自動起動できます。" });
             messages.Add("set.autohide", new string[2] { "检测到游戏后自动收起窗口", "Auto-hide window when a game is detected" });
-            messages.Add("set.updateoff", new string[2] { "关闭更新检查", "Turn off update checks" });
-            messages.Add("set.updateoff.n", new string[2] { "不再自动检查新版本，也不显示任何更新提示；需要时可在关于页手动检查与更新。", "Stops automatic version checks and hides all update prompts. You can still check and update manually on the About page." });
             messages.Add("set.autohide.n", new string[2] { "检测到游戏 10 秒后收回托盘；每局仅一次。", "Hides to tray 10 seconds after game detection, once per match." });
             messages.Add("contact.title", new string[2] { "反馈与交流", "Feedback & Community" });
             messages.Add("contact.sub", new string[2] { "反馈问题、提出建议或交流使用。", "Report issues, suggest features or discuss usage." });
-            messages.Add("contact.qq", new string[2] { "QQ 一群 已满", "QQ Group 1 full" });
-            messages.Add("contact.qq2", new string[2] { "QQ 二群 已满", "QQ Group 2 full" });
-            messages.Add("contact.qq3", new string[2] { "QQ 三群 已满", "QQ Group 3 full" });
-            messages.Add("contact.qq4", new string[2] { "QQ 四群", "QQ Group 4" });
-            messages.Add("contact.qq5", new string[2] { "QQ 五群", "QQ Group 5" });
-            messages.Add("contact.douyin", new string[2] { "作者抖音号 功能需求和 BUG 反馈", "Author's Douyin, for feature requests and bug reports" });
             messages.Add("contact.open", new string[2] { "打开", "Open" });
-            messages.Add("contact.update", new string[2] { "版本更新", "Updates" });
-            messages.Add("contact.copy", new string[2] { "复制", "Copy" });
-            messages.Add("contact.copied", new string[2] { "已复制", "Copied" });
-            messages.Add("contact.copyfail", new string[2] { "复制失败", "Copy failed" });
-            messages.Add("contact.free.n", new string[3] { "GPLv3 允许商用及再分发。官方版本在官网免费提供，捐赠自愿。", "GPLv3 permits commercial use and redistribution. Official downloads are free; donations are optional.", "GPLv3 に基づく商用利用・再配布が可能です。公式版は無料、寄付は任意です。" });
+            messages.Add("contact.free.n", new string[3] { "GPLv3 允许商用及再分发。", "GPLv3 permits commercial use and redistribution.", "GPLv3 に基づく商用利用・再配布が可能です。" });
             messages.Add("contact.close", new string[2] { "关闭", "Close" });
             messages.Add("set.timertick", new string[2] { "计时器恒定节拍", "Constant timer tick" });
             messages.Add("set.gtimer", new string[2] { "全局计时器分辨率", "Global timer resolution" });
             messages.Add("set.shader.n", new string[2] { "驱动更新后花屏或卡顿时清理。之后各游戏首次启动会重新编译并更卡。", "Clear after driver-update corruption or stutter. Each game's next launch recompiles and may stutter more." });
             messages.Add("about.desc", new string[3] { "开源 Windows 游戏运行时资源编排器", "Open-source Windows game runtime orchestrator", "オープンソースの Windows ゲーム実行時リソース管理ツール" });
             messages.Add("about.author", new string[2] { "作者", "Author" });
-            messages.Add("about.douyin", new string[2] { "抖音", "Douyin" });
             messages.Add("about.repo", new string[3] { "开源仓库地址", "Source repository", "ソースリポジトリ" });
             messages.Add("about.lic", new string[2] { "许可协议", "License" });
             messages.Add("about.lic.value", new string[3] { "GPL-3.0-only ↗", "GPL-3.0-only ↗", "GPL-3.0-only ↗" });
             messages.Add("about.free", new string[3] { "永久免费", "Free forever", "永久無料" });
             messages.Add("about.refund.hint", new string[3] { "X Game Toolkit 永久免费。如您通过任何渠道付费购买本软件，请向卖家或交易平台申请退款。", "X Game Toolkit is free forever. If you paid for it through any channel, request a refund from the seller or purchase platform.", "X Game Toolkit は永久無料です。有料で購入された場合は、販売者または購入先のプラットフォームに返金を申請してください。" });
-            messages.Add("about.contact.hint", new string[2] { "Bug、建议和使用问题可通过抖音私信反馈。", "Report bugs, suggestions, or usage issues via Douyin direct message." });
+            messages.Add("about.contact.hint", new string[2] { "Bug、建议和使用问题可在 GitHub 仓库反馈。", "Report bugs, suggestions, or usage issues on GitHub." });
             messages.Add("set.amdalag", new string[2] { "AMD Anti-Lag 低延迟", "AMD Anti-Lag low latency" });
             messages.Add("set.rsr", new string[2] { "RSR 驱动级升格", "RSR driver-level upscaling" });
             messages.Add("set.rsr.n", new string[2] { "游戏内降低分辨率，由驱动放大回原生分辨率，以画质换帧率。1080p 屏幕模糊更明显；对局开启，退局恢复。", "Lower the in-game resolution for driver upscaling to native, trading image quality for FPS. Blur is more noticeable at 1080p. Enabled during play; restores at game end." });

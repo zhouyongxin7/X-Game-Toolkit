@@ -681,8 +681,6 @@ namespace XGameToolkitApp
 
 
 
-        private Label lblAboutUpdate;
-
         private AboutHeroPanel aboutHeroPanel;
 
         private RoundPanel aboutIdentityPanel;
@@ -1032,14 +1030,6 @@ namespace XGameToolkitApp
 
         private Label lblHeroSource;
 
-        private LinkLabel btnUpdateHint;
-
-        private DBPanel updateBadge;
-
-        private UpdateResult latestUpdate;
-
-        private RogLinkButton btnDonate;
-
         private Label lblOverviewGuard;
 
         private Panel overviewStatusDivider;
@@ -1048,17 +1038,11 @@ namespace XGameToolkitApp
 
         private Size overviewViewport;
 
-        private volatile bool donateLoading;
-
-        private DonateDialog donateDialog;
-
         private readonly List<Action> policySync = new List<Action>();
 
         private Toggle swAuto;
 
         private Toggle swAutoHide;
-        private Toggle swUpdateOff;
-
         private SettingCard cardShader;
 
         private PillButton btnShaderGo;

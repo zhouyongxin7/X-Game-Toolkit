@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -27,13 +27,7 @@ namespace XGameToolkitApp
             }
             // 读任何回执之前先把设置和数据目录锁成仅管理员可写
             if (elevated) ProtectedStorage.ReleaseAtStartup(Paths.Data);
-            bool updateStartupGate = SelfUpdateInstaller.IsStartupUpdatePending(args) && SelfUpdateGate.TryBegin();
             bool startupTaskMatches = false;
-            if (elevated)
-            {
-                try { SelfUpdateInstaller.RecordLaunch(); }
-                catch (Exception error) { Logger.InfoFormat("更新启动身份不可用： {0}", "Update launch identity unavailable: {0}", error.GetType().Name); }
-            }
             bool repairStartupTask = false;
             if (!elevated && TaskHelper.TaskExists())
             {
@@ -400,7 +394,6 @@ namespace XGameToolkitApp
                 icon3.Dispose();
                 icon.Text = (elevated ? Lang.T("tray.idle") : Lang.T("tray.noelev"));
                 System.Windows.Forms.Timer trayTip = null;
-                System.Windows.Forms.Timer updTimer = null;
                 RuntimeUiDispatcher uiDispatcher = new RuntimeUiDispatcher();
                 int runtimeStopStarted = 0;
                 int runtimeStopped = 0;
@@ -408,7 +401,6 @@ namespace XGameToolkitApp
                 int normalExitStarted = 0;
                 int normalExitCompleted = 0;
                 int storeFailurePending = 0;
-                int selfUpdateStopping = 0;
                 Func<bool> panelRequestsStopping = () => Volatile.Read(ref normalExitStarted) != 0
                     || Volatile.Read(ref resetStarted) != 0 || Volatile.Read(ref exiting);
                 bool restartAfterReset = false;
@@ -482,11 +474,6 @@ namespace XGameToolkitApp
                             {
                                 trayTip.Stop();
                                 trayTip.Dispose();
-                            }
-                            if (updTimer != null)
-                            {
-                                updTimer.Stop();
-                                updTimer.Dispose();
                             }
                             icon.Visible = false;
                             icon.Dispose();
@@ -588,7 +575,6 @@ namespace XGameToolkitApp
                 Action<bool> exitAfterStoreFailure = null;
                 Action doExit = delegate
                 {
-                    if (SelfUpdateGate.IsBusy) { UpdateDialog.ActivateCurrent(); return; }
                     if (Volatile.Read(ref resetStarted) == 0)
                     {
                         if (gameMode.ProfileStoreSaveFailed && exitAfterStoreFailure != null)
@@ -620,56 +606,8 @@ namespace XGameToolkitApp
                     }
                 };
                 panel.ExitApp = doExit;
-                panel.InstallSelfUpdate = delegate(UpdateDialog dialog, string stagedExecutable, SelfUpdatePackage package)
-                {
-                    string admission = panel.SelfUpdateAdmissionReason();
-                    if (admission != null || !elevated || Volatile.Read(ref resetStarted) != 0
-                        || Interlocked.CompareExchange(ref normalExitStarted, 1, 0) != 0)
-                    {
-                        dialog.ShowManual(admission ?? PerformancePolicy.Text("当前无法安全安装更新，请使用手动更新。", "The update cannot be installed safely right now. Use a manual update."));
-                        return;
-                    }
-                    SelfUpdateTransaction transaction = null;
-                    dialog.SetInstalling(PerformancePolicy.Text("正在准备安全退出，尚未替换程序。", "Preparing a safe shutdown; the program has not been replaced."));
-                    StartShutdownWorker(delegate
-                    {
-                        transaction = SelfUpdateInstaller.Prepare(stagedExecutable, package);
-                        SelfUpdateInstaller.LaunchHelper(transaction);
-                        Volatile.Write(ref selfUpdateStopping, 1);
-                        if (!stopRuntime()) throw new InvalidOperationException(PerformancePolicy.Text("安全退出未完成，恢复记录已保留，未安装更新。", "Safe shutdown did not complete; recovery records are retained and the update was not installed."));
-                        SelfUpdateInstaller.CommitSafeExit(transaction);
-                        if (!uiDispatcher.Post(delegate
-                        {
-                            dialog.CloseForHandoff();
-                            SelfUpdateGate.End();
-                            finishShutdown();
-                        })) throw new InvalidOperationException("Update shutdown result could not be dispatched");
-                    }, delegate(Exception error)
-                    {
-                        try { if (transaction != null) SelfUpdateInstaller.Abort(transaction); }
-                        catch (Exception cleanupError) { Logger.Warn(Logger.Format("更新中止后保留恢复状态： {0}", "Update abort retained recovery state: {0}", cleanupError.GetType().Name)); }
-                        Logger.ErrorFormat("自更新已停止： {0}", "Self-update stopped: {0}", error.GetType().Name);
-                        uiDispatcher.Post(delegate
-                        {
-                            if (Volatile.Read(ref runtimeStopStarted) != 0)
-                            {
-                                dialog.Owner = null;
-                                panel.Hide();
-                                panel.FinishRuntimeShutdown();
-                                dialog.FormClosed += delegate { SelfUpdateGate.End(); finishShutdown(); };
-                                dialog.ShowStoppedManual(error.Message + "\r\n" + PerformancePolicy.Text("守护已停止，请退出后重新打开 XGameToolkit。", "The guard has stopped. Exit and reopen XGameToolkit."));
-                            }
-                            else
-                            {
-                                Interlocked.Exchange(ref normalExitStarted, 0);
-                                dialog.ShowManual(error.Message);
-                            }
-                        });
-                    });
-                };
                 panel.UninstallApp = delegate
                 {
-                    if (SelfUpdateGate.IsBusy) { UpdateDialog.ActivateCurrent(); return; }
                     if (Volatile.Read(ref normalExitStarted) == 0 && Interlocked.CompareExchange(ref resetStarted, 1, 0) == 0)
                     {
                         string exePath = Application.ExecutablePath;
@@ -713,13 +651,6 @@ namespace XGameToolkitApp
                 exitAfterStoreFailure = delegate(bool closeApplication)
                 {
                     // 只停机还原并退出 不删用户数据
-                    if (Volatile.Read(ref selfUpdateStopping) != 0 || SelfUpdateGate.IsBusy)
-                    {
-                        Volatile.Write(ref storeFailurePending, 1);
-                        Logger.Info("自更新期间延后因游戏库写入失败的退出", "Exit after a game library write failure deferred during self-update");
-                        UpdateDialog.ActivateCurrent();
-                        return;
-                    }
                     if (closeApplication || uiDispatcher.IsOwnerThread)
                     {
                         if (closeApplication && Volatile.Read(ref normalExitStarted) != 0 && Volatile.Read(ref normalExitCompleted) == 0)
@@ -859,10 +790,6 @@ namespace XGameToolkitApp
                 {
                     panel.SyncAllToggles();
                 });
-                trayMenu.Strip.Opening += delegate(object sender, System.ComponentModel.CancelEventArgs opening)
-                {
-                    if (SelfUpdateGate.IsBusy) { opening.Cancel = true; UpdateDialog.ActivateCurrent(); }
-                };
                 if (exitEvt != null)
                 {
                     Thread thread2 = new Thread((ThreadStart)delegate
@@ -1052,62 +979,6 @@ namespace XGameToolkitApp
                     }
                 };
                 trayTip.Start();
-                updTimer = new System.Windows.Forms.Timer();
-                updTimer.Interval = 6000;
-                updTimer.Tick += delegate
-                {
-                    updTimer.Stop();
-                    updTimer.Dispose();
-                    if (UpdateChecker.Disabled)
-                    {
-                        Logger.Info(() => PerformancePolicy.Text("更新检查已关闭 本次启动不检查新版本", "Update checks are off; skipped the startup check"));
-                    }
-                    else if (!Volatile.Read(ref exiting))
-                    {
-                        UpdateChecker.CheckAsync(delegate(UpdateResult r)
-                        {
-                            if (!Volatile.Read(ref exiting))
-                            {
-                                panel.NotifyUpdate(r);
-                                if (r.Ok && r.Donate != null)
-                                {
-                                    panel.NotifyDonate(r.Donate);
-                                }
-                                if (r.Ok && r.Newer)
-                                {
-                                    Logger.Info(() => Lang.T("log.program.6") + r.Latest + Lang.T("log.program.7") + App.VersionTag + " ");
-                                    try
-                                    {
-                                        panel.BeginInvoke((MethodInvoker)delegate
-                                        {
-                                            try
-                                            {
-                                                icon.ShowBalloonTip(8000, "X Game Toolkit", Lang.F("bal.update", r.Latest), ToolTipIcon.Info);
-                                            }
-                                            catch
-                                            {
-                                            }
-                                        });
-                                        return;
-                                    }
-                                    catch
-                                    {
-                                        return;
-                                    }
-                                }
-                                if (r.Ok)
-                                {
-                                    Logger.Info(() => Lang.T("log.program.8") + App.VersionTag + " ");
-                                }
-                                else
-                                {
-                                    Logger.Info(() => Lang.T("log.program.9") + r.Error);
-                                }
-                            }
-                        });
-                    }
-                };
-                updTimer.Start();
                 if (!elevated)
                 {
                     icon.ShowBalloonTip(8000, "X Game Toolkit", Lang.T("bal.noelev"), ToolTipIcon.Warning);
@@ -1116,37 +987,6 @@ namespace XGameToolkitApp
                 {
                     if (!panelRequestsStopping()) panel.ShowPanel();
                 };
-                EventHandler acknowledgeUpdate = null;
-                acknowledgeUpdate = delegate
-                {
-                    if (Volatile.Read(ref updateRuntimeReady) == 0 || Volatile.Read(ref exiting)) return;
-                    Application.Idle -= acknowledgeUpdate;
-                    ThreadPool.QueueUserWorkItem(delegate
-                    {
-                        try
-                        {
-                            if (!SelfUpdateInstaller.AcknowledgeStartup(args)) Logger.Warn(Logger.Text("新版启动无法提交，保留恢复文件", "Updated startup could not be committed; recovery files retained"));
-                            if (updateStartupGate)
-                            {
-                                while (!Volatile.Read(ref exiting) && SelfUpdateInstaller.IsStartupUpdatePending(args)) Thread.Sleep(200);
-                                SelfUpdateGate.End();
-                                updateStartupGate = false;
-                            }
-                            string updateFailure = SelfUpdateInstaller.GetStartupManualFailure();
-                            if (updateFailure != null) uiDispatcher.Post(delegate
-                            {
-                                if (!Volatile.Read(ref exiting) && !panel.IsDisposed && !SelfUpdateGate.IsBusy)
-                                {
-                                    panel.ShowPanel();
-                                    UpdateDialog.ShowStartupFailure(panel, updateFailure);
-                                }
-                            });
-                        }
-                        catch (Exception error) { Logger.Warn(Logger.Format("更新启动确认失败： {0}", "Update startup acknowledgement failed: {0}", error.GetType().Name)); }
-                        finally { if (updateStartupGate) { SelfUpdateGate.End(); updateStartupGate = false; } }
-                    });
-                };
-                Application.Idle += acknowledgeUpdate;
                 RegisteredWaitHandle panelShowWait = showEvt == null ? null : ThreadPool.RegisterWaitForSingleObject(showEvt,
                     delegate { uiDispatcher.PostPanelShow(panelRequestsStopping, panel.ShowPanel); }, null, Timeout.Infinite, false);
                 try

@@ -11,7 +11,7 @@ namespace XGameToolkitApp
         {
             return !tuningIntroHandled && pagePolicy != null && curPage == pagePolicy
                 && !IsDisposed && !Disposing && !runtimeShutdownBusy && wipeBusy == 0
-                && !SelfUpdateGate.IsBusy && !UpdateDialog.IsOpen && IsHandleCreated && Visible && Enabled
+                && IsHandleCreated && Visible && Enabled
                 && WindowState != FormWindowState.Minimized && !shotMode
                 && !introPending && !introActive && !outroActive && !moveSizeLoop;
         }

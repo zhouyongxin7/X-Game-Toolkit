@@ -605,8 +605,6 @@ namespace XGameToolkitApp
         {
             lblOverviewBoost = null;
             lblHeroMode = (lblHeroSource = null);
-            btnUpdateHint = null;
-            updateBadge = null;
             overviewViewport = Size.Empty;
             pageOverview.AutoScroll = false;
             Native.Dark(pageOverview);
@@ -685,7 +683,6 @@ namespace XGameToolkitApp
             pageOverview.Controls.Add(swGame);
             BuildOverviewGuardActivity();
             BuildOverviewHud();
-            RefreshUpdatePresentation();
             UpdateModePresentation(false);
             RefreshOverviewAttention();
             pageOverview.SizeChanged += delegate

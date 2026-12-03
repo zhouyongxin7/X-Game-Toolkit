@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace XGameToolkitApp
 {
@@ -39,10 +39,6 @@ namespace XGameToolkitApp
             messages.Add("log.program.1", new string[2] { "开机自启任务指向其他程序副本，不经其重新启动，以当前程序继续运行", "The autostart task points to a different copy of the program; not relaunching through it and continuing with the current program" });
             messages.Add("log.program.2", new string[2] { "检测到上次未还原的分级后台控制 已恢复 ", "Detected tiered background control left unrestored from last run; restored " });
             messages.Add("log.program.3", new string[2] { " 个进程", " processes" });
-            messages.Add("log.program.6", new string[2] { "启动检查更新 发现新版本 ", "Startup update check found new version " });
-            messages.Add("log.program.7", new string[2] { " 当前 ", " current " });
-            messages.Add("log.program.8", new string[2] { "启动检查更新 已是最新版本 ", "Startup update check: already the latest version " });
-            messages.Add("log.program.9", new string[2] { "启动检查更新失败 ", "Startup update check failed " });
             messages.Add("log.program.10", new string[2] { "系统通知区域不可用 托盘图标无处显示 已改为直接打开主面板 否则本次启动将没有任何入口", "The system notification area is unavailable and the tray icon has nowhere to appear, so the main panel was opened directly; otherwise this session would have had no entry point at all" });
             messages.Add("log.program.autostart.traywaiting", new string[3] { "登录自启已进入后台，通知区域暂未就绪，保持界面隐藏。", "Autostart is running in the background; the notification area is not ready, so the panel stays hidden.", "自動起動はバックグラウンドで動作中。通知領域の準備を待ち、画面は表示しません。" });
             messages.Add("log.program.11", new string[2] { "系统版本低于运行门槛 已还原历史改动并退出 当前内部版本 ", "The OS version is below the required baseline; historical changes were restored and startup was aborted. Current build " });
@@ -72,10 +68,6 @@ namespace XGameToolkitApp
             messages.Add("log.taskhelper.10", new string[2] { "开机自启任务缺少电池或运行时限保护设置 重建任务补齐", "Startup task missing battery or execution-time-limit protections, task rebuilt to add them" });
             messages.Add("log.taskhelper.11", new string[2] { "开机自启任务的电池与运行时限设置补不上 已停止重试 自启本身照常有效 schtasks rc=", "Could not add the battery and execution-time-limit settings to the startup task; retries stopped. Autostart itself still works. schtasks rc=" });
             messages.Add("log.taskhelper.13", new string[2] { "开机自启任务的电池与运行时限设置补齐失败 下次启动再试 schtasks rc=", "Failed to add the battery and execution-time-limit settings to the startup task; will retry at next launch. schtasks rc=" });
-            messages.Add("log.updatechecker.5", new string[2] { "检查更新 ", "Update check " });
-            messages.Add("log.updatechecker.6", new string[2] { " 条线路全部失败", " routes all failed" });
-            messages.Add("log.updatechecker.7", new string[2] { "检查更新 线路 ", "Update check route " });
-            messages.Add("log.updatechecker.8", new string[2] { " 远端 ", " remote " });
             messages.Add("log.panelform.6", new string[2] { "界面随窗口缩放 窗口 ", "UI scaled to window " });
             messages.Add("log.panelform.7", new string[2] { " 缩放 ", " scale " });
             messages.Add("log.panelform.11", new string[2] { "界面 DPI 变化 ", "UI DPI changed to " });

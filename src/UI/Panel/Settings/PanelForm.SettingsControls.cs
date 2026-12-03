@@ -6,6 +6,8 @@ using System.Windows.Forms;
 namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
+        private const int AppearanceTab = 1, AboutTab = 2;
+
     {
         private int startupTaskChanging;
 
@@ -268,11 +270,10 @@ namespace XGameToolkitApp
                 Visible = false,
                 TabStop = false
             };
-            string[] labels = new string[4]
+            string[] labels = new string[3]
             {
                 Lang.T("sec.app"),
                 Lang.T("sec.appearance"),
-                PerformancePolicy.Text("鸣谢", "Credits"),
                 Lang.T("nav.about")
             };
             settingsTabs.SetTabs(labels, null);
@@ -280,7 +281,7 @@ namespace XGameToolkitApp
             settingsTabPanels = new DBPanel[labels.Length];
             for (int i = 0; i < settingsTabPanels.Length; i++)
             {
-                settingsTabPanels[i] = i == AboutTab ? pageAbout : i == ContributorsTab ? BuildContributorsPage() : new SettingsWorkspaceCategoryPanel
+                settingsTabPanels[i] = i == AboutTab ? pageAbout : new SettingsWorkspaceCategoryPanel
                 {
                     Visible = (i == 0)
                 };
@@ -346,9 +347,7 @@ namespace XGameToolkitApp
                 if (index == AboutTab)
                 {
                     RefreshAboutIcon();
-                    RefreshAboutUpdate();
                 }
-                if (index == ContributorsTab) ShowContributors();
                 LayoutSettingsWorkspace();
             });
             pageSettings.SizeChanged += delegate

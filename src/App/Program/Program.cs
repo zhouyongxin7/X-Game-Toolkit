@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -40,7 +40,6 @@ namespace XGameToolkitApp
             { Environment.ExitCode = securityProbeExit; return; }
             AutostartJobHandoff.Incoming jobHandoff;
             args = AutostartJobHandoff.Strip(args, out jobHandoff);
-            if (SelfUpdateInstaller.TryRun(args)) return;
             if (args.Length == 2 && args[0] == "--finish-uninstall")
             {
                 Environment.ExitCode = ((!UninstallFinalizer.Run(args[1])) ? 1 : 0);
@@ -76,11 +75,6 @@ namespace XGameToolkitApp
                     {
                     }
                 };
-                if (SelfUpdateInstaller.IsUncoordinatedStartupBlocked(args))
-                {
-                    XGameToolkitDialog.Warn(null, "X Game Toolkit", PerformancePolicy.Text("更新正在进行，请等待更新窗口完成。", "An update is in progress. Please wait for the update window to finish."));
-                    return;
-                }
                 if (jobHandoff != null ? !AutostartJobHandoff.Adopt(jobHandoff) : AutostartJobHandoff.TryHandOff(args))
                 {
                     return;

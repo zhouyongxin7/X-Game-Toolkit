@@ -147,20 +147,11 @@ namespace XGameToolkitApp
             int privacyBottom = LayoutAboutText(privacy, "aboutPrivacyHeading", Theme.S(44), Theme.S(6), Math.Max(1, inner - Theme.S(58)), Theme.S(18));
             privacyBottom = LayoutAboutText(privacy, "aboutPrivacyValue", Theme.S(44), privacyBottom + Theme.S(2), Math.Max(1, inner - Theme.S(58)), Theme.S(22));
             privacy.SetBounds(pad, website.Bottom + Theme.S(10), inner, privacyBottom + Theme.S(6));
-            int statusHeight = Math.Max(Theme.S(18), AboutTextHeight(lblAboutUpdate, inner));
-            int requiredHeight = privacy.Bottom + Theme.S(10) + statusHeight + Theme.S(8 + 36 + 12);
+            int requiredHeight = privacy.Bottom + Theme.S(10) + Theme.S(8 + 36 + 12);
             int actionsTop = Math.Max(requiredHeight, height) - Theme.S(48);
-            lblAboutUpdate.SetBounds(pad, actionsTop - Theme.S(8) - statusHeight, inner, statusHeight);
-            LayoutAboutActions(card, "aboutReleaseNotes", "aboutWebsiteDownload", width, actionsTop);
+            Control notesButton = card.Controls["aboutReleaseNotes"];
+            notesButton.SetBounds(Theme.S(20), actionsTop, Math.Max(1, width - Theme.S(52)), Theme.S(36));
             return requiredHeight;
-        }
-        private void LayoutAboutActions(Control card, string firstName, string secondName, int cardWidth, int top)
-        {
-            Control first = card.Controls[firstName], second = card.Controls[secondName];
-            int available = Math.Max(1, cardWidth - Theme.S(52));
-            int width = available / 2;
-            first.SetBounds(Theme.S(20), top, width, Theme.S(36));
-            second.SetBounds(Theme.S(32) + width, top, available - width, Theme.S(36));
         }
         private void LayoutAuditViewport()
         {
@@ -758,7 +749,6 @@ namespace XGameToolkitApp
                     LayoutSettingsGeneral(settingsTabPanels[0]);
                     LayoutSettingsAppearance(settingsTabPanels[AppearanceTab]);
                     LayoutAboutViewport();
-                    LayoutContributors(settingsTabPanels[ContributorsTab]);
                     if (!aboutSelected) height = Math.Min(lowerBound, top2 + dBPanel2.AutoScrollMinSize.Height + Theme.S(8));
                     settingsWorkspaceSurface.Height = height;
                     dBPanel2.Height = Math.Max(1, height - top2 - Theme.S(8));
@@ -1057,44 +1047,24 @@ namespace XGameToolkitApp
         }
         private int LayoutHeaderLinks(int right, int rowY, int gap, int floor)
         {
-            if (btnDonate == null || headerWebsite == null)
+            if (headerWebsite == null)
             {
                 return right;
             }
-            RogLinkButton[] rogLinkButtonItems = new RogLinkButton[2] { btnDonate, headerWebsite };
-            int[] integerValues = new int[2]
-            {
-                HeaderLinkWidth(btnDonate),
-                HeaderLinkWidth(headerWebsite)
-            };
             int scaledDimension = Theme.S(44);
-            for (int iterationIndex = rogLinkButtonItems.Length; iterationIndex >= 0; iterationIndex--)
+            for (int i = 0; i < 2; i++)
             {
-                for (int i = 0; i < 2; i++)
+                int width = ((i == 0) ? HeaderLinkWidth(headerWebsite) : scaledDimension);
+                int left = right - gap - width;
+                if (left < floor)
                 {
-                    int left = right;
-                    for (int j = 0; j < iterationIndex; j++)
-                    {
-                        left -= gap + ((i == 0) ? integerValues[j] : scaledDimension);
-                    }
-                    if (iterationIndex > 0 && left < floor)
-                    {
-                        continue;
-                    }
-                    left = right;
-                    for (int k = 0; k < rogLinkButtonItems.Length; k++)
-                    {
-                        rogLinkButtonItems[k].Visible = k < iterationIndex;
-                        if (k < iterationIndex)
-                        {
-                            int width = ((i == 0) ? integerValues[k] : scaledDimension);
-                            left -= gap + width;
-                            rogLinkButtonItems[k].SetBounds(left, rowY, width, Theme.S(44));
-                        }
-                    }
-                    return left;
+                    continue;
                 }
+                headerWebsite.Visible = true;
+                headerWebsite.SetBounds(left, rowY, width, Theme.S(44));
+                return left;
             }
+            headerWebsite.Visible = false;
             return right;
         }
         private static int HeaderLinkWidth(RogLinkButton link)

@@ -600,60 +600,6 @@ namespace XGameToolkitApp
                 overviewMemoryCleanup.ShowError(ManualMemoryText.T("无法启动清理 · 可重试", "Cannot start cleanup · retry available", "開始できません · 再試行できます"));
             }
         }
-        private void ShowDonate()
-        {
-            if (donateLoading || base.IsDisposed)
-            {
-                return;
-            }
-            DonateInfo effective = DonateCache.Effective;
-            bool hasImage = DonateCache.HasImage;
-            if (hasImage && !DonateCache.NeedsRefresh(DonateCache.CachedId, effective.Id, true))
-            {
-                OpenDonate(DonateCache.LoadCached(), false);
-                return;
-            }
-            donateLoading = true;
-            RefreshDonateButton();
-            try
-            {
-                FetchDonateImage(delegate(byte[] bytes, DonateInfo info)
-                {
-                    try
-                    {
-                        PostUiStateResult(delegate
-                        {
-                            CompleteDonate(bytes, info);
-                        });
-                    }
-                    catch
-                    {
-                        donateLoading = false;
-                    }
-                });
-            }
-            catch
-            {
-                CompleteDonate(null, null);
-                return;
-            }
-            OpenDonate(hasImage ? DonateCache.LoadCached() : null, true);
-        }
-        private void OpenDonate(Bitmap qr, bool loading)
-        {
-            using (DonateDialog donateDialog = new DonateDialog(qr, loading))
-            {
-                this.donateDialog = donateDialog;
-                try
-                {
-                    donateDialog.ShowDialog(this);
-                }
-                finally
-                {
-                    this.donateDialog = null;
-                }
-            }
-        }
         private void OpenExternal(string url)
         {
             if (string.IsNullOrEmpty(url) || !url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
@@ -1310,12 +1256,6 @@ namespace XGameToolkitApp
         }
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (SelfUpdateGate.IsBusy && e.CloseReason != CloseReason.WindowsShutDown)
-            {
-                e.Cancel = true;
-                UpdateDialog.ActivateCurrent();
-                return;
-            }
             if (!RealExit && e.CloseReason != CloseReason.WindowsShutDown && e.CloseReason != CloseReason.ApplicationExitCall)
             {
                 e.Cancel = true;
@@ -1474,16 +1414,6 @@ namespace XGameToolkitApp
                 CancelAutoHide();
             }
             swAutoHide.SetSilently(Settings.Load("AutoHideOnGame", true));
-        }
-        // 开关只管自动检查和提示 关于页手动检查与更新照常可用
-        private void OnUpdateOffToggle(object s, EventArgs e)
-        {
-            if (!Settings.Save(UpdateChecker.DisabledSetting, swUpdateOff.Checked))
-            {
-                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
-            }
-            swUpdateOff.SetSilently(UpdateChecker.Disabled);
-            RefreshUpdatePresentation();
         }
         private void OnEscHide(object s, KeyEventArgs e)
         {

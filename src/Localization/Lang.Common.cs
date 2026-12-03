@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace XGameToolkitApp
 {
@@ -164,7 +164,6 @@ namespace XGameToolkitApp
             messages.Add("t.taskhelper.14", new string[2] { "无法确定当前用户身份 没有生成任务定义", "Could not determine the current user identity, task definition not generated" });
             messages.Add("t.taskhelper.15", new string[2] { "schtasks 超时未退出", "schtasks timed out without exiting" });
             messages.Add("t.taskhelper.16", new string[2] { " 原因 ", " reason " });
-            messages.Add("t.updatechecker.4", new string[2] { "没有连上更新服务 检查网络后重试", "Could not reach the update service; check the network and retry" });
             messages.Add("t.contactdialog.1", new string[2] { "X Game Toolkit 完全免费", "X Game Toolkit is completely free" });
             messages.Add("t.contactdialog.2", new string[3] { "GPL-3.0 开源", "GPL-3.0 open source", "GPL-3.0 オープンソース" });
             messages.Add("t.panelform.1", new string[2] { "导航项数量 ", "Navigation item count " });

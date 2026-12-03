@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory = $true)][string]$Executable)
+param([Parameter(Mandatory = $true)][string]$Executable)
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSEdition -eq 'Core') {
     & "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -Executable $Executable
@@ -74,12 +74,6 @@ foreach ($identityType in @(
     'QuantumRuntime',
     'QuantumLiveUpdate',
     'GpuInventoryDiscovery',
-    'SelfUpdateManifest',
-    'SelfUpdateDownload',
-    'SelfUpdateInstaller',
-    'SelfUpdateInstallerWindow',
-    'SelfUpdateGate',
-    'UpdateDialog',
     'LegacyMonitoringCleanup',
     'LaptopPerformanceCoordinator',
     'BackgroundLogQueue',
@@ -200,11 +194,6 @@ foreach ($identityMethod in @('BuildOverviewHud', 'BuildCoreWorkspace', 'LayoutS
     if ($null -eq $identityPanel.GetMethod($identityMethod, $identityFlags)) { throw "Required workspace method is missing: $identityMethod" }
 }
 $identityVersion = $identityAssembly.GetType('XGameToolkitApp.App', $true).GetField('Version', $identityFlags).GetRawConstantValue()
-$identityUpdater = $identityAssembly.GetType('XGameToolkitApp.SelfUpdateInstaller', $true)
-foreach ($identityMethod in @('Prepare', 'LaunchHelper', 'CommitSafeExit', 'Abort', 'TryRun', 'AcknowledgeStartup',
-    'RecordLaunch', 'IsUncoordinatedStartupBlocked', 'IsStartupUpdatePending', 'GetStartupManualFailure')) {
-    if ($null -eq $identityUpdater.GetMethod($identityMethod, $identityFlags)) { throw "In-app update lifecycle is incomplete: $identityMethod" }
-}
 if ($identityVersion -ne $identityExpectedVersion) { throw 'Application version does not match the source and binary version.' }
 $identityPower = $identityAssembly.GetType('XGameToolkitApp.PowerPlan', $true)
 foreach ($identityMethod in @('TuneLegacy3110Target', 'Legacy3110ManagedIntact', 'Legacy3110Fingerprint', 'CreateLegacy3110Native', 'SyncLegacy3110DisplayFeel')) {

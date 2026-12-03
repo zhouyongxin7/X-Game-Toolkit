@@ -12,7 +12,7 @@ namespace XGameToolkitApp
         private static readonly HashSet<string> UserFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "XGameToolkit.games.txt", "XGameToolkit.whitelist.txt", "XGameToolkit.targets.txt", "XGameToolkit.autoignore.txt", "XGameToolkit.profiles.dat", "XGameToolkit.renderer-observations.dat", "XGameToolkit.library-ignore.txn", "XGameToolkit.log", "XGameToolkit.log.old", "XGameToolkit.preview.log",
-            "crash.log", "backdrop.img", "donate.png"
+            "crash.log", "backdrop.img"
         };
 
         private static readonly string[] AtomicFiles = new string[7] { "XGameToolkit.games.txt", "XGameToolkit.whitelist.txt", "XGameToolkit.targets.txt", "XGameToolkit.autoignore.txt", "XGameToolkit.profiles.dat", "XGameToolkit.renderer-observations.dat", "XGameToolkit.library-ignore.txn" };
@@ -90,7 +90,6 @@ namespace XGameToolkitApp
             hashSet.Add("LolInstallPath");
             hashSet.Add("LolWeGamePath");
             hashSet.Add("WgWeGamePath");
-            hashSet.Add("DonateImageId");
             hashSet.Add("AutoFrameCoordinationV1");
             hashSet.Add("FrameCoordinationCaptureSessionsV1");
             hashSet.Add("PerfMonitorEnabledV1");

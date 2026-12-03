@@ -244,8 +244,6 @@ namespace XGameToolkitApp
                 BeginInvoke(new MethodInvoker(RebuildUi));
             };
             AddSettingsTile(scroll, "SettingsLanguage", Lang.T("set.lang"), Lang.T("set.lang.n"), "language", tierPicker2).Summary = AutoText("界面与新日志一并切换", "Switch the UI and new log messages together");
-            swUpdateOff = MakeSwitch(UpdateChecker.Disabled, OnUpdateOffToggle);
-            AddSettingsTile(scroll, "SettingsUpdateOff", Lang.T("set.updateoff"), Lang.T("set.updateoff.n"), "update", swUpdateOff).Summary = AutoText("不检查新版本 不显示更新提示", "No version checks and no update prompts");
             BuildAiTuningSettingsCard(scroll);
             // 维护项并入常规页
             PillButton pillButton = new PillButton(Lang.T("workflow.attention.action.logs"));

@@ -14,7 +14,7 @@ namespace XGameToolkitApp
         private bool ReadyForReleaseNotes()
         {
             return releaseNotesAutoRequested && !releaseNotesAutoHandled && !releaseNotesShowing
-                && !IsDisposed && !Disposing && !runtimeShutdownBusy && !SelfUpdateGate.IsBusy && !UpdateDialog.IsOpen && IsHandleCreated && Visible
+                && !IsDisposed && !Disposing && !runtimeShutdownBusy && IsHandleCreated && Visible
                 && WindowState != FormWindowState.Minimized && !shotMode
                 && !introPending && !introActive && !outroActive && !moveSizeLoop;
         }

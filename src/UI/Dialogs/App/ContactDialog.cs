@@ -152,22 +152,8 @@ namespace XGameToolkitApp
             };
             label.Click += value;
             base.Controls.Add(close);
-            int ctorValue = 192;
-            int ctorValue2 = BodyX + ctorValue + 10;
-            int ctorValue3 = 102;
-            AddRow(BodyX, ctorValue3, BodyW, Lang.T("contact.douyin"), "44601770838", CopyAction("44601770838"), Lang.T("contact.copy"));
-            ctorValue3 += 58;
-            AddRow(BodyX, ctorValue3, ctorValue, Lang.T("contact.qq"), "1051472054", CopyAction("1051472054"), Lang.T("contact.copy"));
-            AddRow(ctorValue2, ctorValue3, ctorValue, Lang.T("contact.qq2"), "1101249532", CopyAction("1101249532"), Lang.T("contact.copy"));
-            ctorValue3 += 58;
-            AddRow(BodyX, ctorValue3, ctorValue, Lang.T("contact.qq3"), "383761286", CopyAction("383761286"), Lang.T("contact.copy"));
-            AddRow(ctorValue2, ctorValue3, ctorValue, Lang.T("contact.qq4"), "166255062", CopyAction("166255062"), Lang.T("contact.copy"));
-            ctorValue3 += 58;
-            AddRow(BodyX, ctorValue3, ctorValue, Lang.T("contact.qq5"), "1109874913", CopyAction("1109874913"), Lang.T("contact.copy"));
-            ctorValue3 += 58;
+            int ctorValue3 = 334;
             AddRow(BodyX, ctorValue3, BodyW, Lang.T("site.entry"), "github.com/zhouyongxin7/XGame", OpenAction("https://github.com/zhouyongxin7/XGame"), Lang.T("contact.open"));
-            ctorValue3 += 70;
-            BuildUpdateArea(BodyX, ctorValue3, BodyW);
             Label label2 = new Label();
             label2.Text = Lang.T("contact.free.n");
             label2.ForeColor = Theme.Dim;
@@ -183,22 +169,6 @@ namespace XGameToolkitApp
                 Finish();
             };
             base.Controls.Add(pillButton);
-        }
-
-        private Action<ChannelRow> CopyAction(string value)
-        {
-            return delegate(ChannelRow row)
-            {
-                try
-                {
-                    Clipboard.SetText(value);
-                    row.SetHint(Lang.T("contact.copied"), true);
-                }
-                catch
-                {
-                    row.SetHint(Lang.T("contact.copyfail"), true);
-                }
-            };
         }
 
         private Action<ChannelRow> OpenAction(string url)
@@ -223,35 +193,6 @@ namespace XGameToolkitApp
             channelRow.Bg = Theme.Bg;
             channelRow.SetBounds(Theme.S(x), Theme.S(y), Theme.S(w), Theme.S(52));
             base.Controls.Add(channelRow);
-        }
-
-        private void BuildUpdateArea(int x, int y, int w)
-        {
-            Label label = new Label();
-            label.Text = Lang.T("contact.update") + " " + App.VersionTag;
-            label.ForeColor = Theme.Fg;
-            label.BackColor = Theme.Bg;
-            label.Font = Theme.UI(9.5f, true);
-            label.UseCompatibleTextRendering = false;
-            label.SetBounds(Theme.S(x + 2), Theme.S(y + 8), Theme.S(180), Theme.S(22));
-            base.Controls.Add(label);
-            PillButton pillButton = new PillButton(Lang.T("site.download"));
-            pillButton.Name = "contactWebsiteDownload";
-            pillButton.Bg = Theme.Bg;
-            pillButton.SetBounds(Theme.S(x + w - 154), Theme.S(y + 2), Theme.S(154), Theme.S(32));
-            pillButton.Click += delegate
-            {
-                try
-                {
-                    using (Process.Start(App.ChangelogUrl))
-                    {
-                    }
-                }
-                catch
-                {
-                }
-            };
-            base.Controls.Add(pillButton);
         }
 
         protected override void OnShown(EventArgs e)

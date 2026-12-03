@@ -8,17 +8,6 @@ namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
-        private void RefreshAboutUpdate()
-        {
-            if (lblAboutUpdate != null && !lblAboutUpdate.IsDisposed)
-            {
-                bool disabled = UpdateChecker.Disabled;
-                bool updateAvailable = !disabled && latestUpdate != null && UpdateChecker.IsNewer(latestUpdate.Latest, App.Version);
-                lblAboutUpdate.Text = disabled ? PerformancePolicy.Text("更新检查已关闭", "Update checks are off")
-                    : updateAvailable ? Lang.F("site.about.found", latestUpdate.Latest) : ((latestUpdate != null) ? Lang.T("site.about.latest") : Lang.T("site.about.wait"));
-                lblAboutUpdate.ForeColor = (updateAvailable ? Theme.Green : Theme.Faint);
-            }
-        }
         internal void RefreshAboutIcon()
         {
             if (aboutIcon == null || aboutIcon.IsDisposed)
@@ -813,32 +802,6 @@ namespace XGameToolkitApp
                 xgametoolkitCore.AccessibleDescription = gameMode.StatusText;
             }
         }
-        private void RefreshUpdatePresentation()
-        {
-            bool visibleValue = !UpdateChecker.Disabled && latestUpdate != null && UpdateChecker.IsNewer(latestUpdate.Latest, App.Version);
-            if (btnUpdateHint != null && !btnUpdateHint.IsDisposed)
-            {
-                btnUpdateHint.Text = (visibleValue ? Lang.F("site.update.available", latestUpdate.Latest) : "");
-                btnUpdateHint.AccessibleName = btnUpdateHint.Text;
-                btnUpdateHint.Visible = visibleValue;
-            }
-            if (updateBadge != null && !updateBadge.IsDisposed)
-            {
-                updateBadge.Visible = visibleValue;
-            }
-            RefreshAboutUpdate();
-        }
-        private void RefreshDonateButton()
-        {
-            if (btnDonate != null && !btnDonate.IsDisposed)
-            {
-                btnDonate.Text = Lang.T(donateLoading ? "donate.loading" : "donate.entry");
-                btnDonate.AccessibleName = btnDonate.Text;
-                btnDonate.Enabled = !donateLoading;
-                btnDonate.Cursor = (donateLoading ? Cursors.WaitCursor : Cursors.Hand);
-                btnDonate.Invalidate();
-            }
-        }
         private void RefreshBoostPresentation()
         {
             if (lblOverviewBoost != null)
@@ -1157,10 +1120,6 @@ namespace XGameToolkitApp
                 if (swAutoHide != null)
                 {
                     swAutoHide.SetSilently(Settings.Load("AutoHideOnGame", true));
-                }
-                if (swUpdateOff != null)
-                {
-                    swUpdateOff.SetSilently(UpdateChecker.Disabled);
                 }
                 if (swLogWrites != null)
                 {

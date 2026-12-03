@@ -344,7 +344,6 @@ namespace XGameToolkitApp
         }
         private void BeginOutro()
         {
-            if (SelfUpdateGate.IsBusy) { UpdateDialog.ActivateCurrent(); return; }
             StopPageReveal();
             if (outroActive)
             {

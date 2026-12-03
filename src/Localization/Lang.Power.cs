@@ -36,7 +36,6 @@ namespace XGameToolkitApp
             messages.Add("log.laptopperf.5", new string[2] { "厂商性能档已被外部改动 不切回 只清账", "Vendor performance mode was changed externally; not switched back, record cleared" });
             messages.Add("log.laptopperf.6", new string[2] { "厂商性能档已切回", "Vendor performance mode switched back" });
             messages.Add("log.laptopperf.7", new string[2] { "检测到上次未切回的厂商性能档 已切回", "Detected a vendor performance mode left from last time; switched back" });
-            messages.Add("bal.update", new string[2] { "发现新版本 {0}，请打开设置中的关于页面查看", "New version {0} available; see Settings > About" });
             messages.Add("bal.noelev", new string[2] { "当前非管理员运行，压制类功能不会生效", "Not running as administrator; suppression features will not take effect" });
             messages.Add("log.poweroverlay.6", new string[2] { "电源滑块已还原", "Power slider restored" });
             messages.Add("log.poweroverlay.7", new string[2] { "检测到上次未还原的电源滑块设置 已恢复", "Detected a power slider setting left unrestored from last time, now recovered" });

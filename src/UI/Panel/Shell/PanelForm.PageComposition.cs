@@ -49,21 +49,20 @@ namespace XGameToolkitApp
             label2.Name = "aboutIdentityNode";
             label2.TextAlign = ContentAlignment.MiddleRight;
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            string[] textEntries = new string[4] { "about.author", "about.douyin", "about.repo", "about.lic" };
-            string[] textEntries2 = new string[4]
+            string[] textEntries = new string[3] { "about.author", "about.repo", "about.lic" };
+            string[] textEntries2 = new string[3]
             {
-                "Zhou Yongxin zhouyongxin777@gmail.com",
-                "44601770838",
-                App.RepoUrl.Replace("https://", ""),
+                PerformancePolicy.Text("永鑫 zhouyongxin777@gmail.com", "Zhou Yongxin zhouyongxin777@gmail.com"),
+                "github.com/zhouyongxin7/XGame",
                 Lang.T("about.lic.value")
             };
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 3; i++)
             {
                 int aboutPageValue6 = 47 + i * 44;
-                Label label3 = AddAboutRow(roundPanel, i, Lang.T(textEntries[i]).ToUpperInvariant(), textEntries2[i], aboutPageValue6, aboutPageValue3, i == 2 || i == 3);
-                if (i == 2 || i == 3)
+                Label label3 = AddAboutRow(roundPanel, i, Lang.T(textEntries[i]).ToUpperInvariant(), textEntries2[i], aboutPageValue6, aboutPageValue3, i == 1 || i == 2);
+                if (i == 1 || i == 2)
                 {
-                    string targetUrl = ((i == 2) ? App.RepoUrl : App.RepoUrl + "/blob/dev/LICENSE");
+                    string targetUrl = ((i == 1) ? "https://github.com/zhouyongxin7/XGame" : "https://github.com/zhouyongxin7/XGame/blob/main/LICENSE");
                     label3.Cursor = Cursors.Hand;
                     label3.Click += delegate
                     {
@@ -122,33 +121,17 @@ namespace XGameToolkitApp
             roundPanel4.Controls.Add(statusDot2);
             CardLabel(roundPanel4, Lang.T("v20.about.privacy"), 44, 8, remainingAboutPageValue4 - 116, 19, 7f, true, Theme.Faint).Name = "aboutPrivacyHeading";
             CardLabel(roundPanel4, Lang.T("v20.about.privacy.value"), 44, 27, remainingAboutPageValue4 - 116, 25, 9.4f, true, Theme.Fg).Name = "aboutPrivacyValue";
-            lblAboutUpdate = CardLabel(roundPanel2, "", 20, aboutPageValue5 - 76, remainingAboutPageValue4 - 40, 18, 7.7f, false, Theme.Faint);
-            lblAboutUpdate.Name = "aboutUpdateStatus";
-            lblAboutUpdate.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            int ratio = (remainingAboutPageValue4 - 52) / 2;
             PillButton pillButton = new PillButton(Lang.T("notes.open"), BtnKind.Primary);
             pillButton.Name = "aboutReleaseNotes";
             pillButton.Bg = Theme.Card;
             PillButton pillButton2 = pillButton;
-            pillButton2.SetBounds(Theme.S(20), Theme.S(aboutPageValue5 - 50), Theme.S(ratio), Theme.S(36));
-            pillButton2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            pillButton2.SetBounds(Theme.S(20), Theme.S(aboutPageValue5 - 50), Theme.S(remainingAboutPageValue4 - 40), Theme.S(36));
+            pillButton2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pillButton2.Click += delegate
             {
                 ShowReleaseNotes();
             };
             roundPanel2.Controls.Add(pillButton2);
-            PillButton pillButton3 = new PillButton(PerformancePolicy.Text("检查与更新", "Check for updates"));
-            pillButton3.Name = "aboutWebsiteDownload";
-            pillButton3.Bg = Theme.Card;
-            PillButton pillButton4 = pillButton3;
-            pillButton4.SetBounds(Theme.S(32 + ratio), Theme.S(aboutPageValue5 - 50), Theme.S(ratio), Theme.S(36));
-            pillButton4.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            pillButton4.Click += delegate
-            {
-                OpenSoftwareUpdate();
-            };
-            roundPanel2.Controls.Add(pillButton4);
-            RefreshAboutUpdate();
             pageAbout.SizeChanged += delegate
             {
                 aboutViewport = Size.Empty;
@@ -574,7 +557,7 @@ namespace XGameToolkitApp
             {
                 BeginOutro();
             };
-            topBar.Controls.AddRange(new Control[8] { workspaceBrand2, lblSub, headerWebsite, btnDonate, themeSwitch, modeButton, captionButton, captionButton4 });
+            topBar.Controls.AddRange(new Control[7] { workspaceBrand2, lblSub, headerWebsite, themeSwitch, modeButton, captionButton, captionButton4 });
             pages = new DBPanel[(int)PageId.Count];
             pages[0] = (pageOverview = MakePage());
             pages[1] = (pageLibrary = MakePage());
@@ -685,23 +668,6 @@ namespace XGameToolkitApp
             {
                 OpenExternal("https://github.com/zhouyongxin7/XGame");
             };
-            RogLinkButton donate = (btnDonate = new RogLinkButton(Lang.T("donate.entry"), "", "heart")
-            {
-                Name = "WorkspaceDonate",
-                External = false
-            });
-            donate.Click += delegate
-            {
-                ShowDonate();
-            };
-            donate.TextChanged += delegate
-            {
-                if (donate.Parent != null)
-                {
-                    LayoutWorkspaceHeader(donate.Parent);
-                }
-            };
-            RefreshDonateButton();
         }
         private void BuildNavigation()
         {
