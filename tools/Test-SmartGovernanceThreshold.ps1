@@ -41,7 +41,7 @@ $generated=Join-Path $output 'AdaptiveFixture.cs'
 $compiled=@($manifest.Frozen|Where-Object{$_ -ne $modePath -and $_ -ne $fixturePath})+@($generated)
 $exe=Join-Path $output 'SmartGovernanceThresholdChecks.exe'
 $compiler=Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-& $compiler /nologo /target:exe /optimize+ /platform:x64 /codepage:65001 /main:XGameApp.SmartGovernanceThresholdChecks ('/out:'+$exe) /reference:System.dll /reference:System.Core.dll $compiled *> (Join-Path $output 'compile.log')
+& $compiler /nologo /target:exe /optimize+ /platform:x64 /codepage:65001 /main:XGameToolkitApp.SmartGovernanceThresholdChecks ('/out:'+$exe) /reference:System.dll /reference:System.Core.dll $compiled *> (Join-Path $output 'compile.log')
 if($LASTEXITCODE -ne 0){Get-Content -LiteralPath (Join-Path $output 'compile.log');throw 'Threshold checks compile failed'}
 $start=New-Object Diagnostics.ProcessStartInfo
 $start.FileName=$exe;$start.UseShellExecute=$false;$start.CreateNoWindow=$true;$start.WindowStyle='Hidden'

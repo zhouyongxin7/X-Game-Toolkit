@@ -40,11 +40,11 @@ function Run-Variant([string]$label,[string]$path,[bool]$expectFailure,[string]$
   $constants+=$match.Value
  }
  $methods=@($signatures | ForEach-Object {Extract-Method $sourceText $_})
- $generated="using System;`nusing System.Collections.Generic;`nusing System.Threading;`nnamespace XGameApp { internal sealed partial class TamerLoopFixture {`n"+($constants -join "`n")+"`n"+($methods -join "`n")+"`n}}"
+ $generated="using System;`nusing System.Collections.Generic;`nusing System.Threading;`nnamespace XGameToolkitApp { internal sealed partial class TamerLoopFixture {`n"+($constants -join "`n")+"`n"+($methods -join "`n")+"`n}}"
  $generatedFile=Join-Path $output ($label+'-ProductionMethods.cs')
  [IO.File]::WriteAllText($generatedFile,$generated,$encoding)
  $exe=Join-Path $output ($label+'-TamerRetryChecks.exe')
- & $compiler -nologo -optimize+ -target:exe -platform:x64 -codepage:65001 -main:XGameApp.TamerRetryChecks ('-out:'+$exe) -reference:System.dll -reference:System.Core.dll $generatedFile (Join-Path $output 'TamerRetryChecks.cs') *> (Join-Path $output ($label+'-compile.log'))
+ & $compiler -nologo -optimize+ -target:exe -platform:x64 -codepage:65001 -main:XGameToolkitApp.TamerRetryChecks ('-out:'+$exe) -reference:System.dll -reference:System.Core.dll $generatedFile (Join-Path $output 'TamerRetryChecks.cs') *> (Join-Path $output ($label+'-compile.log'))
  if($LASTEXITCODE -ne 0){Get-Content -LiteralPath (Join-Path $output ($label+'-compile.log'));throw 'Compile failed'}
  $start=New-Object Diagnostics.ProcessStartInfo
  $start.FileName=$exe;$start.WorkingDirectory=$output;$start.UseShellExecute=$false;$start.CreateNoWindow=$true;$start.WindowStyle='Hidden'

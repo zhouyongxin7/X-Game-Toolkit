@@ -15,7 +15,7 @@ $test=Join-Path $output 'ConsumerRecoveryChecks.cs';Copy-Item -LiteralPath (Join
 $sources=@($manifest|ForEach-Object{'"'+$_.Frozen+'"'})+@('"'+$test+'"')
 $rsp=Join-Path $output 'sources.rsp';[IO.File]::WriteAllLines($rsp,[string[]]$sources)
 $exe=Join-Path $output 'ConsumerRecoveryChecks.exe'
-& (Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe') -nologo -target:exe -unsafe+ -optimize+ -warn:0 -codepage:65001 -define:XGAME_SELFTEST -main:XGameApp.ConsumerRecoveryChecks ('-out:'+$exe) -reference:System.dll -reference:System.Core.dll -reference:System.Drawing.dll -reference:System.Windows.Forms.dll -reference:System.Management.dll -reference:System.Xml.dll -reference:System.Security.dll ('@'+$rsp) *> (Join-Path $output 'compile.txt')
+& (Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe') -nologo -target:exe -unsafe+ -optimize+ -warn:0 -codepage:65001 -define:XGAMETOOLKIT_SELFTEST -main:XGameToolkitApp.ConsumerRecoveryChecks ('-out:'+$exe) -reference:System.dll -reference:System.Core.dll -reference:System.Drawing.dll -reference:System.Windows.Forms.dll -reference:System.Management.dll -reference:System.Xml.dll -reference:System.Security.dll ('@'+$rsp) *> (Join-Path $output 'compile.txt')
 if($LASTEXITCODE -ne 0){Get-Content -LiteralPath (Join-Path $output 'compile.txt');throw 'Compile failed'}
 $start=New-Object Diagnostics.ProcessStartInfo
 $start.FileName=$exe;$start.WorkingDirectory=$output;$start.UseShellExecute=$false;$start.CreateNoWindow=$true;$start.WindowStyle='Hidden';$start.RedirectStandardOutput=$true;$start.RedirectStandardError=$true

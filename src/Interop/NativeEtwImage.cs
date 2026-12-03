@@ -1,5 +1,5 @@
-// 由 tools/Build-Native.ps1 根据 src/Native/XGameEtw.cpp 生成 不要手改
-#if !XGAME_EMBEDDED_NATIVE
+// 由 tools/Build-Native.ps1 根据 src/Native/XGameToolkitEtw.cpp 生成 不要手改
+#if !XGAMETOOLKIT_EMBEDDED_NATIVE
 namespace XGameToolkitApp
 {
     internal static class NativeEtwImage

@@ -28,7 +28,7 @@ $identityAssembly.ManifestModule.GetPEKind([ref]$identityPeKind, [ref]$identityM
 if (($identityPeKind -band [Reflection.PortableExecutableKinds]::ILOnly) -eq 0) {
     if ($identityMachine -ne [Reflection.ImageFileMachine]::AMD64) { throw 'The linked executable must be x64.' }
     foreach ($identityType in @('NativeEtwImage', 'NativeCpuImage', 'NativeImageFile')) {
-        if ($null -ne $identityAssembly.GetType('XGameApp.' + $identityType)) { throw "The linked executable still carries the extracted native image: $identityType" }
+        if ($null -ne $identityAssembly.GetType('XGameToolkitApp.' + $identityType)) { throw "The linked executable still carries the extracted native image: $identityType" }
     }
 }
 foreach ($identityType in @(
@@ -93,7 +93,7 @@ foreach ($identityType in @(
     'ModeLockGameIdentity',
     'AutoAddCoordinator',
     'RendererProbeCoordinator')) {
-    if ($null -eq $identityAssembly.GetType('XGameApp.' + $identityType)) { throw "Required implementation is missing: $identityType" }
+    if ($null -eq $identityAssembly.GetType('XGameToolkitApp.' + $identityType)) { throw "Required implementation is missing: $identityType" }
 }
 foreach ($identityType in @(
     'SecurityCompatibilityPresentation',
@@ -112,7 +112,7 @@ foreach ($identityType in @(
     'WeGameShellService',
     'MonitoringFrameWindow',
     'MonitoringFrameStatistics',
-    'XGameNativeMonitor',
+    'XGameToolkitNativeMonitor',
     'NativeMonitoringAvailability',
     'NativeMonitoringPackage',
     'NativeMonitoringChannel',
@@ -170,22 +170,22 @@ foreach ($identityType in @(
     'NativeGuard',
     'NativeGuardImage',
     'NativeGuardProtocol')) {
-    if ($null -ne $identityAssembly.GetType('XGameApp.' + $identityType)) { throw "Retired implementation is present: $identityType" }
+    if ($null -ne $identityAssembly.GetType('XGameToolkitApp.' + $identityType)) { throw "Retired implementation is present: $identityType" }
 }
 foreach ($identityResource in $identityAssembly.GetManifestResourceNames()) {
-    if ($identityResource -like 'XGame.Native.*') { throw ('Retired native monitoring payload is embedded: ' + $identityResource) }
+    if ($identityResource -like 'XGameToolkit.Native.*') { throw ('Retired native monitoring payload is embedded: ' + $identityResource) }
     if ($identityResource -match 'PresentMon|PawnIO') { throw ('Retired collector or driver payload is embedded: ' + $identityResource) }
 }
 foreach ($identityType in $identityAssembly.GetTypes()) {
-    if ($identityType.Namespace -eq 'XGameApp' -and $identityType.Name -match '^(Monitoring|PerformanceMonitoring|Rtss|GameRunReport|GameReport)') {
+    if ($identityType.Namespace -eq 'XGameToolkitApp' -and $identityType.Name -match '^(Monitoring|PerformanceMonitoring|Rtss|GameRunReport|GameReport)') {
         throw ('Retired monitoring/report type is compiled: ' + $identityType.FullName)
     }
 }
-$identityPanel = $identityAssembly.GetType('XGameApp.PanelForm', $true)
-if ($null -ne $identityAssembly.GetType('XGameApp.PageId', $true).GetField('Monitoring', $identityFlags)) { throw 'Retired monitoring page is present.' }
+$identityPanel = $identityAssembly.GetType('XGameToolkitApp.PanelForm', $true)
+if ($null -ne $identityAssembly.GetType('XGameToolkitApp.PageId', $true).GetField('Monitoring', $identityFlags)) { throw 'Retired monitoring page is present.' }
 if ($null -ne $identityPanel.GetMethod('BuildGamePerformancePage', $identityFlags)) { throw 'Retired game-performance workspace is present.' }
-if ($null -eq $identityAssembly.GetManifestResourceStream('XGame.LegacyCleanup.RtssUninstall.ps1')) { throw 'Ownership-checked legacy cleanup is missing.' }
-$identityInputQueue = $identityAssembly.GetType('XGameApp.InputMythTweak', $true)
+if ($null -eq $identityAssembly.GetManifestResourceStream('XGameToolkit.LegacyCleanup.RtssUninstall.ps1')) { throw 'Ownership-checked legacy cleanup is missing.' }
+$identityInputQueue = $identityAssembly.GetType('XGameToolkitApp.InputMythTweak', $true)
 foreach ($identityMethod in @('Repair', 'NeedsRepair', 'Describe', 'MouseQueueSize', 'KeyboardQueueSize', 'IsTampered')) {
     if ($null -ne $identityInputQueue.GetMethod($identityMethod, $identityFlags)) { throw "Retired input queue correction is present: $identityMethod" }
 }
@@ -199,29 +199,29 @@ foreach ($identityMethod in @('BuildOverviewHud', 'BuildCoreWorkspace', 'LayoutS
     'StartManualMemoryCleanup', 'BuildLaboratoryOptions')) {
     if ($null -eq $identityPanel.GetMethod($identityMethod, $identityFlags)) { throw "Required workspace method is missing: $identityMethod" }
 }
-$identityVersion = $identityAssembly.GetType('XGameApp.App', $true).GetField('Version', $identityFlags).GetRawConstantValue()
-$identityUpdater = $identityAssembly.GetType('XGameApp.SelfUpdateInstaller', $true)
+$identityVersion = $identityAssembly.GetType('XGameToolkitApp.App', $true).GetField('Version', $identityFlags).GetRawConstantValue()
+$identityUpdater = $identityAssembly.GetType('XGameToolkitApp.SelfUpdateInstaller', $true)
 foreach ($identityMethod in @('Prepare', 'LaunchHelper', 'CommitSafeExit', 'Abort', 'TryRun', 'AcknowledgeStartup',
     'RecordLaunch', 'IsUncoordinatedStartupBlocked', 'IsStartupUpdatePending', 'GetStartupManualFailure')) {
     if ($null -eq $identityUpdater.GetMethod($identityMethod, $identityFlags)) { throw "In-app update lifecycle is incomplete: $identityMethod" }
 }
 if ($identityVersion -ne $identityExpectedVersion) { throw 'Application version does not match the source and binary version.' }
-$identityPower = $identityAssembly.GetType('XGameApp.PowerPlan', $true)
+$identityPower = $identityAssembly.GetType('XGameToolkitApp.PowerPlan', $true)
 foreach ($identityMethod in @('TuneLegacy3110Target', 'Legacy3110ManagedIntact', 'Legacy3110Fingerprint', 'CreateLegacy3110Native', 'SyncLegacy3110DisplayFeel')) {
     if ($null -eq $identityPower.GetMethod($identityMethod, $identityFlags)) { throw "3.1.1.0 managed power comparison implementation is missing: $identityMethod" }
 }
-if ($null -eq $identityAssembly.GetType('XGameApp.PowerPlanProfile')) { throw '3.1.1.0 managed power architecture policy is missing.' }
+if ($null -eq $identityAssembly.GetType('XGameToolkitApp.PowerPlanProfile')) { throw '3.1.1.0 managed power architecture policy is missing.' }
 $identityLegacySource = $identityPower.GetField('Legacy3110Source', $identityFlags)
 if ($null -eq $identityLegacySource -or $identityLegacySource.GetRawConstantValue() -ne 'legacy-3.1.1.0') {
     throw 'Managed power comparison source identity does not match 3.1.1.0.'
 }
 foreach ($identityType in @('ManagedPowerPreset', 'ManagedPowerPresetSelection', 'ManagedPowerHardwareFacts', 'IManagedPowerPresetPlans')) {
-    if ($null -eq $identityAssembly.GetType('XGameApp.' + $identityType)) { throw "Managed power implementation is missing: $identityType" }
+    if ($null -eq $identityAssembly.GetType('XGameToolkitApp.' + $identityType)) { throw "Managed power implementation is missing: $identityType" }
 }
 $identityPowerAssets = @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $PSScriptRoot -Parent) 'src/Assets/PowerPlans') -File -Filter '*.pow')
 if ($identityPowerAssets.Count -ne 7) { throw 'Expected exactly seven embedded power-plan assets.' }
 foreach ($identityPowerAsset in $identityPowerAssets) {
-    $identityPowerResource = $identityAssembly.GetManifestResourceStream('XGame.PowerPlans.' + $identityPowerAsset.Name)
+    $identityPowerResource = $identityAssembly.GetManifestResourceStream('XGameToolkit.PowerPlans.' + $identityPowerAsset.Name)
     if ($null -eq $identityPowerResource) { throw ('Missing original power-plan resource: ' + $identityPowerAsset.Name) }
     $identityResourceHash = [Security.Cryptography.SHA256]::Create()
     try { $identityEmbeddedHash = [BitConverter]::ToString($identityResourceHash.ComputeHash($identityPowerResource)).Replace('-', '') }

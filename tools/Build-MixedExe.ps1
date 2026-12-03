@@ -1,13 +1,13 @@
 # 把托管代码和原生组件链成一个 x64 exe 原生代码直接在 exe 里 不写出 DLL
 #   csc 编成 netmodule  从内嵌镜像取出 Zig 编好的目标文件  rc 生成图标 清单和版本资源  link.exe 链接
 # 需要 MSVC 的 link.exe lib.exe 和 Windows SDK 的 rc.exe kernel32.lib 按下面的顺序找
-#   XGAME_MSVC_ENV 指向的环境脚本  vswhere 找到的 vcvars64.bat  已经在 PATH 里的 MSVC 工具
+#   XGAMETOOLKIT_MSVC_ENV 指向的环境脚本  vswhere 找到的 vcvars64.bat  已经在 PATH 里的 MSVC 工具
 # 只允许导入 KERNEL32.dll 和 mscoree.dll 不依赖 VC 运行库
 param(
     [Parameter(Mandatory = $true)][string]$Output,
     [Parameter(Mandatory = $true)][string]$Manifest,
     [ValidateSet('winexe', 'exe')][string]$Kind = 'winexe',
-    [string]$Entry = 'XGameApp.Program.Main',
+    [string]$Entry = 'XGameToolkitApp.Program.Main',
     [string]$Icon = '',
     [string[]]$Define = @(),
     [string[]]$ExtraSources = @(),
@@ -15,7 +15,7 @@ param(
     [switch]$ProductResources
 )
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'Common\XGameSources.ps1')
+. (Join-Path $PSScriptRoot 'Common\XGameToolkitSources.ps1')
 $root = Split-Path -Parent $PSScriptRoot
 $Output = [IO.Path]::GetFullPath($Output)
 # 测试用冻结或变异的源码副本 默认就是工作区
@@ -84,7 +84,7 @@ function Find-Linker {
 }
 
 function Use-Msvc {
-    $script = $env:XGAME_MSVC_ENV
+    $script = $env:XGAMETOOLKIT_MSVC_ENV
     if (-not $script) {
         $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
         if (Test-Path -LiteralPath $vswhere) {
@@ -97,7 +97,7 @@ function Use-Msvc {
         Import-Environment $script
     }
     $linker = Find-Linker
-    if (-not $linker) { throw 'MSVC x64 link.exe was not found. Install Visual Studio Build Tools (MSVC x64 tools and a Windows SDK) or set XGAME_MSVC_ENV to an environment script.' }
+    if (-not $linker) { throw 'MSVC x64 link.exe was not found. Install Visual Studio Build Tools (MSVC x64 tools and a Windows SDK) or set XGAMETOOLKIT_MSVC_ENV to an environment script.' }
     $bin = Split-Path -Parent $linker
     $lib = Join-Path $bin 'lib.exe'
     if (-not (Test-Path -LiteralPath $lib)) { throw ('lib.exe is missing next to ' + $linker) }
@@ -121,7 +121,7 @@ function Get-Constant([string]$text, [string]$name, [string]$image) {
 
 # 每个原生组件一份生成文件 源码改了没重新生成就拒绝链接
 function Write-NativeObject([string]$image, [string]$sourceName, [string]$path) {
-    $imageText = [IO.File]::ReadAllText((Resolve-XGameSource -Root (Join-Path $sourceRoot 'src') -Name $image))
+    $imageText = [IO.File]::ReadAllText((Resolve-XGameToolkitSource -Root (Join-Path $sourceRoot 'src') -Name $image))
     # 检出时 Git 可能改写行尾 两种行尾的哈希都认 源码内容本身变了才算过期
     $sourceText = [IO.File]::ReadAllText((Join-Path $sourceRoot ('src\Native\' + $sourceName)))
     $sourceLf = $sourceText.Replace("`r`n", "`n")
@@ -236,8 +236,8 @@ try {
     $tools = Use-Msvc
     $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
     if (-not (Test-Path -LiteralPath $csc)) { throw 'csc.exe not found - install .NET Framework 4.x' }
-    $module = Join-Path $work 'XGame.netmodule'
-    $defines = @('XGAME_EMBEDDED_NATIVE') + $Define
+    $module = Join-Path $work 'XGameToolkit.netmodule'
+    $defines = @('XGAMETOOLKIT_EMBEDDED_NATIVE') + $Define
     # 诊断用：先确认 csc 本身能启动、能输出；如果连 csc /? 都静默失败，就是 Runner 环境问题，不是源码问题
     $smokeText = Invoke-Tool $csc @('/?') 'csc-smoke'
     Write-Host ('csc smoke OK: ' + (($smokeText -split "`n") | Select-Object -First 1))
@@ -250,8 +250,8 @@ try {
     $null = Invoke-Tool $csc $cscArguments 'csc'
 
     $objects = @()
-    foreach ($component in @(@{ Image = 'NativeEtwImage.cs'; Source = 'XGameEtw.cpp'; Object = 'XGameEtw.obj' },
-        @{ Image = 'NativeCpuImage.cs'; Source = 'XGameCpu.cpp'; Object = 'XGameCpu.obj' })) {
+    foreach ($component in @(@{ Image = 'NativeEtwImage.cs'; Source = 'XGameToolkitEtw.cpp'; Object = 'XGameToolkitEtw.obj' },
+        @{ Image = 'NativeCpuImage.cs'; Source = 'XGameToolkitCpu.cpp'; Object = 'XGameToolkitCpu.obj' })) {
         $object = Join-Path $work $component.Object
         Write-NativeObject $component.Image $component.Source $object
         $objects += $object
@@ -260,9 +260,9 @@ try {
     [IO.File]::WriteAllText($def, "LIBRARY mscoree.dll`r`nEXPORTS`r`n    _CorExeMain`r`n", $ascii)
     $mscoree = Join-Path $work 'mscoree.lib'
     $null = Invoke-Tool $tools.Lib @('/nologo', ('/def:' + $def), '/machine:x64', ('/out:' + $mscoree)) 'lib'
-    $rcFile = Join-Path $work 'XGame.rc'
+    $rcFile = Join-Path $work 'XGameToolkit.rc'
     Write-Resources $rcFile ([IO.Path]::GetFullPath($Manifest))
-    $res = Join-Path $work 'XGame.res'
+    $res = Join-Path $work 'XGameToolkit.res'
     $null = Invoke-Tool $tools.Rc @('/nologo', ('/fo' + $res), $rcFile) 'rc'
 
     $subsystem = if ($Kind -eq 'winexe') { 'WINDOWS' } else { 'CONSOLE' }
@@ -274,9 +274,9 @@ try {
     $linkLines.Add('kernel32.lib')
     if ($ProductResources) {
         # csc 的 -resource 放进 netmodule 后会被 link.exe 丢掉 托管资源改由链接器嵌入
-        $linkLines.Add('/ASSEMBLYRESOURCE:"' + (Join-Path $sourceRoot 'tools\Uninstall-Rtss.ps1') + '",XGame.LegacyCleanup.RtssUninstall.ps1')
+        $linkLines.Add('/ASSEMBLYRESOURCE:"' + (Join-Path $sourceRoot 'tools\Uninstall-Rtss.ps1') + '",XGameToolkit.LegacyCleanup.RtssUninstall.ps1')
         foreach ($plan in @(Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'src\Assets\PowerPlans') -Filter '*.pow' | Sort-Object Name)) {
-            $linkLines.Add('/ASSEMBLYRESOURCE:"' + $plan.FullName + '",XGame.PowerPlans.' + $plan.Name)
+            $linkLines.Add('/ASSEMBLYRESOURCE:"' + $plan.FullName + '",XGameToolkit.PowerPlans.' + $plan.Name)
         }
     }
     $linkResponse = Join-Path $work 'link.rsp'
@@ -289,7 +289,7 @@ try {
     $imports = @(Get-Imports $image)
     foreach ($name in $imports) { if ($name -ne 'KERNEL32.dll' -and $name -ne 'mscoree.dll') { throw ('Unexpected import in the linked exe: ' + $name) } }
     $exports = @(Get-Exports $image)
-    foreach ($name in @('PvEtwAbi', 'PvEtwLayout', 'PvEtwCreate', 'PvEtwCallback', 'PvEtwDestroy', 'XGameCpuAbi', 'XGameCpuidEx')) {
+    foreach ($name in @('PvEtwAbi', 'PvEtwLayout', 'PvEtwCreate', 'PvEtwCallback', 'PvEtwDestroy', 'XGameToolkitCpuAbi', 'XGameToolkitCpuidEx')) {
         if ($exports -notcontains $name) { throw ('Native export missing from the linked exe: ' + $name) }
     }
     'linked ' + $Output + ' imports=' + ($imports -join ',') + ' native_exports=' + $exports.Count

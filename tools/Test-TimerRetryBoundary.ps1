@@ -18,9 +18,9 @@ $timerRetryManifest | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $time
 $timerRetrySources = @($timerRetryManifest | Where-Object { $_.Frozen.EndsWith('.cs') } | ForEach-Object { '"' + $_.Frozen + '"' })
 $timerRetryRsp = Join-Path $timerRetryOutput 'sources.rsp'
 [IO.File]::WriteAllLines($timerRetryRsp, [string[]]$timerRetrySources, [Text.UTF8Encoding]::new($true))
-$timerRetryExe = Join-Path $timerRetryOutput 'XGame.timer-retry-boundary-check.exe'
+$timerRetryExe = Join-Path $timerRetryOutput 'XGameToolkit.timer-retry-boundary-check.exe'
 $timerRetryCompiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-& $timerRetryCompiler -nologo -unsafe+ -target:exe -platform:x64 -optimize+ -codepage:65001 -warn:0 -define:XGAME_SELFTEST -main:XGameApp.TimerRetryBoundaryChecks ('-out:'+$timerRetryExe) -reference:System.dll -reference:System.Core.dll -reference:System.Drawing.dll -reference:System.Windows.Forms.dll -reference:System.Management.dll -reference:System.Xml.dll -reference:System.Security.dll ('@'+$timerRetryRsp) *> (Join-Path $timerRetryOutput 'compile.log')
+& $timerRetryCompiler -nologo -unsafe+ -target:exe -platform:x64 -optimize+ -codepage:65001 -warn:0 -define:XGAMETOOLKIT_SELFTEST -main:XGameToolkitApp.TimerRetryBoundaryChecks ('-out:'+$timerRetryExe) -reference:System.dll -reference:System.Core.dll -reference:System.Drawing.dll -reference:System.Windows.Forms.dll -reference:System.Management.dll -reference:System.Xml.dll -reference:System.Security.dll ('@'+$timerRetryRsp) *> (Join-Path $timerRetryOutput 'compile.log')
 if ($LASTEXITCODE -ne 0) { Get-Content -LiteralPath (Join-Path $timerRetryOutput 'compile.log'); throw 'Timer retry fixture compilation failed.' }
 $timerRetryStart = [Diagnostics.ProcessStartInfo]::new()
 $timerRetryStart.FileName=$timerRetryExe; $timerRetryStart.WorkingDirectory=$timerRetryOutput

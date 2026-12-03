@@ -1,4 +1,4 @@
-﻿# 仅清理旧组件 必须匹配 XGame 安装回执 点导入仅定义辅助方法 不执行卸载
+﻿# 仅清理旧组件 必须匹配 XGameToolkit 安装回执 点导入仅定义辅助方法 不执行卸载
 
 [CmdletBinding()]
 param([string]$InstallPath = '', [switch]$Uninstall)
@@ -80,7 +80,7 @@ function Test-RtssProductFile {
 
 function Test-RtssUninstallerFile {
     param([string]$Path)
-    if ([IO.Path]::GetFileName($Path) -ine 'uninstall.exe' -and [IO.Path]::GetFileName($Path) -ine 'XGameRtssUninstall.exe') { return $false }
+    if ([IO.Path]::GetFileName($Path) -ine 'uninstall.exe' -and [IO.Path]::GetFileName($Path) -ine 'XGameToolkitRtssUninstall.exe') { return $false }
     if (-not (Test-RtssPlainPath $Path)) { return $false }
     $stream = $null; $reader = $null
     try {
@@ -115,10 +115,10 @@ function Get-RtssFileIdentity {
     } finally { if ($null -ne $hash) { $hash.Dispose() }; if ($null -ne $stream) { $stream.Dispose() } }
 }
 
-function Get-XGameRtssOwnershipReceipt {
+function Get-XGameToolkitRtssOwnershipReceipt {
     $key = $null
     try {
-        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\XGameAuto', $false)
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\XGameToolkitAuto', $false)
         if ($null -eq $key) { return '' }
         $value = $key.GetValue('RtssInstallationOwnerV1', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
         if ($value -is [string]) { return $value }
@@ -126,21 +126,21 @@ function Get-XGameRtssOwnershipReceipt {
     } finally { if ($null -ne $key) { $key.Dispose() } }
 }
 
-function Test-XGameRtssOwnedInstallation {
+function Test-XGameToolkitRtssOwnedInstallation {
     param([string]$Executable)
     try {
-        $receipt = (Get-XGameRtssOwnershipReceipt).Split("`n")
+        $receipt = (Get-XGameToolkitRtssOwnershipReceipt).Split("`n")
         if ($receipt.Count -ne 3 -or $receipt[0] -ine $Executable -or
             (ConvertTo-RtssExecutablePath $receipt[0]) -ine $Executable) { return $false }
         return (Get-RtssFileIdentity $Executable) -ceq ($receipt[1] + "`n" + $receipt[2])
     } catch { return $false }
 }
 
-function Clear-XGameRtssOwnershipReceipt {
+function Clear-XGameToolkitRtssOwnershipReceipt {
     param([string]$Expected)
     $key = $null
     try {
-        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\XGameAuto', $true)
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\XGameToolkitAuto', $true)
         if ($null -ne $key -and $key.GetValue('RtssInstallationOwnerV1', '') -ceq $Expected) {
             $key.DeleteValue('RtssInstallationOwnerV1', $false)
             $key.Flush()
@@ -168,7 +168,7 @@ function Get-RtssUninstallPlan {
         $candidate = Get-RtssRegisteredUninstaller $registration
         if ($null -eq $candidate -or ($selected.Length -ne 0 -and $selected -ine $candidate.Executable) -or $seen.ContainsKey($candidate.Executable)) { continue }
         if (-not (Test-RtssProductFile $candidate.Executable) -or -not (Test-RtssUninstallerFile $candidate.Uninstaller)) { continue }
-        if (-not (Test-XGameRtssOwnedInstallation $candidate.Executable)) { continue }
+        if (-not (Test-XGameToolkitRtssOwnedInstallation $candidate.Executable)) { continue }
         $seen[$candidate.Executable] = $true
         [pscustomobject]@{ Executable = $candidate.Executable; Directory = $candidate.Directory; Uninstaller = $candidate.Uninstaller;
             Version = $candidate.Version; ExecutableIdentity = Get-RtssFileIdentity $candidate.Executable;
@@ -191,7 +191,7 @@ function Test-RtssMissingFile {
 }
 
 function Test-RtssPendingOperation {
-    $active = @(Get-Process -Name XGameRtssUninstall, uninstall, 'RTSSSetup*' -ErrorAction SilentlyContinue)
+    $active = @(Get-Process -Name XGameToolkitRtssUninstall, uninstall, 'RTSSSetup*' -ErrorAction SilentlyContinue)
     try { return $active.Count -gt 0 } finally { foreach ($process in $active) { $process.Dispose() } }
 }
 
@@ -210,8 +210,8 @@ function New-RtssUninstallerStartInfo {
 
 function Assert-RtssPlanUnchanged {
     param($Plan)
-    if (-not (Test-XGameRtssOwnedInstallation $Plan.Executable)) {
-        throw 'XGame installation ownership is missing or changed. The RTSS installation was preserved.'
+    if (-not (Test-XGameToolkitRtssOwnedInstallation $Plan.Executable)) {
+        throw 'XGameToolkit installation ownership is missing or changed. The RTSS installation was preserved.'
     }
     $current = @(Get-RtssUninstallPlan -InstallPath $Plan.Executable)
     if ($current.Count -ne 1 -or $current[0].Directory -ine $Plan.Directory -or $current[0].Uninstaller -ine $Plan.Uninstaller -or
@@ -222,12 +222,12 @@ function Assert-RtssPlanUnchanged {
 
 function Invoke-RtssUninstall {
     param($Plan)
-    if (-not (Test-XGameRtssOwnedInstallation $Plan.Executable)) {
-        throw 'Only an identity-verified RTSS installation owned by XGame may be removed.'
+    if (-not (Test-XGameToolkitRtssOwnedInstallation $Plan.Executable)) {
+        throw 'Only an identity-verified RTSS installation owned by XGameToolkit may be removed.'
     }
-    $ownershipReceipt = Get-XGameRtssOwnershipReceipt
+    $ownershipReceipt = Get-XGameToolkitRtssOwnershipReceipt
     if (-not (Test-RtssAdministrator)) { throw 'Removal requires administrator rights. Open PowerShell as administrator and run this script with -Uninstall.' }
-    $mutex = [Threading.Mutex]::new($false, 'Global\XGameRtssManualUninstallV1')
+    $mutex = [Threading.Mutex]::new($false, 'Global\XGameToolkitRtssManualUninstallV1')
     $locked = $false; $temporary = ''; $pending = $false; $copyLock = $null
     try {
         try { $locked = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $locked = $true }
@@ -239,9 +239,9 @@ function Invoke-RtssUninstall {
         if (Test-RtssPendingOperation) { throw 'Another installer or uninstaller started. Wait before retrying.' }
         $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
         if (-not (Test-RtssPlainPath $tempRoot)) { throw 'The temporary directory is unavailable or redirected.' }
-        $temporary = [IO.Path]::Combine($tempRoot, 'XGameRtssUninstall-' + [Guid]::NewGuid().ToString('N'))
+        $temporary = [IO.Path]::Combine($tempRoot, 'XGameToolkitRtssUninstall-' + [Guid]::NewGuid().ToString('N'))
         [void][IO.Directory]::CreateDirectory($temporary)
-        $copy = [IO.Path]::Combine($temporary, 'XGameRtssUninstall.exe')
+        $copy = [IO.Path]::Combine($temporary, 'XGameToolkitRtssUninstall.exe')
         $inputFile = $null; $outputFile = $null
         try {
             $inputFile = [IO.FileStream]::new($Plan.Uninstaller, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
@@ -261,13 +261,13 @@ function Invoke-RtssUninstall {
             throw 'The uninstaller finished, but RTSS files or processes remain. Removal is not confirmed; restart Windows manually if requested, then retry.'
         }
         Write-Host 'RTSS removal verified.'
-        Clear-XGameRtssOwnershipReceipt $ownershipReceipt
+        Clear-XGameToolkitRtssOwnershipReceipt $ownershipReceipt
         if ($result.RestartRequired -or $result.ExitCode -in @(3010, 1641)) { Write-Host 'Windows must be restarted manually to finish cleanup. This script does not restart it.' }
     } finally {
         if ($null -ne $copyLock) { $copyLock.Dispose() }
         if (-not $pending -and $temporary.Length -gt 0) {
             # 仅删除本次生成的副本及其空目录 不递归删除
-            try { [IO.File]::Delete([IO.Path]::Combine($temporary, 'XGameRtssUninstall.exe')) } catch { }
+            try { [IO.File]::Delete([IO.Path]::Combine($temporary, 'XGameToolkitRtssUninstall.exe')) } catch { }
             try { [IO.Directory]::Delete($temporary, $false) } catch { }
         }
         if ($locked) { $mutex.ReleaseMutex() }; $mutex.Dispose()
@@ -277,7 +277,7 @@ function Invoke-RtssUninstall {
 function Invoke-RtssUninstallCommand {
     param([string]$InstallPath = '', [switch]$Uninstall)
     $plans = @(Get-RtssUninstallPlan -InstallPath $InstallPath)
-    if ($plans.Count -eq 0) { Write-Host 'No identity-verified RTSS installation owned by XGame was found. User installations were preserved.'; return }
+    if ($plans.Count -eq 0) { Write-Host 'No identity-verified RTSS installation owned by XGameToolkit was found. User installations were preserved.'; return }
     foreach ($plan in $plans) { Write-Host ('RTSS ' + $plan.Version + ' | ' + $plan.Directory + ' | running processes: ' + $plan.Running) }
     if (-not $Uninstall) { Write-Host 'Preview only. Close your games, then run this script as administrator with -Uninstall to remove RTSS.'; return }
     if ($plans.Count -ne 1) { throw 'More than one RTSS installation was found. Preview and select one using -InstallPath.' }
@@ -288,7 +288,7 @@ function Invoke-RtssUninstallCommand {
 # 以下原生运行器定义仅在明确请求 -Uninstall 后编译
 
 function Initialize-RtssNativeRunner {
-    if ($null -ne ('XGameRtssManual.NativeRunner' -as [type])) { return }
+    if ($null -ne ('XGameToolkitRtssManual.NativeRunner' -as [type])) { return }
     Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
@@ -300,7 +300,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
-namespace XGameRtssManual
+namespace XGameToolkitRtssManual
 {
     public sealed class Result
     {
@@ -323,12 +323,12 @@ namespace XGameRtssManual
         public static Result Run(ProcessStartInfo start)
         {
             if (start == null || start.Arguments != "/S _?=" + start.WorkingDirectory
-                || Path.GetFileName(start.FileName) != "XGameRtssUninstall.exe"
+                || Path.GetFileName(start.FileName) != "XGameToolkitRtssUninstall.exe"
                 || !PlainPath(start.FileName) || !PlainPath(start.WorkingDirectory))
                 throw new InvalidOperationException("Uninstaller launch verification failed.");
             var result = new Result();
             IntPtr desktop = IntPtr.Zero, process = IntPtr.Zero;
-            string name = "XGameRtssSetup-" + Guid.NewGuid().ToString("N");
+            string name = "XGameToolkitRtssSetup-" + Guid.NewGuid().ToString("N");
             try
             {
                 desktop = CreateSetupDesktop(name, IntPtr.Zero, IntPtr.Zero, 0, 0x0087, IntPtr.Zero);
@@ -575,7 +575,7 @@ namespace XGameRtssManual
         internal const uint HiddenSetupCreationFlags = 0x08000000;
         internal static SetupStartupInfo HiddenSetupStartupInfo(string desktopName)
         {
-            if (String.IsNullOrEmpty(desktopName) || !desktopName.StartsWith("XGameRtssSetup-", StringComparison.Ordinal)
+            if (String.IsNullOrEmpty(desktopName) || !desktopName.StartsWith("XGameToolkitRtssSetup-", StringComparison.Ordinal)
                 || desktopName.IndexOf('\\') >= 0 || desktopName.IndexOf('/') >= 0)
                 throw new InvalidOperationException(Text("RTSS 安装环境无效。", "The RTSS setup environment is invalid."));
             return new SetupStartupInfo { Size = Marshal.SizeOf(typeof(SetupStartupInfo)), Desktop = desktopName,
@@ -641,12 +641,12 @@ namespace XGameRtssManual
 
 function Close-RtssSelectedProcess {
     param([string]$Executable)
-    return [XGameRtssManual.NativeRunner]::CloseRtss($Executable)
+    return [XGameToolkitRtssManual.NativeRunner]::CloseRtss($Executable)
 }
 
 function Run-RtssPrivateUninstaller {
     param([Diagnostics.ProcessStartInfo]$StartInfo)
-    return [XGameRtssManual.NativeRunner]::Run($StartInfo)
+    return [XGameToolkitRtssManual.NativeRunner]::Run($StartInfo)
 }
 
 if ($MyInvocation.InvocationName -ne '.') {

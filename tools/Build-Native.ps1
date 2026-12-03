@@ -1,8 +1,8 @@
 ﻿# 用 Zig 0.15.2 编译 src/Native 下的原生组件 并重新生成 src/Interop 里对应的内嵌镜像
-#   Etw    XGameEtw.cpp    得到 XGameEtw.dll 和 XGameEtw.obj    写入 NativeEtwImage.cs    完整采集的 ETW 前置处理
-#   Cpu    XGameCpu.cpp    得到 XGameCpu.dll 和 XGameCpu.obj    写入 NativeCpuImage.cs    核心类型备用探测的 CPUID 读取
-# 正式构建由 build.cmd 把 obj 链进 XGame.exe 不落盘 测试构建没有链接这一步 仍按 DLL 镜像加载
-# 不链接 C 运行库 只允许导入 KERNEL32.dll 生成的类只在没有 XGAME_EMBEDDED_NATIVE 的测试构建里编译
+#   Etw    XGameToolkitEtw.cpp    得到 XGameToolkitEtw.dll 和 XGameToolkitEtw.obj    写入 NativeEtwImage.cs    完整采集的 ETW 前置处理
+#   Cpu    XGameToolkitCpu.cpp    得到 XGameToolkitCpu.dll 和 XGameToolkitCpu.obj    写入 NativeCpuImage.cs    核心类型备用探测的 CPUID 读取
+# 正式构建由 build.cmd 把 obj 链进 XGameToolkit.exe 不落盘 测试构建没有链接这一步 仍按 DLL 镜像加载
+# 不链接 C 运行库 只允许导入 KERNEL32.dll 生成的类只在没有 XGAMETOOLKIT_EMBEDDED_NATIVE 的测试构建里编译
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\Build-Native.ps1 [-Component Etw|Cpu|All] [-Zig <zig.exe>] [-Output <dir>] [-CheckOnly]
 # -CheckOnly 只构建到 Output 已提交的镜像与新构建不一致时报错
 # -Source 和 -ImagePath 供测试重建冻结或变异副本 不动工作区 只能配合单个组件使用
@@ -16,7 +16,7 @@ param(
     [switch]$CheckOnly
 )
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'Common\XGameSources.ps1')
+. (Join-Path $PSScriptRoot 'Common\XGameToolkitSources.ps1')
 $root = Split-Path -Parent $PSScriptRoot
 if (-not $Output) { $Output = Join-Path $root 'build\native' }
 if (-not $Zig) {
@@ -36,10 +36,10 @@ $env:ZIG_LOCAL_CACHE_DIR = $cache
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 $components = @(
-    @{ Name = 'Etw'; Source = 'XGameEtw.cpp'; Binary = 'XGameEtw.dll'; Class = 'NativeEtwImage'; Subsystem = 2;
+    @{ Name = 'Etw'; Source = 'XGameToolkitEtw.cpp'; Binary = 'XGameToolkitEtw.dll'; Class = 'NativeEtwImage'; Subsystem = 2;
         Link = @('-shared', '-Wl,--entry=DllMainCRTStartup') },
-    @{ Name = 'Cpu'; Source = 'XGameCpu.cpp'; Binary = 'XGameCpu.dll'; Class = 'NativeCpuImage'; Subsystem = 2;
-        Link = @('-shared', '-Wl,--entry=XGameCpuDllMain') }
+    @{ Name = 'Cpu'; Source = 'XGameToolkitCpu.cpp'; Binary = 'XGameToolkitCpu.dll'; Class = 'NativeCpuImage'; Subsystem = 2;
+        Link = @('-shared', '-Wl,--entry=XGameToolkitCpuDllMain') }
 )
 
 function Get-Sha256([byte[]]$bytes) {
@@ -116,7 +116,7 @@ function Add-Base64Lines($lines, [string]$text) {
 
 # 生成的镜像按类名在 src 下查找 放在哪个子目录都行 全新组件放进 src\Interop
 function Get-NativeImagePath([string]$class) {
-    $found = @(Get-XGameSources -Root (Join-Path $root 'src') -Filter ($class + '.cs') -AllowEmpty)
+    $found = @(Get-XGameToolkitSources -Root (Join-Path $root 'src') -Filter ($class + '.cs') -AllowEmpty)
     if ($found.Count -eq 1) { return $found[0] }
     if ($found.Count -gt 1) { throw ('More than one generated image named ' + $class) }
     $folder = Join-Path $root 'src\Interop'
@@ -166,8 +166,8 @@ function Build-Component($item) {
     $objectBase64 = [Convert]::ToBase64String($object)
     $lines = New-Object System.Collections.Generic.List[string]
     $lines.Add('// 由 tools/Build-Native.ps1 根据 src/Native/' + $item.Source + ' 生成 不要手改')
-    $lines.Add('#if !XGAME_EMBEDDED_NATIVE')
-    $lines.Add('namespace XGameApp')
+    $lines.Add('#if !XGAMETOOLKIT_EMBEDDED_NATIVE')
+    $lines.Add('namespace XGameToolkitApp')
     $lines.Add('{')
     $lines.Add('    internal static class ' + $item.Class)
     $lines.Add('    {')
