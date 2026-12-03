@@ -2,9 +2,9 @@
 
 ## 判断依据
 
-Windows 处理器关系、CPU Sets 和受支持平台的逐逻辑处理器 CPUID 提供不同证据。XGame 核对物理核心掩码、同核线程关系及效率等级，不按型号名称、编号先后或是否具有第二线程猜测 P/E 核。
+Windows 处理器关系、CPU Sets 和受支持平台的逐逻辑处理器 CPUID 提供不同证据。X Game Toolkit 核对物理核心掩码、同核线程关系及效率等级，不按型号名称、编号先后或是否具有第二线程猜测 P/E 核。
 
-当前实现入口为 [CpuTopology.cs](../../src/XGameApp/CpuTopology.cs)、[CpuTopologyEvidence.cs](../../src/XGameApp/CpuTopologyEvidence.cs)、[CpuCoreClassification.cs](../../src/XGameApp/CpuCoreClassification.cs) 和 [CpuCoreTypeProbe.cs](../../src/XGameApp/CpuCoreTypeProbe.cs)。
+当前实现入口为 [CpuTopology.cs](../../src/Scheduling/Cpu/CpuTopology.cs)、[CpuTopologyEvidence.cs](../../src/Scheduling/Cpu/CpuTopologyEvidence.cs)、[CpuCoreClassification.cs](../../src/Scheduling/Cpu/CpuCoreClassification.cs) 和 [CpuCoreTypeProbe.cs](../../src/Scheduling/Cpu/CpuCoreTypeProbe.cs)。
 
 ## 验证矩阵
 

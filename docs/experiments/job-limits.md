@@ -2,9 +2,9 @@
 
 ## 需要区分的两种用途
 
-XGame 使用 Job 约束已核实目标的资源范围。游戏和反作弊的核心范围保护，与微软后台的 CPU 配额治理各有独立条件：不能把后台占用硬上限附加到游戏或反作弊核心范围 Job。
+X Game Toolkit 使用 Job 约束已核实目标的资源范围。游戏和反作弊的核心范围保护，与微软后台的 CPU 配额治理各有独立条件：不能把后台占用硬上限附加到游戏或反作弊核心范围 Job。
 
-实现入口包括 [GameAffinityJobLease.cs](../../src/XGameApp/GameAffinityJobLease.cs)、[WindowsBackgroundJobNative.cs](../../src/XGameApp/WindowsBackgroundJobNative.cs) 和 [WindowsBackgroundGovernor.cs](../../src/XGameApp/WindowsBackgroundGovernor.cs)。
+实现入口包括 [GameAffinityJobLease.cs](../../src/Scheduling/Affinity/GameAffinityJobLease.cs)、[WindowsBackgroundJobNative.cs](../../src/XGameApp/WindowsBackgroundJobNative.cs) 和 [WindowsBackgroundGovernor.cs](../../src/XGameApp/WindowsBackgroundGovernor.cs)。
 
 ## 核验协议
 

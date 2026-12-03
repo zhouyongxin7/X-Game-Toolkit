@@ -2,11 +2,11 @@
 
 ## 恢复约束
 
-XGame 在修改前保存原值和归属，恢复时重新核实目标身份，区分本方写入与后续外部修改。只有实际恢复成功，或取得相应目标已退出的可靠证据，才能结清恢复记录。
+X Game Toolkit 在修改前保存原值和归属，恢复时重新核实目标身份，区分本方写入与后续外部修改。只有实际恢复成功，或取得相应目标已退出的可靠证据，才能结清恢复记录。
 
 自动失败重试具有次数上限。轮询、同值保存、工作线程重建、健康状态观察，以及同会话中的 A→B→A 切换，都不能为耗尽的同一配置重新填充预算。预算耗尽后停止主动尝试，保留尚未结清的恢复记录、句柄和所有权。
 
-实现入口包括 [AutomaticRecoveryBudget.cs](../../src/XGameApp/AutomaticRecoveryBudget.cs)、[GameAffinityJobLease.cs](../../src/XGameApp/GameAffinityJobLease.cs)、[GameMode.Recovery.cs](../../src/XGameApp/GameMode.Recovery.cs) 和 [HardThreadJournal.cs](../../src/XGameApp/HardThreadJournal.cs)。
+实现入口包括 [AutomaticRecoveryBudget.cs](../../src/Infrastructure/Recovery/AutomaticRecoveryBudget.cs)、[GameAffinityJobLease.cs](../../src/Scheduling/Affinity/GameAffinityJobLease.cs)、[GameMode.Recovery.cs](../../src/Game/Mode/Core/GameMode.Recovery.cs) 和 [HardThreadJournal.cs](../../src/Scheduling/HardThread/Storage/HardThreadJournal.cs)。
 
 ## 已验证的场景
 

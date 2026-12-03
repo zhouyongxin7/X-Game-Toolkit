@@ -100,15 +100,15 @@ def registry_digest():
             with winreg.OpenKey(key, name, 0, winreg.KEY_READ) as child:
                 walk(child, prefix + "\\" + name)
     try:
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\XGame", 0, winreg.KEY_READ) as key:
-            walk(key, "XGame")
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\XGameToolkitAuto", 0, winreg.KEY_READ) as key:
+            walk(key, "XGameToolkitAuto")
     except FileNotFoundError:
         return {"present": False}
     return {"present": True, "valueCount": len(values), "sha256": hashlib.sha256(json.dumps(sorted(values)).encode()).hexdigest()}
 
 def protected_snapshot():
     files = list((REPO / "src").rglob("*.cs")) + list((REPO / "tests").glob("*.cs"))
-    files += [p for p in [REPO / "XGame.exe", REPO / "version.json", REPO / "tools/Publish-VersionManifest.ps1"] if p.exists()]
+    files += [p for p in [REPO / "XGameToolkit.exe", REPO / "version.json", REPO / "tools/Publish-VersionManifest.ps1"] if p.exists()]
     return {"files": {str(p.relative_to(REPO)): sha(p) for p in sorted(files)},
             "registry": registry_digest(),
             "powerScheme": hidden([os.environ["WINDIR"] + r"\System32\powercfg.exe", "/getactivescheme"])}
