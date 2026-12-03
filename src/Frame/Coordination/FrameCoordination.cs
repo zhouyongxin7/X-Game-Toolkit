@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class FrameCoordination
     {
@@ -156,7 +156,7 @@ namespace XGameApp
                     Run(target, created, name, epoch, admitted, session, foregroundOwner);
                 });
                 worker.IsBackground = true;
-                worker.Name = "XGame.FrameCoordination";
+                worker.Name = "XGameToolkit.FrameCoordination";
                 worker.Priority = ThreadPriority.BelowNormal;
                 worker.Start();
             }
@@ -194,7 +194,7 @@ namespace XGameApp
 
         private static bool Wait(int ms, Func<bool> alive)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WaitForTest != null) return WaitForTest(ms, alive);
 #endif
             for (int i = 0; i < ms; i += 200)
@@ -962,7 +962,7 @@ namespace XGameApp
                             Observe(target, created, epoch, admitted, request, stage);
                         });
                         worker.IsBackground = true;
-                        worker.Name = "XGame.FrameObserver";
+                        worker.Name = "XGameToolkit.FrameObserver";
                         worker.Priority = ThreadPriority.BelowNormal;
                         worker.Start();
                     }
@@ -1028,7 +1028,7 @@ namespace XGameApp
                     ObserveDuringLease(target, created, alive, request, stage);
                 });
                 leaseObserver.IsBackground = true;
-                leaseObserver.Name = "XGame.FrameLeaseObserver";
+                leaseObserver.Name = "XGameToolkit.FrameLeaseObserver";
                 leaseObserver.Priority = ThreadPriority.BelowNormal;
                 leaseObserver.Start();
             }
@@ -1348,7 +1348,7 @@ namespace XGameApp
 
         private static int CaptureProcessState(int target, long created)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ProcessStateForTest != null) return ProcessStateForTest(target, created);
 #endif
             return NativeFrameThreads.ProcessState(target, created);
@@ -1356,13 +1356,13 @@ namespace XGameApp
 
         private static FrameCoordinationSample TakeCapture(int target, long created, Func<bool> alive, Func<int, bool> foregroundOwner)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (CaptureForTest != null) return CaptureForTest(target, created, alive);
 #endif
             return FrameCoordinationSampler.Capture(target, created, alive, FrameLayoutCapture.None, presenterOnly: true, foregroundOwner: foregroundOwner);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private static FrameCoordinationSample TakeObserverCapture(int target, long created, Func<bool> alive)
         { return TakeObserverCapture(target, created, alive, Volatile.Read(ref layoutObservation)); }
 
@@ -1407,7 +1407,7 @@ namespace XGameApp
             finally { request.Complete(stage, sample); }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<int, long, Func<bool>, FrameCoordinationSample> CaptureForTest;
         internal static Func<int, Func<bool>, bool> WaitForTest;
         internal static Func<int, long, int> ProcessStateForTest;

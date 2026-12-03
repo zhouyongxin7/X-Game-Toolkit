@@ -6,7 +6,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class FrameCoordinationSampler
     {
@@ -47,7 +47,7 @@ namespace XGameApp
 
             internal FrameCaptureIssue Fault;
             internal string FaultDetail;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             internal Func<double> CpuMsForTest;
 #endif
 
@@ -131,7 +131,7 @@ namespace XGameApp
             private sealed class PresentStreamEvidence
             {
                 internal readonly HashSet<int>[] Threads = { new HashSet<int>(), new HashSet<int>() };
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 internal readonly Dictionary<int, int>[] Counts = { new Dictionary<int, int>(), new Dictionary<int, int>() };
                 internal int Successes;
 #endif
@@ -194,7 +194,7 @@ namespace XGameApp
 
             internal void CompletePresentStreams()
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 Sample.UnclosedPresentStarts = Sample.EdgePresentStarts = 0;
                 if (!Sample.LayoutObservation)
                     foreach (int start in pending.Values) if (start > 0) Sample.UnclosedPresentStarts++;
@@ -207,7 +207,7 @@ namespace XGameApp
                         long startedAt;
                         bool edgeStart = pendingAt.TryGetValue(item.Key, out startedAt) && End >= startedAt && End - startedAt <= PresentEdgeTicks;
                         if (!edgeStart) streamUnknown = true;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         if (edgeStart) Sample.EdgePresentStarts++;
                         else Sample.UnclosedPresentStarts++;
 #endif
@@ -244,7 +244,7 @@ namespace XGameApp
                     IntPtr name = present.IsDxgi != 0 ? DxgiStreamName : D3d9StreamName;
                     if (name == IntPtr.Zero)
                     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         Sample.PresentSourceReadFailures++;
 #endif
                         streamUnknown = true;
@@ -256,7 +256,7 @@ namespace XGameApp
                 }
                 if (status != 0)
                 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     Sample.PresentSourceReadFailures++;
                     RecordPropertyFailure(status, present.Version);
 #endif
@@ -265,14 +265,14 @@ namespace XGameApp
                 }
 
                 if (stream == 0) streamUnknown = true;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (stream == 0) { Sample.PresentSourceReadFailures++; Sample.ZeroPresentSources++; }
                 else Sample.PresentSourceReadSuccesses++;
 #endif
                 return stream;
             }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             private void RecordPropertyFailure(uint status, int version)
             {
                 if (Sample.FirstPropertyFailureVersion >= 0) return;
@@ -283,7 +283,7 @@ namespace XGameApp
 
             internal void CompletePresentDiagnostics(int first, int second, FrameCaptureIssue issue)
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 Sample.PresentFirstHalf = DescribeCounts(Presents[0]);
                 Sample.PresentSecondHalf = DescribeCounts(Presents[1]);
                 var sources = new List<string>();
@@ -300,7 +300,7 @@ namespace XGameApp
                 else Sample.PresentSelectionReason = Logger.Text("两半主导线程一致：", "dominant thread consistent across halves: ") + first + Logger.Text("；每半至少16次且占比至少70%", "; each half has at least 16 presents and at least 70% share");
             }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             private static void DescribeSources(List<string> details, Dictionary<ulong, PresentStreamEvidence> streams, string provider)
             {
                 foreach (var entry in streams)
@@ -398,7 +398,7 @@ namespace XGameApp
                     { FailBudget(FrameCaptureIssue.SystemEventBudget, Logger.Text("事件送达超过采集应急上限", "delivered events exceeded the capture emergency limit")); return; }
                     if ((Count & (CpuCheckInterval - 1)) == 0
                         && CpuEmergencyExceeded(
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                             CpuMsForTest != null ? CpuMsForTest() :
 #endif
                             ConsumerThreadCpuMs(), CallerCpuBeforeEvents))
@@ -573,7 +573,7 @@ namespace XGameApp
                 if (!AcceptPresentThread(threadId))
                 {
                     if (Sample.LayoutObservation) streamUnknown = true;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (Sample.LayoutObservation) Sample.UntrackedPresentEvents++;
 #endif
                     return;
@@ -582,7 +582,7 @@ namespace XGameApp
                 {
                     if (Sample.LayoutObservation)
                     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         Sample.UnsupportedPresentEvents++;
                         if (Sample.FirstUnsupportedPresentVersion < 0) Sample.FirstUnsupportedPresentVersion = present.Version;
 #endif
@@ -602,7 +602,7 @@ namespace XGameApp
                         {
                             if (Sample.LayoutObservation && flagsStatus != 0)
                             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                                 Sample.PresentFlagsReadFailures++;
                                 RecordPropertyFailure(flagsStatus, present.Version);
 #endif
@@ -616,7 +616,7 @@ namespace XGameApp
                     }
                     if (Sample.LayoutObservation && pending.TryGetValue(threadId, out pendingId) && pendingId > 0)
                     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         Sample.ReplacedPresentStarts++;
 #endif
                         streamUnknown = true;
@@ -649,7 +649,7 @@ namespace XGameApp
                                 {
                                     if (PresentStreamCount >= EmergencyPresentSources)
                                     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                                         Sample.PresentSourceCapacityEvents++;
 #endif
                                         FailBudget(FrameCaptureIssue.EventBudget, Logger.Text("成功呈现来源超过采集应急上限", "successful present sources exceeded the capture emergency limit"));
@@ -665,7 +665,7 @@ namespace XGameApp
                                     threads.Add(threadId);
                                     presentCounterKeys++;
                                 }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                                 int submitted;
                                 source.Counts[windowHalf].TryGetValue(threadId, out submitted);
                                 source.Counts[windowHalf][threadId] = submitted + 1;
@@ -675,7 +675,7 @@ namespace XGameApp
                             Sample.PresentStreamCount = PresentStreamCount;
                             Sample.PresentStreamsKnown = !streamUnknown && PresentStreamCount > 0;
                         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         if (Relation != null) Relation.SuccessfulPresent(threadId, timeStamp);
                         if (!RelationWithinBudget()) return;
 #endif
@@ -692,7 +692,7 @@ namespace XGameApp
                         // 仅豁免该线程紧贴开窗的首个孤立结束事件
                         bool edgeStop = !presentStarted.Contains(threadId) && timeStamp >= Begin && timeStamp - Begin <= PresentEdgeTicks && edgeStops.Add(threadId);
                         if (!edgeStop) streamUnknown = true;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         if (edgeStop) Sample.EdgePresentStops++;
                         else Sample.UnmatchedPresentStops++;
 #endif
@@ -1050,7 +1050,7 @@ namespace XGameApp
                 // 每半 0.8 秒 主导线程仍要至少 16 次提交 约 20 帧每秒以上才够
                 evidence2.Half = evidence2.Begin + Stopwatch.Frequency * 4 / 5;
                 evidence2.End = evidence2.Begin + Stopwatch.Frequency * 8 / 5;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (layoutObservation && !evidence2.PresenterLayout)
                     evidence2.Relation = new ThreadRelationCollector(frameCoordinationSample2.Threads, evidence2.Begin,
                         evidence2.Half, evidence2.End, Stopwatch.Frequency);
@@ -1127,7 +1127,7 @@ namespace XGameApp
                         evidence2.CompletePresentDiagnostics(presentTidValue, dominantResult, frameCaptureIssue);
                     else frameCoordinationSample2.PresentSelectionReason = Logger.Text("采集触发应急保护：", "capture triggered emergency protection: ") + frameCaptureIssue;
                 }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (evidence2.Relation != null)
                 {
                     var processingPacer = new CaptureProcessingPacer(delegate
@@ -1325,7 +1325,7 @@ namespace XGameApp
         private IntPtr hook;
         private bool lost;
 
-#if XGAME_SELFTEST || XGAME_FRAME_LIFECYCLE
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_FRAME_LIFECYCLE
         internal static Func<int, bool> ForegroundForTest;
         internal static Func<int> ForegroundPidForTest;
         internal static bool ForegroundHookUnavailableForTest;
@@ -1336,7 +1336,7 @@ namespace XGameApp
         {
             pid = target;
             this.foregroundOwner = foregroundOwner;
-#if XGAME_SELFTEST || XGAME_FRAME_LIFECYCLE
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_FRAME_LIFECYCLE
 #else
             Message message;
             PeekMessage(out message, IntPtr.Zero, 0, 0, 0);
@@ -1349,7 +1349,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST || XGAME_FRAME_LIFECYCLE
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_FRAME_LIFECYCLE
                 return !ForegroundHookUnavailableForTest;
 #else
                 return hook != IntPtr.Zero;
@@ -1359,7 +1359,7 @@ namespace XGameApp
 
         internal static bool IsForeground(int target, Func<int, bool> foregroundOwner = null)
         {
-#if XGAME_SELFTEST || XGAME_FRAME_LIFECYCLE
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_FRAME_LIFECYCLE
             if (ForegroundPidForTest != null) return OwnerMatches(ForegroundPidForTest(), target, foregroundOwner);
             return ForegroundForTest == null || ForegroundForTest(target);
 #else
@@ -1369,7 +1369,7 @@ namespace XGameApp
 
         internal bool StillForeground()
         {
-#if XGAME_SELFTEST || XGAME_FRAME_LIFECYCLE
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_FRAME_LIFECYCLE
             if (ForegroundEventsForTest != null) ForegroundEventsForTest(this);
 #else
             // 在注册钩子的采集线程上派发排队的前台事件

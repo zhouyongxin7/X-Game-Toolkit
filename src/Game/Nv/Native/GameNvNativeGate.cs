@@ -2,7 +2,7 @@ using System;
 using System.Security.Principal;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GameNvNativeGate
     {
@@ -61,9 +61,9 @@ namespace XGameApp
         {
             if (!Monitor.TryEnter(SyncRoot, 3000))
             {
-                throw new TimeoutException("A XGame DRS transaction is still active");
+                throw new TimeoutException("A XGameToolkit DRS transaction is still active");
             }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             // 原生入口各自另有拦截 隔离的假驱动测试只验证本进程里的串行 不建全局互斥量也不碰系统权限
             return new LocalTestHeld();
 #endif
@@ -81,7 +81,7 @@ namespace XGameApp
                     throw new UnauthorizedAccessException("DRS ownership requires the current user SID");
                 }
                 bool createdNew;
-                mutex = new Mutex(false, "Global\\XGame.DRS." + user.Value + ".v1", out createdNew, UserMutexSecurity.Create(user));
+                mutex = new Mutex(false, "Global\\XGameToolkit.DRS." + user.Value + ".v1", out createdNew, UserMutexSecurity.Create(user));
                 UserMutexSecurity.Verify(mutex.GetAccessControl(), user);
                 try
                 {
@@ -93,7 +93,7 @@ namespace XGameApp
                 }
                 if (!mutexAcquired)
                 {
-                    throw new TimeoutException("A XGame DRS transaction is active in another session");
+                    throw new TimeoutException("A XGameToolkit DRS transaction is active in another session");
                 }
                 UserMutexSecurity.Verify(mutex.GetAccessControl(), user);
                 return new Held(mutex);

@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum FrameLayoutCapture
     {
         None,
         Presenter,
         Render,
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         Full
 #endif
     }
@@ -75,7 +75,7 @@ namespace XGameApp
 
         internal uint LostEvents;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal ThreadRelationSnapshot Relation;
 #endif
 
@@ -85,7 +85,7 @@ namespace XGameApp
 
         internal bool NoPresentEvidence;
         internal string PresentSelectionReason;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal string PresentFirstHalf, PresentSecondHalf, PresentSources;
         internal int PresentSourceReadSuccesses, PresentSourceReadFailures, PresentFlagsReadFailures;
         internal int UntrackedPresentEvents, UnsupportedPresentEvents, UnmatchedPresentStops, ReplacedPresentStarts, UnclosedPresentStarts, ZeroPresentSources;

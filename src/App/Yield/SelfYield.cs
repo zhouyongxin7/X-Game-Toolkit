@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SelfYield
     {
@@ -369,7 +369,7 @@ namespace XGameApp
             }
             return helperScope2;
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static IDisposable HelperScopeForTest(IYieldChild child, uint[] desired)
         { lock (sync) return BeginHelperLocked(child, desired); }
         internal static int PendingHelpersForTest { get { lock (sync) return helpers.Count; } }

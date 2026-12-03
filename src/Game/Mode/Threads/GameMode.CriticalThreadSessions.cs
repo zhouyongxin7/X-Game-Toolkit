@@ -3,7 +3,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {

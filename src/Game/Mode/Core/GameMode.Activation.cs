@@ -4,7 +4,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -30,12 +30,12 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal int NvSessionAppliesForTest;
 #endif
         private void ApplySessionNvPlan(string imagePath, NvGamePlan nvPlan, NvSessionAttempt attempt)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             Interlocked.Increment(ref NvSessionAppliesForTest);
 #endif
             attempt.Failed = false;

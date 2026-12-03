@@ -4,7 +4,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SteamShortcut
     {

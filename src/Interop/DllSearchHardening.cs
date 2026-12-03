@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 管理员进程按名字加载 DLL 时不搜程序目录和 PATH 只搜 System32 和显式加入的受保护目录
     // 程序目录可能在桌面或下载目录 普通权限进程能往里放同名 DLL

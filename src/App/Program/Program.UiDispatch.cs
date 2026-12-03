@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class Program
     {
@@ -132,7 +132,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
         internal static Action<Thread> ShutdownThreadStartForTest;
 #endif
         internal static bool StartShutdownWorker(Action work, Action<Exception> failed)
@@ -165,7 +165,7 @@ namespace XGameApp
                 });
                 thread.IsBackground = true;
                 thread.SetApartmentState(ApartmentState.STA);
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 if (ShutdownThreadStartForTest != null) ShutdownThreadStartForTest(thread);
                 else
 #endif

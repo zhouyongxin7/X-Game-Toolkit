@@ -4,17 +4,17 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class StartupPayload
     {
-        internal const string ExecutableName = "XGameAuto.exe";
+        internal const string ExecutableName = "XGameToolkitAuto.exe";
 
-        private const string StagePrefix = ".XGameAuto.";
+        private const string StagePrefix = ".XGameToolkitAuto.";
 
         private const string StageSuffix = ".tmp";
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static string ManagedRootForTest;
 #endif
 
@@ -22,7 +22,7 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (string.IsNullOrEmpty(ManagedRootForTest))
                     throw new InvalidOperationException("Startup payload root must be isolated in self-tests");
                 return NormalizeRoot(ManagedRootForTest);
@@ -32,7 +32,7 @@ namespace XGameApp
                 {
                     throw new IOException("Local application data is unavailable");
                 }
-                return Path.Combine(folderPath, "XGameAuto", "Autostart");
+                return Path.Combine(folderPath, "XGameToolkitAuto", "Autostart");
             }
         }
 
@@ -41,11 +41,11 @@ namespace XGameApp
         {
             get
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 return null;
 #else
                 string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
-                return string.IsNullOrEmpty(folderPath) ? null : Path.Combine(folderPath, "XGameAuto", "Autostart");
+                return string.IsNullOrEmpty(folderPath) ? null : Path.Combine(folderPath, "XGameToolkitAuto", "Autostart");
 #endif
             }
         }
@@ -69,14 +69,14 @@ namespace XGameApp
             {
                 string hashResult = Hash(fileStream);
                 string combinedPath = Path.Combine(root, hashResult);
-                string xgameAutoPath = Path.Combine(combinedPath, "XGameAuto.exe");
+                string xgametoolkitAutoPath = Path.Combine(combinedPath, "XGameToolkitAuto.exe");
                 RejectReparseChain(root);
                 RejectReparse(combinedPath);
-                RejectReparse(xgameAutoPath);
-                if (File.Exists(xgameAutoPath))
+                RejectReparse(xgametoolkitAutoPath);
+                if (File.Exists(xgametoolkitAutoPath))
                 {
-                    Verify(xgameAutoPath, hashResult);
-                    return xgameAutoPath;
+                    Verify(xgametoolkitAutoPath, hashResult);
+                    return xgametoolkitAutoPath;
                 }
                 Directory.CreateDirectory(combinedPath);
                 RejectReparseChain(root);
@@ -93,18 +93,18 @@ namespace XGameApp
                     Verify(combinedPath2, hashResult);
                     try
                     {
-                        File.Move(combinedPath2, xgameAutoPath);
+                        File.Move(combinedPath2, xgametoolkitAutoPath);
                     }
                     catch (IOException)
                     {
-                        if (!File.Exists(xgameAutoPath))
+                        if (!File.Exists(xgametoolkitAutoPath))
                         {
                             throw;
                         }
-                        Verify(xgameAutoPath, hashResult);
+                        Verify(xgametoolkitAutoPath, hashResult);
                     }
-                    Verify(xgameAutoPath, hashResult);
-                    return xgameAutoPath;
+                    Verify(xgametoolkitAutoPath, hashResult);
+                    return xgametoolkitAutoPath;
                 }
                 finally
                 {
@@ -132,7 +132,7 @@ namespace XGameApp
             string path = NormalizeRoot(managedRoot);
             using (FileStream stream = new FileStream(Path.GetFullPath(sourceExecutable), FileMode.Open, FileAccess.Read, FileShare.Read))
             {
-                return Path.Combine(path, Hash(stream), "XGameAuto.exe");
+                return Path.Combine(path, Hash(stream), "XGameToolkitAuto.exe");
             }
         }
 
@@ -148,7 +148,7 @@ namespace XGameApp
                 string second = NormalizeRoot(managedRoot);
                 string fullPath = Path.GetFullPath(executable);
                 string directoryName = Path.GetDirectoryName(fullPath);
-                return string.Equals(Path.GetFileName(fullPath), "XGameAuto.exe", StringComparison.OrdinalIgnoreCase) && IsHash(Path.GetFileName(directoryName)) && SamePath(Path.GetDirectoryName(directoryName), second);
+                return string.Equals(Path.GetFileName(fullPath), "XGameToolkitAuto.exe", StringComparison.OrdinalIgnoreCase) && IsHash(Path.GetFileName(directoryName)) && SamePath(Path.GetDirectoryName(directoryName), second);
             }
             catch
             {
@@ -221,7 +221,7 @@ namespace XGameApp
                     foreach (string filePath in files)
                     {
                         string fileName = Path.GetFileName(filePath);
-                        if ((string.Equals(fileName, "XGameAuto.exe", StringComparison.OrdinalIgnoreCase) || IsStageName(fileName)) && !SamePath(filePath, keep) && !SamePath(filePath, alsoKeep))
+                        if ((string.Equals(fileName, "XGameToolkitAuto.exe", StringComparison.OrdinalIgnoreCase) || IsStageName(fileName)) && !SamePath(filePath, keep) && !SamePath(filePath, alsoKeep))
                         {
                             try
                             {

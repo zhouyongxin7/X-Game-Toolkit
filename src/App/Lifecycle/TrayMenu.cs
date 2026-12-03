@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class TrayMenu
     {
@@ -21,7 +21,7 @@ namespace XGameApp
         private int autostartRefreshing;
         private int autostartChanging;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Action<string> StartupTaskWarningForTest;
         internal Action<Action> StartupTaskWorkForTest;
         internal Action<Action> StartupTaskPostForTest;
@@ -153,7 +153,7 @@ namespace XGameApp
 
         private void QueueStartupTaskWork(Action work)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (StartupTaskWorkForTest != null) { StartupTaskWorkForTest(work); return; }
 #endif
             if (!ThreadPool.QueueUserWorkItem(delegate { work(); }))
@@ -164,7 +164,7 @@ namespace XGameApp
 
         private void PostStartupTaskResult(Action result)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (StartupTaskPostForTest != null) { StartupTaskPostForTest(result); return; }
 #endif
             startupUi.Post(delegate { result(); }, null);
@@ -227,12 +227,12 @@ namespace XGameApp
             if (failure != null)
             {
                 string body = Lang.T("msg.taskfail") + (string.IsNullOrEmpty(failure) ? "" : ("\r\n\r\n" + failure));
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (StartupTaskWarningForTest == null)
                     throw new InvalidOperationException("Startup task warning was not mocked");
                 StartupTaskWarningForTest(body);
 #else
-                XGameDialog.Warn(null, "XGAME AUTO", body);
+                XGameToolkitDialog.Warn(null, "X Game Toolkit", body);
 #endif
             }
             Changed();

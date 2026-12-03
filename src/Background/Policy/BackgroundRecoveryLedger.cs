@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 只记录恢复事实 不发起写入或重试 每个会话段保留自己的回执归属
     internal sealed class BackgroundRecoveryLedger

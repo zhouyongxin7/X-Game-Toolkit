@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 启动时清理已退役的 CPU 上限和冻结记录 最后一个所有者句柄关闭后 其命名 Job 无法再次打开
 

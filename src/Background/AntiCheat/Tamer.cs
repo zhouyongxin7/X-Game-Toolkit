@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 对局中开启逐游戏开关时压制通过身份核验的 ACE 进程
     // 没有对局也没有在管对象时一直阻塞在唤醒事件上 不读进程快照 不查服务表 也不做别的周期系统调用

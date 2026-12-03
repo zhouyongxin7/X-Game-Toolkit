@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LolWatchdog
     {
@@ -36,11 +36,11 @@ namespace XGameApp
 
         private const int ReadyTokenBytes = 32;
 
-        private const string ReadyEventPrefix = "XGame_LolWatchdogReady_";
+        private const string ReadyEventPrefix = "XGameToolkit_LolWatchdogReady_";
 
-        private const string GuardMutexPrefix = "XGame_LolWatchdog_";
+        private const string GuardMutexPrefix = "XGameToolkit_LolWatchdog_";
 
-        private const string AliveEventPrefix = "XGame_LolWatchdogAlive_";
+        private const string AliveEventPrefix = "XGameToolkit_LolWatchdogAlive_";
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern uint WaitForSingleObject(IntPtr handle, uint milliseconds);
@@ -149,7 +149,7 @@ namespace XGameApp
                 catch { return false; }
                 owner.Ready.Dispose(); owner.Process.Dispose(); launchOwners.Remove(launchKey);
             }
-            if (ExistingGuardIsReady(lolRoot, pid, creation) && SiblingXGameProcessAlive())
+            if (ExistingGuardIsReady(lolRoot, pid, creation) && SiblingXGameToolkitProcessAlive())
             {
                 return true;
             }
@@ -700,7 +700,7 @@ namespace XGameApp
             return LolHeadlessLease.Matches(lolRoot, leasePid, leaseCreation);
         }
 
-        private static bool SiblingXGameProcessAlive()
+        private static bool SiblingXGameToolkitProcessAlive()
         {
             string fullPath;
             string fileNameWithoutExtension;

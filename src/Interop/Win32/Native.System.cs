@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class Native
     {

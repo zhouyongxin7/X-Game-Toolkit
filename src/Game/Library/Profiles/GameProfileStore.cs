@@ -5,7 +5,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GameProfileStore
     {
@@ -17,9 +17,9 @@ namespace XGameApp
             }
         }
 
-        internal const string FileName = "XGame.profiles.dat";
+        internal const string FileName = "XGameToolkit.profiles.dat";
 
-        private const string HeaderV5 = "XGAME_PROFILES_V5";
+        private const string HeaderV5 = "XGAMETOOLKIT_PROFILES_V5";
 
         private const string LolOptimizationStorageKey = "GameLolOptimizationV1";
 
@@ -153,7 +153,7 @@ namespace XGameApp
 
         public GameProfileStore(string dir)
         {
-            path = Path.Combine(dir, "XGame.profiles.dat");
+            path = Path.Combine(dir, "XGameToolkit.profiles.dat");
         }
 
         public List<GameProfile> LoadProfiles()
@@ -297,7 +297,7 @@ namespace XGameApp
             return true;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Action<int> BeforeReplaceForTest;
         internal Action<int> RetryWaitForTest;
 #endif
@@ -332,7 +332,7 @@ namespace XGameApp
                     {
                         try
                         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                             if (BeforeReplaceForTest != null) BeforeReplaceForTest(processedCount);
 #endif
                             if (!CommitAllowed(canCommit))
@@ -351,7 +351,7 @@ namespace XGameApp
                             {
                                 throw new ProfileCommitBusyException(ex);
                             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                             if (RetryWaitForTest != null) RetryWaitForTest(processedCount);
                             else
 #endif

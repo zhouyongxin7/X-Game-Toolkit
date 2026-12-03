@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class LolOptimizationService
     {
@@ -90,7 +90,7 @@ namespace XGameApp
                 WorkerLoop(generation);
             });
             worker.IsBackground = true;
-            worker.Name = "XGame LoL Runtime";
+            worker.Name = "XGameToolkit LoL Runtime";
             worker.Start();
         }
 

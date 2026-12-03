@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GameInstallScope
     {
@@ -404,7 +404,7 @@ namespace XGameApp
         {
             lock (sync)
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (testSnapshot != null) return testSnapshot;
 #endif
                 long ticks = DateTime.UtcNow.Ticks;
@@ -502,7 +502,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private static Snapshot testSnapshot;
 
         internal static IDisposable UseSnapshotForTest(IList<GameInstallRecord> records, IList<string> platformRoots)

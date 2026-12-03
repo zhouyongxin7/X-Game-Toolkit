@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode : IModeLockGameHost
     {
@@ -66,7 +66,7 @@ namespace XGameApp
             list.Add(Lang.T("t.gamemode.28"));
             list.Add(Lang.T("t.gamemode.29"));
             list.Add(Lang.T("lib.family.whitelist.note"));
-            list.Add("XGAME_WHITELIST_V4");
+            list.Add("XGAMETOOLKIT_WHITELIST_V4");
             List<WhitelistRule> list2 = new List<WhitelistRule>();
             string[] presetWhitelist = SystemProcessCatalog.PresetWhitelist;
             foreach (string value in presetWhitelist)

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 逐 exe 启动设置只通过这个接口读游戏模式的状态和请它记录 不直接碰 GameMode 的字段
     internal interface IExeLaunchSettingHost

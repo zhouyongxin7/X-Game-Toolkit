@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class PsRunner
     {

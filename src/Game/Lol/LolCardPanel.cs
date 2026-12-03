@@ -5,7 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class LolCardPanel : GameCardExtension
     {
@@ -634,7 +634,7 @@ namespace XGameApp
                             RefreshState(true);
                             if (!ok && !string.IsNullOrEmpty(error))
                             {
-                                XGameDialog.Warn(FindForm(), "XGAME AUTO", error);
+                                XGameToolkitDialog.Warn(FindForm(), "X Game Toolkit", error);
                             }
                         }
                     });
@@ -781,11 +781,11 @@ namespace XGameApp
             {
                 string body = PerformancePolicy.Text("请先完全退出 WeGame 和英雄联盟（包括仍在后台运行的相关进程），再点击“删除附加层”重试。", "Fully exit WeGame and League of Legends, including their background processes, then try Delete add-ons again.");
                 inspectUtc = DateTime.MinValue;
-                XGameDialog.Warn(FindForm(), Lang.T("col.btn.delete"), body);
+                XGameToolkitDialog.Warn(FindForm(), Lang.T("col.btn.delete"), body);
             }
             else
             {
-                if (!canDelete || !XGameDialog.Confirm(FindForm(), Lang.T("col.btn.delete"), Lang.T("col.addon.confirm"), DlgKind.Danger))
+                if (!canDelete || !XGameToolkitDialog.Confirm(FindForm(), Lang.T("col.btn.delete"), Lang.T("col.addon.confirm"), DlgKind.Danger))
                 {
                     return;
                 }
@@ -829,11 +829,11 @@ namespace XGameApp
                                 {
                                     if (success)
                                     {
-                                        XGameDialog.Info(FindForm(), "XGAME AUTO", message);
+                                        XGameToolkitDialog.Info(FindForm(), "X Game Toolkit", message);
                                     }
                                     else
                                     {
-                                        XGameDialog.Warn(FindForm(), "XGAME AUTO", message);
+                                        XGameToolkitDialog.Warn(FindForm(), "X Game Toolkit", message);
                                     }
                                 }
                             }

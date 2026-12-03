@@ -2,7 +2,7 @@ using System;
 using System.Security.AccessControl;
 using System.Security.Principal;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class UserMutexSecurity
     {

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GpuSampleDiagnostics
     {

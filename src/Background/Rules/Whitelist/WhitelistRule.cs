@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class WhitelistRule
     {
-        internal const string Header = "XGAME_WHITELIST_V4";
+        internal const string Header = "XGAMETOOLKIT_WHITELIST_V4";
 
         // 带服务白名单规则的旧文件用这个文件头 服务白名单已退役 读取时丢弃其中的 S 行并改写回 V4
-        internal const string RetiredServiceHeader = "XGAME_WHITELIST_V5";
+        internal const string RetiredServiceHeader = "XGAMETOOLKIT_WHITELIST_V5";
 
-        internal const string PreviousHeader = "XGAME_WHITELIST_V3";
+        internal const string PreviousHeader = "XGAMETOOLKIT_WHITELIST_V3";
 
-        internal const string LegacyHeader = "XGAME_WHITELIST_V2";
+        internal const string LegacyHeader = "XGAMETOOLKIT_WHITELIST_V2";
 
         private static readonly string[] UnsafeFamilyHosts = new string[45]
         {

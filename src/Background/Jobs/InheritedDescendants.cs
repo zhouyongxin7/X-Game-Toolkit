@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 后台治理释放某个进程时 找出它被压以后新建的子孙 交给 SuppressionCore 判断要不要一并写回
     // 只看同一会话 反作弊和 Windows 目录下的系统组件不碰 最多看 64 个 一层层往下找 子孙必须晚于各自的父进程和开始压的时间

@@ -2,15 +2,15 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-    // 核心类型备用探测用的 CPUID 读取 源码在 src/Native/XGameCpu.cpp
-    // 正式构建定义了 XGAME_EMBEDDED_NATIVE 导出就在 XGame.exe 主模块里 不写出也不加载任何文件
+    // 核心类型备用探测用的 CPUID 读取 源码在 src/Native/XGameToolkitCpu.cpp
+    // 正式构建定义了 XGAMETOOLKIT_EMBEDDED_NATIVE 导出就在 XGameToolkit.exe 主模块里 不写出也不加载任何文件
     // 测试构建只有 csc 没有链接这一步 把 NativeCpuImage.cs 里的 DLL 落盘后加载 落盘与核对见 NativeImageFile
     // 取不到导出时不用别的办法执行 CPUID 由调用方把结果记为未知
     internal static class NativeCpu
     {
-        internal const string FileName = "XGameCpu.dll";
+        internal const string FileName = "XGameToolkitCpu.dll";
         internal const int Abi = 1;
 
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int AbiFunction();
@@ -46,8 +46,8 @@ namespace XGameApp
 
         private static CpuidFunction Bind(IntPtr module, out string reason)
         {
-            IntPtr abiAddress = GetProcAddress(module, "XGameCpuAbi");
-            IntPtr cpuidAddress = GetProcAddress(module, "XGameCpuidEx");
+            IntPtr abiAddress = GetProcAddress(module, "XGameToolkitCpuAbi");
+            IntPtr cpuidAddress = GetProcAddress(module, "XGameToolkitCpuidEx");
             if (abiAddress == IntPtr.Zero || cpuidAddress == IntPtr.Zero) { reason = NativeEtw.LoadReason("原生组件缺少 CPUID 导出", "native component lacks CPUID exports"); return null; }
             int version = ((AbiFunction)Marshal.GetDelegateForFunctionPointer(abiAddress, typeof(AbiFunction)))();
             if (version != Abi) { reason = NativeEtw.LoadReason("CPUID 原生接口版本 " + version + " 与程序的 " + Abi + " 不符", "CPUID native ABI version " + version + " vs program " + Abi + " (mismatch)"); return null; }
@@ -55,7 +55,7 @@ namespace XGameApp
             return (CpuidFunction)Marshal.GetDelegateForFunctionPointer(cpuidAddress, typeof(CpuidFunction));
         }
 
-#if XGAME_EMBEDDED_NATIVE
+#if XGAMETOOLKIT_EMBEDDED_NATIVE
         private static CpuidFunction Load(out string reason)
         {
             try

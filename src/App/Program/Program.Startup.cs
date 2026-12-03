@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Security.Principal;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class Program
     {
@@ -60,7 +60,7 @@ namespace XGameApp
         {
             try
             {
-                using (EventWaitHandle eventWaitHandle = EventWaitHandle.OpenExisting("Global\\XGame_ShowPanel"))
+                using (EventWaitHandle eventWaitHandle = EventWaitHandle.OpenExisting("Global\\XGameToolkit_ShowPanel"))
                 {
                     eventWaitHandle.Set();
                     return;
@@ -78,7 +78,7 @@ namespace XGameApp
                 if (TaskHelper.TaskExists())
                 {
                     SetPendingPanelRequest(true);
-                    if (TaskHelper.Run("/Run /TN XGameAuto") != 0)
+                    if (TaskHelper.Run("/Run /TN XGameToolkitAuto") != 0)
                     {
                         SetPendingPanelRequest(false);
                     }
@@ -122,7 +122,7 @@ namespace XGameApp
             {
                 osOldBodyText += Lang.T("os.old.restorefail");
             }
-            XGameDialog.Warn(null, "XGAME AUTO", osOldBodyText);
+            XGameToolkitDialog.Warn(null, "X Game Toolkit", osOldBodyText);
             return true;
         }
 
@@ -141,7 +141,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static bool TryResetUserData(string dir, Func<bool> stopRuntime, out int files, out string failure, Action<string> progress = null)
         {
             files = 0;

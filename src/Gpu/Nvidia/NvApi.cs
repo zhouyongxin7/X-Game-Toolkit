@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class NvApi
     {
@@ -333,7 +333,7 @@ namespace XGameApp
         public static bool TryOpenSession(out IntPtr session)
         {
             session = IntPtr.Zero;
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             return false;
 #endif
             IDisposable disposable = GameNvNativeGate.Enter();
@@ -433,7 +433,7 @@ namespace XGameApp
                 }
                 DrsProfile drsProfile = default(DrsProfile);
                 drsProfile.Version = VersionOf<DrsProfile>(1);
-                drsProfile.ProfileName = "XGame - " + exeName;
+                drsProfile.ProfileName = "XGameToolkit - " + exeName;
                 DrsProfile profile2 = drsProfile;
                 if (drsCreateProfile(session, ref profile2, out profile) != 0 || profile == IntPtr.Zero)
                 {

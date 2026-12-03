@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 根据已核验的平台身份识别掌机 不根据电池 待机能力或 CPU 品牌猜测
     internal static class GamingHandheldDetection

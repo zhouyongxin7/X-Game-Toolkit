@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class FrameMemoryProtection
     {
@@ -276,7 +276,7 @@ namespace XGameApp
             return false;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static void SetPlatformForTest(IFrameThreadMemory adapter) { lock (gate) platform = adapter ?? new NativeFrameThreads(); }
 #endif
     }

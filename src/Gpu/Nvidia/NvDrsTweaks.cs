@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class NvDrsTweaks
     {
@@ -46,7 +46,7 @@ namespace XGameApp
 
         private static readonly INvDrsDriver Driver = new NativeNvDrsDriver();
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<uint> DriverVersionForTest;
 #endif
 
@@ -137,7 +137,7 @@ namespace XGameApp
 
         private static uint CurrentDriverVersion()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return DriverVersionForTest == null ? 0 : DriverVersionForTest();
 #endif
             return NvApi.DriverVersion();
@@ -403,7 +403,7 @@ namespace XGameApp
             return ApplyForGame(exePath, plan, out retryLater);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<long> RestoreClockForTest;
         static NvDrsTweaks()
         {
@@ -416,7 +416,7 @@ namespace XGameApp
 
         private static long RestoreClock()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RestoreClockForTest != null) return RestoreClockForTest();
 #endif
             return AutoCores.NowTicks;

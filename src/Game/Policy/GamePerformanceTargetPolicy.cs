@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GamePerformanceTargetPolicy
     {
@@ -36,7 +36,7 @@ namespace XGameApp
             "UnityCrashHandler32", "UnityCrashHandler64", "crashpad_handler", "WerFault", "WerFaultSecure", "QtWebEngineProcess", "cef_subprocess", "msedgewebview2", "DXSETUP", "vcredist_x86",
             "vcredist_x64"
         };
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<string, Metadata> MetadataForTest;
         internal static Func<long> ClockForTest;
         internal static void ResetForTest() { lock (gate) cache.Clear(); MetadataForTest = null; ClockForTest = null; }
@@ -44,7 +44,7 @@ namespace XGameApp
 
         private static long Now()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ClockForTest != null) return ClockForTest();
 #endif
             return DateTime.UtcNow.Ticks;
@@ -76,7 +76,7 @@ namespace XGameApp
                 }
             }
             Metadata metadata = null;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (true)
             {
                 try

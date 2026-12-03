@@ -6,7 +6,7 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class Program
     {
@@ -48,14 +48,14 @@ namespace XGameApp
                 mutex.ReleaseMutex();
                 mutex.Close();
                 SetPendingPanelRequest(!isAutostart);
-                if (TaskHelper.Run("/Run /TN XGameAuto") == 0)
+                if (TaskHelper.Run("/Run /TN XGameToolkitAuto") == 0)
                 {
                     return;
                 }
                 SetPendingPanelRequest(false);
                 try
                 {
-                    mutex = new Mutex(true, "Global\\XGame_SingleInstance", out createdNew);
+                    mutex = new Mutex(true, "Global\\XGameToolkit_SingleInstance", out createdNew);
                 }
                 catch
                 {
@@ -73,8 +73,8 @@ namespace XGameApp
             using (MainInstanceBootstrapLease originalMain = AcquireMainInstanceBootstrap(mutex))
             {
                 SharedSpiBootstrap.Prepare(originalMain);
-                EventWaitHandle showEvt = CreateSignalEvent("Global\\XGame_ShowPanel");
-                EventWaitHandle exitEvt = CreateSignalEvent("Global\\XGame_Exit");
+                EventWaitHandle showEvt = CreateSignalEvent("Global\\XGameToolkit_ShowPanel");
+                EventWaitHandle exitEvt = CreateSignalEvent("Global\\XGameToolkit_Exit");
                 Lang.Init();
                 try
                 {
@@ -105,7 +105,7 @@ namespace XGameApp
                 {
                 }
                 string dir = Paths.Data;
-                Logger.LogPath = Path.Combine(dir, "XGame.log");
+                Logger.LogPath = Path.Combine(dir, "XGameToolkit.log");
                 Logger.WritesEnabled = Settings.Load("LogWritesEnabled", true);
                 Logger.RuntimeIdentity();
                 ProtectedStorage.FlushReport();
@@ -239,7 +239,7 @@ namespace XGameApp
                 NativeEtw.RetireExtractedFiles();
                 if (jobAffinityRecovered)
                 {
-                    int suppressionRestored = SuppressionCore.HealFromCrash(Path.Combine(dir, "XGame.suppression.state"));
+                    int suppressionRestored = SuppressionCore.HealFromCrash(Path.Combine(dir, "XGameToolkit.suppression.state"));
                     if (suppressionRestored > 0) Logger.Log(() => Lang.T("log.program.2") + suppressionRestored + Lang.T("log.program.3"));
                 }
                 if (jobAffinityRecovered && !new AntiCheatAffinityLease().Recover()) Logger.Warn(Logger.Text("反作弊亲和性等待恢复", "AC AFFINITY recovery pending"));
@@ -276,7 +276,7 @@ namespace XGameApp
                 RetiredBackgroundCpuCap.Retire();
                 // 游戏漏洞缓解 OpenGL 多线程和存储电源已删掉 它们留下的恢复记录直接丢弃 免得卸载和重置一直报未还原
                 try { PerformanceActionStore.DiscardRemoved(); } catch { }
-                SuppressionCore core3 = new SuppressionCore(Path.Combine(dir, "XGame.suppression.state"));
+                SuppressionCore core3 = new SuppressionCore(Path.Combine(dir, "XGameToolkit.suppression.state"));
                 PeripheralUserKeywords.Load();
                 GameMode gameMode = new GameMode(dir, core3);
                 Tamer tamer = new Tamer(core3);
@@ -292,7 +292,7 @@ namespace XGameApp
                     // 只是暂时读不到 不清用户数据 停下已启动的部分后退出
                     tamer.Stop();
                     gameMode.Stop();
-                    XGameDialog.Error(null, Lang.T("store.savefatal.title"), Lang.F("store.readbusy.body", dir));
+                    XGameToolkitDialog.Error(null, Lang.T("store.savefatal.title"), Lang.F("store.readbusy.body", dir));
                     return;
                 }
                 if (gameMode.ProfileStoreSaveFailed)
@@ -302,9 +302,9 @@ namespace XGameApp
                     bool gameStopped = gameMode.Stop();
                     if (!gameMode.ProfileStoreUnreadable)
                     {
-                        XGameDialog.Error(null, Lang.T("store.savefatal.title"), Lang.F(tamerStopped && gameStopped ? "store.savefatal.body" : "store.savefatal.stopfail", dir));
+                        XGameToolkitDialog.Error(null, Lang.T("store.savefatal.title"), Lang.F(tamerStopped && gameStopped ? "store.savefatal.body" : "store.savefatal.stopfail", dir));
                     }
-                    else if (XGameDialog.Confirm(null, Lang.T("store.savefatal.title"), Lang.F("store.unreadable.body", dir), DlgKind.Warn,
+                    else if (XGameToolkitDialog.Confirm(null, Lang.T("store.savefatal.title"), Lang.F("store.unreadable.body", dir), DlgKind.Warn,
                         Lang.T("store.unreadable.aside"), Lang.T("store.unreadable.exit")))
                     {
                         try
@@ -313,7 +313,7 @@ namespace XGameApp
                         }
                         catch (Exception error)
                         {
-                            XGameDialog.Error(null, Lang.T("store.savefatal.title"), Lang.F("store.unreadable.asidefail", dir, error.Message));
+                            XGameToolkitDialog.Error(null, Lang.T("store.savefatal.title"), Lang.F("store.unreadable.asidefail", dir, error.Message));
                         }
                     }
                     return;
@@ -440,7 +440,7 @@ namespace XGameApp
                     {
                         try
                         {
-                            XGameDialog.Warn(panel.IsDisposed ? null : panel, "XGAME AUTO", PerformancePolicy.Text("安全退出未完成，恢复记录已保留", "Safe shutdown incomplete; recovery records retained") + "\r\n\r\n" + error.GetType().Name);
+                            XGameToolkitDialog.Warn(panel.IsDisposed ? null : panel, "X Game Toolkit", PerformancePolicy.Text("安全退出未完成，恢复记录已保留", "Safe shutdown incomplete; recovery records retained") + "\r\n\r\n" + error.GetType().Name);
                         }
                         finally
                         {
@@ -657,7 +657,7 @@ namespace XGameApp
                                 panel.Hide();
                                 panel.FinishRuntimeShutdown();
                                 dialog.FormClosed += delegate { SelfUpdateGate.End(); finishShutdown(); };
-                                dialog.ShowStoppedManual(error.Message + "\r\n" + PerformancePolicy.Text("守护已停止，请退出后重新打开 XGame。", "The guard has stopped. Exit and reopen XGame."));
+                                dialog.ShowStoppedManual(error.Message + "\r\n" + PerformancePolicy.Text("守护已停止，请退出后重新打开 XGameToolkit。", "The guard has stopped. Exit and reopen XGameToolkit."));
                             }
                             else
                             {
@@ -696,11 +696,11 @@ namespace XGameApp
                                 {
                                     if (warning)
                                     {
-                                        XGameDialog.Warn(panel, "XGAME AUTO", message);
+                                        XGameToolkitDialog.Warn(panel, "X Game Toolkit", message);
                                     }
                                     else
                                     {
-                                        XGameDialog.Success(panel, "XGAME AUTO", message);
+                                        XGameToolkitDialog.Success(panel, "X Game Toolkit", message);
                                     }
                                 }, finishShutdown);
                             }))
@@ -748,7 +748,7 @@ namespace XGameApp
                                     try
                                     {
                                         IWin32Window owner = (panel.IsDisposed ? null : panel);
-                                        XGameDialog.Error(owner, Lang.T("store.savefatal.title"), Lang.F(stopped ? "store.savefatal.body" : "store.savefatal.stopfail", dir));
+                                        XGameToolkitDialog.Error(owner, Lang.T("store.savefatal.title"), Lang.F(stopped ? "store.savefatal.body" : "store.savefatal.stopfail", dir));
                                     }
                                     finally
                                     {
@@ -805,7 +805,7 @@ namespace XGameApp
                             {
                                 DataOperationCompletion.CompleteReset(report, stopped, delegate(string message)
                                 {
-                                    XGameDialog.Warn(panel, "XGAME AUTO", message);
+                                    XGameToolkitDialog.Warn(panel, "X Game Toolkit", message);
                                 }, delegate
                                 {
                                     restartAfterReset = true;
@@ -974,7 +974,7 @@ namespace XGameApp
                         {
                             try
                             {
-                                icon.ShowBalloonTip(10000, "XGAME AUTO", msg, ToolTipIcon.Info);
+                                icon.ShowBalloonTip(10000, "X Game Toolkit", msg, ToolTipIcon.Info);
                             }
                             catch
                             {
@@ -1082,7 +1082,7 @@ namespace XGameApp
                                         {
                                             try
                                             {
-                                                icon.ShowBalloonTip(8000, "XGAME AUTO", Lang.F("bal.update", r.Latest), ToolTipIcon.Info);
+                                                icon.ShowBalloonTip(8000, "X Game Toolkit", Lang.F("bal.update", r.Latest), ToolTipIcon.Info);
                                             }
                                             catch
                                             {
@@ -1110,7 +1110,7 @@ namespace XGameApp
                 updTimer.Start();
                 if (!elevated)
                 {
-                    icon.ShowBalloonTip(8000, "XGAME AUTO", Lang.T("bal.noelev"), ToolTipIcon.Warning);
+                    icon.ShowBalloonTip(8000, "X Game Toolkit", Lang.T("bal.noelev"), ToolTipIcon.Warning);
                 }
                 icon.DoubleClick += delegate
                 {
@@ -1209,7 +1209,7 @@ namespace XGameApp
                 }
                 catch
                 {
-                    XGameDialog.Warn(null, "XGAME AUTO", Lang.T("wipe.restartfail"));
+                    XGameToolkitDialog.Warn(null, "X Game Toolkit", Lang.T("wipe.restartfail"));
                     return;
                 }
             }

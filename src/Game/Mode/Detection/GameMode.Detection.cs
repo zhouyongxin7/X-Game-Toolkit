@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode : IAutoAddHost, IRendererProbeHost
     {
@@ -329,7 +329,7 @@ namespace XGameApp
             RendererObservationStore store = rendererObservations;
             return store != null && store.IsEntryOnly(candidate.Profile.Id, candidate.RendererPath);
         }
-        // 只认 XGame 自己用画面提交和 GPU 3D 取证过的登记 exe 且文件未变 用户选的 exe 本身不算
+        // 只认 XGameToolkit 自己用画面提交和 GPU 3D 取证过的登记 exe 且文件未变 用户选的 exe 本身不算
         internal bool VerifiedGameExecutable(GameDetection candidate)
         {
             RendererObservationStore store = rendererObservations;
@@ -499,13 +499,13 @@ namespace XGameApp
             long frequency = Stopwatch.Frequency;
             return timestamp / frequency * 1000 + timestamp % frequency * 1000 / frequency;
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<int> RendererTestForeground;
         internal Func<GameDetection, bool> RendererTestIdentity;
 #endif
         private int RendererForegroundPid()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RendererTestForeground != null) return RendererTestForeground();
 #endif
             return GameSessionDetector.ForegroundPid();
@@ -559,7 +559,7 @@ namespace XGameApp
         {
             if (candidate == null || candidate.RendererPid <= 0 || candidate.RendererCreation <= 0)
                 return false;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RendererTestIdentity != null) return RendererTestIdentity(candidate);
 #endif
             GameProcessSnapshot identity;

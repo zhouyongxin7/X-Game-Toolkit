@@ -7,9 +7,9 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-    // 计划任务的 Job 可能让 XGame 启动的辅助进程（如英雄联盟大厅恢复器）随主进程一起退出 通过一次 WMI 交接确认已提权的后继进程脱离 Job 失败时保留当前实例
+    // 计划任务的 Job 可能让 XGameToolkit 启动的辅助进程（如英雄联盟大厅恢复器）随主进程一起退出 通过一次 WMI 交接确认已提权的后继进程脱离 Job 失败时保留当前实例
 
     internal static class AutostartJobHandoff
     {
@@ -225,7 +225,7 @@ namespace XGameApp
 
         private static string EventName(string token)
         {
-            return "Local\\XGame_JobHandoff_" + token;
+            return "Local\\XGameToolkit_JobHandoff_" + token;
         }
 
         [StructLayout(LayoutKind.Sequential)]

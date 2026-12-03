@@ -11,11 +11,11 @@ using System.Threading;
 using System.Windows.Forms;
 using System.Xml;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class TaskHelper
     {
-        public const string TaskName = "XGameAuto";
+        public const string TaskName = "XGameToolkitAuto";
 
         public const string AutostartArgument = "--autostart";
 
@@ -33,7 +33,7 @@ namespace XGameApp
         private static bool startupUiStopped;
         private static bool startupUiChanging;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal delegate int StartupRunForTest(string arguments, bool capture, out string stdout);
         internal static StartupRunForTest RunForTest;
 #endif
@@ -51,7 +51,7 @@ namespace XGameApp
 
         public static bool TaskExists()
         {
-            bool taskExists = Run("/Query /TN XGameAuto") == 0;
+            bool taskExists = Run("/Query /TN XGameToolkitAuto") == 0;
             return taskExists;
         }
 
@@ -60,7 +60,7 @@ namespace XGameApp
             lock (startupGate)
             {
                 string stdout;
-                bool taskRead = RunCore("/Query /TN XGameAuto /XML", true, out stdout) == 0;
+                bool taskRead = RunCore("/Query /TN XGameToolkitAuto /XML", true, out stdout) == 0;
                 bool taskEnabled = taskRead && StartupTaskEnabled(stdout);
                 cachedEnabled = (taskEnabled ? 1 : 0);
                 return taskEnabled;
@@ -154,7 +154,7 @@ namespace XGameApp
             int startupTaskFromXml = CreateStartupTaskFromXml(executable, arguments);
             if (startupTaskFromXml != 0 && allowFallback)
             {
-                startupTaskFromXml = Run("/Create /F /SC ONLOGON /RL HIGHEST /TN XGameAuto /TR " + QuoteCommandArgument(BuildStartupCommandLine(executable, arguments)));
+                startupTaskFromXml = Run("/Create /F /SC ONLOGON /RL HIGHEST /TN XGameToolkitAuto /TR " + QuoteCommandArgument(BuildStartupCommandLine(executable, arguments)));
             }
             if (startupTaskFromXml == 0)
             {
@@ -196,7 +196,7 @@ namespace XGameApp
                     return -1;
                 }
                 string path = (string.IsNullOrEmpty(Paths.Data) ? Path.GetTempPath() : Paths.Data);
-                combinedPath = Path.Combine(path, "XGame_" + Guid.NewGuid().ToString("N") + ".xml");
+                combinedPath = Path.Combine(path, "XGameToolkit_" + Guid.NewGuid().ToString("N") + ".xml");
                 byte[] preamble = Encoding.Unicode.GetPreamble();
                 byte[] bytes = Encoding.Unicode.GetBytes(startupTaskXml);
                 byte[] expected = new byte[preamble.Length + bytes.Length];
@@ -216,7 +216,7 @@ namespace XGameApp
                     if (read != expected.Length) throw new IOException("Startup task definition changed before import");
                     for (int i = 0; i < expected.Length; i++)
                         if (actual[i] != expected[i]) throw new IOException("Startup task definition changed before import");
-                    return Run("/Create /F /TN XGameAuto /XML \"" + combinedPath + "\"");
+                    return Run("/Create /F /TN XGameToolkitAuto /XML \"" + combinedPath + "\"");
                 }
             }
             catch (Exception ex)
@@ -268,7 +268,7 @@ namespace XGameApp
             }
             string xmlTextResult = XmlText(exePath);
             string nowText = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture);
-            return "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n  <RegistrationInfo><URI>\\XGameAuto</URI></RegistrationInfo>\r\n  <Principals><Principal id=\"Author\"><UserId>" + XmlText(value) + "</UserId><LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal></Principals>\r\n  <Settings><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><ExecutionTimeLimit>PT0S</ExecutionTimeLimit><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy></Settings>\r\n  <Triggers><LogonTrigger><StartBoundary>" + nowText + "</StartBoundary></LogonTrigger></Triggers>\r\n  <Actions Context=\"Author\"><Exec><Command>" + xmlTextResult + "</Command><Arguments>" + XmlText(arguments) + "</Arguments><WorkingDirectory>" + XmlText(Path.GetDirectoryName(exePath)) + "</WorkingDirectory></Exec></Actions>\r\n</Task>";
+            return "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n  <RegistrationInfo><URI>\\XGameToolkitAuto</URI></RegistrationInfo>\r\n  <Principals><Principal id=\"Author\"><UserId>" + XmlText(value) + "</UserId><LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal></Principals>\r\n  <Settings><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><ExecutionTimeLimit>PT0S</ExecutionTimeLimit><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy></Settings>\r\n  <Triggers><LogonTrigger><StartBoundary>" + nowText + "</StartBoundary></LogonTrigger></Triggers>\r\n  <Actions Context=\"Author\"><Exec><Command>" + xmlTextResult + "</Command><Arguments>" + XmlText(arguments) + "</Arguments><WorkingDirectory>" + XmlText(Path.GetDirectoryName(exePath)) + "</WorkingDirectory></Exec></Actions>\r\n</Task>";
         }
 
         private static string XmlText(string value)
@@ -337,7 +337,7 @@ namespace XGameApp
         {
             lock (startupGate)
             {
-                int runResult = Run("/Delete /F /TN XGameAuto");
+                int runResult = Run("/Delete /F /TN XGameToolkitAuto");
                 if (runResult == 0)
                 {
                     cachedEnabled = 0;
@@ -414,7 +414,7 @@ namespace XGameApp
                 invokeMemberResult = typeFromProgID.InvokeMember("GetFolder", BindingFlags.InvokeMethod, null, instance, new object[1] { "\\" });
                 try
                 {
-                    invokeMemberResult2 = invokeMemberResult.GetType().InvokeMember("GetTask", BindingFlags.InvokeMethod, null, invokeMemberResult, new object[1] { "XGameAuto" });
+                    invokeMemberResult2 = invokeMemberResult.GetType().InvokeMember("GetTask", BindingFlags.InvokeMethod, null, invokeMemberResult, new object[1] { "XGameToolkitAuto" });
                     return (invokeMemberResult2 == null) ? null : new bool?(true);
                 }
                 catch (Exception innerException)
@@ -468,7 +468,7 @@ namespace XGameApp
                         return;
                     }
                     string stdout;
-                    if (RunCore("/Query /TN XGameAuto /XML", true, out stdout) != 0)
+                    if (RunCore("/Query /TN XGameToolkitAuto /XML", true, out stdout) != 0)
                     {
                         Logger.Info(() => Lang.T("log.taskhelper.1"));
                         return;
@@ -669,7 +669,7 @@ namespace XGameApp
             lock (startupGate)
             {
                 string xml;
-                if (RunCore("/Query /TN XGameAuto /XML", true, out xml) == 0)
+                if (RunCore("/Query /TN XGameToolkitAuto /XML", true, out xml) == 0)
                 {
                     if (string.IsNullOrWhiteSpace(ParseTaskCommandXml(xml)) || ParseTaskArgumentsXml(xml) == null) throw new IOException("The startup task could not be read safely.");
                     return xml;
@@ -752,7 +752,7 @@ namespace XGameApp
                 try
                 {
                     File.WriteAllText(path, xml, Encoding.Unicode);
-                    if (Run("/Create /F /TN XGameAuto /XML " + QuoteCommandArgument(path)) != 0) throw new IOException("The startup task could not be written. " + LastSchtasksError);
+                    if (Run("/Create /F /TN XGameToolkitAuto /XML " + QuoteCommandArgument(path)) != 0) throw new IOException("The startup task could not be written. " + LastSchtasksError);
                     cachedEnabled = StartupTaskEnabled(xml) ? 1 : 0;
                     Settings.SaveStr("AutostartExe", ParseTaskCommandXml(xml));
                 }
@@ -764,7 +764,7 @@ namespace XGameApp
         {
             if (originalXml == null)
             {
-#if XGAME_SELFTEST && XGAME_UPDATE_INSTALLER_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
                 if (SelfUpdateInstaller.FixtureRoot != null) return true;
 #endif
                 return ReadStartupTaskPresence() == false;
@@ -772,7 +772,7 @@ namespace XGameApp
             lock (startupGate)
             {
                 string xml;
-                if (RunCore("/Query /TN XGameAuto /XML", true, out xml) != 0) return false;
+                if (RunCore("/Query /TN XGameToolkitAuto /XML", true, out xml) != 0) return false;
                 return string.Equals(ParseTaskCommandXml(xml), executable, StringComparison.OrdinalIgnoreCase)
                     && string.Equals(ParseTaskArgumentsXml(xml), BuildStartupArguments(dataDirectory), StringComparison.OrdinalIgnoreCase)
                     && StartupTaskEnabled(xml) == StartupTaskEnabled(originalXml)
@@ -785,7 +785,7 @@ namespace XGameApp
             command = null;
             arguments = null;
             string stdout;
-            if (RunCore("/Query /TN XGameAuto /XML", true, out stdout) != 0)
+            if (RunCore("/Query /TN XGameToolkitAuto /XML", true, out stdout) != 0)
             {
                 return false;
             }
@@ -887,7 +887,7 @@ namespace XGameApp
         {
             stdout = null;
             lastSchtasksError = null;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RunForTest != null) return RunForTest(arguments, capture, out stdout);
             lastSchtasksError = "Scheduled task operations must be mocked in self-tests";
             return -1;

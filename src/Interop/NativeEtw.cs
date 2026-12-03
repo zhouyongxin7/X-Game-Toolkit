@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
-    // 完整采集和渲染规则采集的原生前置处理 源码见 src/Native/XGameEtw.cpp
-    // 正式构建由 build.cmd 把原生代码链进 XGame.exe
+    // 完整采集和渲染规则采集的原生前置处理 源码见 src/Native/XGameToolkitEtw.cpp
+    // 正式构建由 build.cmd 把原生代码链进 XGameToolkit.exe
     // 测试构建由 NativeImageFile 落盘核对并加载内嵌镜像
     internal static class NativeEtw
     {
-        internal const string FileName = "XGameEtw.dll";
+        internal const string FileName = "XGameToolkitEtw.dll";
         internal const int Abi = 7;
 
         internal const byte KindSwitch = 1, KindReady = 2, KindPresent = 3, KindOrderReversed = 4,
@@ -18,7 +18,7 @@ namespace XGameApp
         internal const int FaultNone = 0, FaultSystemEvents = 1, FaultCpu = 2, FaultMemory = 3, FaultReader = 4, FaultRecords = 5,
             FaultProcesses = 6, FaultLayout = 7;
 
-        // 以下五个结构和 XGameEtw.cpp 一一对应 加载时按 PvEtwLayout 报回的大小核对
+        // 以下五个结构和 XGameToolkitEtw.cpp 一一对应 加载时按 PvEtwLayout 报回的大小核对
         [StructLayout(LayoutKind.Sequential)]
         internal struct Config
         {
@@ -143,7 +143,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_EMBEDDED_NATIVE
+#if XGAMETOOLKIT_EMBEDDED_NATIVE
         private static Api Load(out string reason)
         {
             try
@@ -178,7 +178,7 @@ namespace XGameApp
                     if (!OldImageDirectory(directory)) continue;
                     try
                     {
-                        foreach (string name in new[] { FileName, "XGameGuard.exe" })
+                        foreach (string name in new[] { FileName, "XGameToolkitGuard.exe" })
                         {
                             string file = Path.Combine(directory, name);
                             if (File.Exists(file) && (File.GetAttributes(file) & FileAttributes.ReparsePoint) == 0) File.Delete(file);
@@ -275,7 +275,7 @@ namespace XGameApp
 
         [DllImport("kernel32.dll", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
         private static extern IntPtr GetProcAddress(IntPtr module, string name);
-#if !XGAME_EMBEDDED_NATIVE
+#if !XGAMETOOLKIT_EMBEDDED_NATIVE
 
         private const uint LoadLibrarySearchSystem32 = 0x00000800;
 
@@ -310,7 +310,7 @@ namespace XGameApp
         internal static int LiveForTest { get { lock (live) return live.Count; } }
 
         // threads 是本次采集固定的游戏线程集合 consumerCpuMs 与 propertyReader 都在消费线程上调用
-        // propertyReader 必须是带 UnmanagedFunctionPointer 的委托 签名与 XGameEtw.cpp 的 PropertyReading 一致 且不能抛出异常
+        // propertyReader 必须是带 UnmanagedFunctionPointer 的委托 签名与 XGameToolkitEtw.cpp 的 PropertyReading 一致 且不能抛出异常
         // 原生留下的游戏相关记录上限 和回放的关系状态块容量相同 到了就整窗作废 原因和回放超出状态块上限一样
         internal static int EmergencyRecordsForTest = 0;
         internal static int EmergencyRecords

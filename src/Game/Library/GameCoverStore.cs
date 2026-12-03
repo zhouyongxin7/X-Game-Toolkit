@@ -10,7 +10,7 @@ using System.Security;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GameCoverStore
     {

@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal enum SecurityProductState { Active, Inactive, Unknown }
 

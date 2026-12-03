@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GpuInventory
     {
@@ -139,7 +139,7 @@ namespace XGameApp
                 GpuAdapter[] adapters;
                 try
                 {
-#if XGAME_DELTA_FORCE_GPU_CHECKS
+#if XGAMETOOLKIT_DELTA_FORCE_GPU_CHECKS
                     adapters = ReadForTest();
 #else
                     adapters = Build();
@@ -209,7 +209,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_DELTA_FORCE_GPU_CHECKS
+#if XGAMETOOLKIT_DELTA_FORCE_GPU_CHECKS
         internal static Func<GpuAdapter[]> ReadForTest;
 
         internal static void ResetForTest()

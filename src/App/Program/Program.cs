@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class Program
     {
@@ -78,7 +78,7 @@ namespace XGameApp
                 };
                 if (SelfUpdateInstaller.IsUncoordinatedStartupBlocked(args))
                 {
-                    XGameDialog.Warn(null, "XGAME", PerformancePolicy.Text("更新正在进行，请等待更新窗口完成。", "An update is in progress. Please wait for the update window to finish."));
+                    XGameToolkitDialog.Warn(null, "X Game Toolkit", PerformancePolicy.Text("更新正在进行，请等待更新窗口完成。", "An update is in progress. Please wait for the update window to finish."));
                     return;
                 }
                 if (jobHandoff != null ? !AutostartJobHandoff.Adopt(jobHandoff) : AutostartJobHandoff.TryHandOff(args))
@@ -90,7 +90,7 @@ namespace XGameApp
                 Mutex mutex = null;
                 try
                 {
-                    mutex = new Mutex(true, "Global\\XGame_SingleInstance", out createdNew);
+                    mutex = new Mutex(true, "Global\\XGameToolkit_SingleInstance", out createdNew);
                 }
                 catch
                 {
@@ -98,7 +98,7 @@ namespace XGameApp
                 }
                 if (!createdNew && TryReplaceOlderInstance())
                 {
-                    createdNew = RecreateSingleInstanceMutex(ref mutex, "Global\\XGame_SingleInstance");
+                    createdNew = RecreateSingleInstanceMutex(ref mutex, "Global\\XGameToolkit_SingleInstance");
                 }
                 if (createdNew)
                 {

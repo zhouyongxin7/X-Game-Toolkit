@@ -1,6 +1,6 @@
 // 由 tools/Build-Native.ps1 根据 src/Native/XGameCpu.cpp 生成 不要手改
 #if !XGAME_EMBEDDED_NATIVE
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class NativeCpuImage
     {

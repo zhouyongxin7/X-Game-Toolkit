@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -123,12 +123,12 @@ namespace XGameApp
             stickyMiss = 0;
             stickyGraceOnly = false;
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<int, GameProcessSnapshot> RendererTestStickyIdentity;
 #endif
         private bool TryStickyIdentity(int pid, out string name, out long creation)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (RendererTestStickyIdentity != null)
             {
                 GameProcessSnapshot identity = RendererTestStickyIdentity(pid);

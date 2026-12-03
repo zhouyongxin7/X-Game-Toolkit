@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 单凭进程名不能确认它是独立服务 纳管前要同时核对会话 0 服务表和正式安装位置
 

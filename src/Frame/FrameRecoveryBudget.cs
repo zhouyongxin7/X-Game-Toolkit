@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 同一恢复操作的所有调用方共用该阶段 轮询不能创建新阶段
     internal static class FrameRecoveryBudget

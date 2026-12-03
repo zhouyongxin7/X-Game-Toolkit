@@ -5,7 +5,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 查找额度属于真实客户端身份 父进程和恢复辅助进程共用 设置刷新及服务对象重建不能补充次数
     internal static class LolCredentialLookupBudget
@@ -18,10 +18,10 @@ namespace XGameApp
         private static readonly Dictionary<string, Client> storageFailures = new Dictionary<string, Client>(StringComparer.Ordinal);
         private static readonly object observationGate = new object();
         private static readonly Dictionary<string, Client> observedClients = new Dictionary<string, Client>(StringComparer.Ordinal);
-#if XGAME_SELFTEST
-        private const string MutexName = "Local\\XGame_LolCredentialLookupBudgetFixtureV1";
+#if XGAMETOOLKIT_SELFTEST
+        private const string MutexName = "Local\\XGameToolkit_LolCredentialLookupBudgetFixtureV1";
 #else
-        private const string MutexName = "Global\\XGame_LolCredentialLookupBudgetV1";
+        private const string MutexName = "Global\\XGameToolkit_LolCredentialLookupBudgetV1";
 #endif
 
         private sealed class Client
@@ -37,7 +37,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static void ResetStorageFailuresForTest()
         { lock (failureGate) storageFailures.Clear(); lock (observationGate) observedClients.Clear(); }
 #endif

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -345,12 +345,12 @@ namespace XGameApp
             }
             return isBlocked;
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<string, bool> EnvironmentReadyForTest;
 #endif
         private bool EnvironmentApplyReady(string key)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (EnvironmentReadyForTest != null) return EnvironmentReadyForTest(key);
             if (key == "maint") return Native.IsElevated();
             if (key == "rsr") return AdlxTweaks.RsrSupported();

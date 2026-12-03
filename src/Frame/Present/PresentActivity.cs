@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 根据运行时及内核的 Present 事件识别画面提交者 不依赖图形接口类型 文件名 启动器和窗口都不能证明提交归属
 
@@ -192,7 +192,7 @@ namespace XGameApp
         {
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (PropertyForTest != null) return PropertyForTest(ref record, bytes, data);
 #endif
                 if (bytes > propertyBuffer.Length || data == IntPtr.Zero) return 87;
@@ -276,7 +276,7 @@ namespace XGameApp
         private static bool WindowRoot(ulong handle, out ulong root, out int owner)
         {
             root = 0; owner = 0;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WindowOwnerForTest != null) { root = handle; owner = WindowOwnerForTest(handle); return owner > 0; }
 #endif
             if (handle == 0) return false;
@@ -296,7 +296,7 @@ namespace XGameApp
 
         private static bool SameSession(int pid, uint session)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WindowOwnerForTest != null) return true;
 #endif
             uint value;
@@ -337,7 +337,7 @@ namespace XGameApp
         private static extern uint TdhGetProperty(ref Native.EventRecord record, uint contextCount, IntPtr context, uint count,
             ref FrameCoordinationSampler.Property property, uint bytes, byte[] data);
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<ulong, int> WindowOwnerForTest;
         internal delegate uint PropertyHook(ref Native.EventRecord record, uint bytes, IntPtr data);
         // 合成事件没有系统清单 测试从事件数据里按约定位置给出 Flags

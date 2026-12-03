@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class FamilyBoundary
     {

@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class Paths
     {
@@ -34,19 +34,19 @@ namespace XGameApp
             string directoryName = Path.GetDirectoryName(Application.ExecutablePath);
             if (IsPortable(directoryName))
             {
-                Data = Path.Combine(directoryName, "XGameAuto.Data");
+                Data = Path.Combine(directoryName, "XGameToolkitAuto.Data");
                 Directory.CreateDirectory(Data);
                 return;
             }
             try
             {
-                string xgameAutoPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "XGameAuto");
-                Directory.CreateDirectory(xgameAutoPath);
-                Data = xgameAutoPath;
+                string xgametoolkitAutoPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "XGameToolkitAuto");
+                Directory.CreateDirectory(xgametoolkitAutoPath);
+                Data = xgametoolkitAutoPath;
             }
             catch
             {
-                Data = Path.Combine(directoryName, "XGameAuto.Data");
+                Data = Path.Combine(directoryName, "XGameToolkitAuto.Data");
                 Directory.CreateDirectory(Data);
             }
         }
@@ -93,7 +93,7 @@ namespace XGameApp
         {
             try
             {
-                if (!File.Exists(Path.Combine(exeDir, "XGame.portable")))
+                if (!File.Exists(Path.Combine(exeDir, "XGameToolkit.portable")))
                 {
                     return false;
                 }

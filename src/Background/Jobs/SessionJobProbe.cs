@@ -6,7 +6,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 自动启动交接时读出本进程所在作业的限制与成员 只用来在启动日志里区分现代待机的系统会话作业和其他作业
     internal sealed class SessionJobFacts

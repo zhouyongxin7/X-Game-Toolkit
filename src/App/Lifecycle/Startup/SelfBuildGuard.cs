@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class SelfBuildGuard
     {

@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GameNvProfileLease : IDisposable
     {
@@ -160,7 +160,7 @@ namespace XGameApp
 
         private static string OwnName(string executable)
         {
-            return "XGame.Game." + GameNvText.Hash(Encoding.UTF8.GetBytes(executable.ToUpperInvariant())).Substring(0, 32);
+            return "XGameToolkit.Game." + GameNvText.Hash(Encoding.UTF8.GetBytes(executable.ToUpperInvariant())).Substring(0, 32);
         }
 
         private static GameNvInspection Result(GameNvPending state, GameNvProfile profile = null, string name = "", bool own = false, IDictionary<uint, uint> targets = null, IDictionary<uint, GameNvSetting> originals = null, IDictionary<uint, GameNvProfileDecision> decisions = null, bool productPolicyEvaluated = false, string originalPlanHash = null)
@@ -298,7 +298,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST && XGAME_GAME_NV_PROFILE_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_GAME_NV_PROFILE_CHECKS
         internal static GameNvProfileLease PrepareMechanismForTest(GameNvPrelaunchPlan originalPlan, string ownStore, IGameNvRuntimeAdmission originalAdmission, IGameNvProfileWriter fakeBackend)
         { return PrepareIsolated(originalPlan, ownStore, originalAdmission, fakeBackend, true); }
         internal static GameNvProfileLease PrepareProductPolicyForTest(GameNvPrelaunchPlan originalPlan, string ownStore, IGameNvRuntimeAdmission originalAdmission, IGameNvProfileWriter fakeBackend)

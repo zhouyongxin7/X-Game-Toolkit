@@ -5,17 +5,17 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class LibraryIgnoreTransaction
     {
-        internal const string ReceiptFileName = "XGame.library-ignore.txn";
+        internal const string ReceiptFileName = "XGameToolkit.library-ignore.txn";
 
-        internal const string FileName = "XGame.library-ignore.txn";
+        internal const string FileName = "XGameToolkit.library-ignore.txn";
 
-        internal const string IgnoreFileName = "XGame.autoignore.txt";
+        internal const string IgnoreFileName = "XGameToolkit.autoignore.txt";
 
-        private const string Header = "XGAME_LIBRARY_IGNORE_TXN_V1";
+        private const string Header = "XGAMETOOLKIT_LIBRARY_IGNORE_TXN_V1";
 
         private const int MaxReceiptBytes = 8388608;
 
@@ -31,15 +31,15 @@ namespace XGameApp
 
         internal bool RecoveryPending { get { return recoveryPending; } private set { recoveryPending = value; } }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Action<string> BeforeWriteForTest;
 #endif
 
         internal LibraryIgnoreTransaction(string directory, GameProfileStore profileStore)
         {
             store = profileStore;
-            profilePath = Path.Combine(directory, "XGame.profiles.dat");
-            ignorePath = Path.Combine(directory, "XGame.autoignore.txt");
+            profilePath = Path.Combine(directory, "XGameToolkit.profiles.dat");
+            ignorePath = Path.Combine(directory, "XGameToolkit.autoignore.txt");
             receiptPath = Path.Combine(directory, ReceiptFileName);
             RecoveryPending = File.Exists(receiptPath);
         }
@@ -79,7 +79,7 @@ namespace XGameApp
                     WriteAtomic(ignorePath, nextIgnore, "apply-ignore-only", canCommit);
                     return true;
                 }
-                string joinResult = string.Join("\n", "XGAME_LIBRARY_IGNORE_TXN_V1", hashResult, hashResult2, Encode(optional), Encode(nextIgnore));
+                string joinResult = string.Join("\n", "XGAMETOOLKIT_LIBRARY_IGNORE_TXN_V1", hashResult, hashResult2, Encode(optional), Encode(nextIgnore));
                 byte[] bytes3 = Encoding.UTF8.GetBytes(joinResult + "\n" + Hash(Encoding.UTF8.GetBytes(joinResult)));
                 if (bytes3.Length > MaxReceiptBytes)
                 {
@@ -121,7 +121,7 @@ namespace XGameApp
                     throw new FormatException("Oversized library receipt");
                 }
                 string[] getStringParts = new UTF8Encoding(false, true).GetString(File.ReadAllBytes(receiptPath)).Split('\n');
-                if (getStringParts.Length != 6 || getStringParts[0] != "XGAME_LIBRARY_IGNORE_TXN_V1" || Hash(Encoding.UTF8.GetBytes(string.Join("\n", getStringParts, 0, 5))) != getStringParts[5])
+                if (getStringParts.Length != 6 || getStringParts[0] != "XGAMETOOLKIT_LIBRARY_IGNORE_TXN_V1" || Hash(Encoding.UTF8.GetBytes(string.Join("\n", getStringParts, 0, 5))) != getStringParts[5])
                 {
                     throw new FormatException("Invalid library receipt");
                 }
@@ -176,7 +176,7 @@ namespace XGameApp
 
         private void BeforeWrite(string phase)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BeforeWriteForTest != null) BeforeWriteForTest(phase);
 #endif
         }

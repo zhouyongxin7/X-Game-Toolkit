@@ -5,7 +5,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class RendererObservationStore
     {
@@ -25,9 +25,9 @@ namespace XGameApp
             internal long CheckedTicks;
         }
 
-        internal const string FileName = "XGame.renderer-observations.dat";
+        internal const string FileName = "XGameToolkit.renderer-observations.dat";
 
-        private const string Header = "XGAME_RENDER_ACTIVITY_V1";
+        private const string Header = "XGAMETOOLKIT_RENDER_ACTIVITY_V1";
 
         private const int MaxRecords = 2048;
 
@@ -71,7 +71,7 @@ namespace XGameApp
 
         internal RendererObservationStore(string directory)
         {
-            path = Path.Combine(directory, "XGame.renderer-observations.dat");
+            path = Path.Combine(directory, "XGameToolkit.renderer-observations.dat");
             Load();
         }
 
@@ -304,7 +304,7 @@ namespace XGameApp
                 {
                     using (StreamWriter streamWriter = new StreamWriter(fileStream, new UTF8Encoding(false)))
                     {
-                        streamWriter.WriteLine("XGAME_RENDER_ACTIVITY_V1");
+                        streamWriter.WriteLine("XGAMETOOLKIT_RENDER_ACTIVITY_V1");
                         // 入口行写在前面 读取到记录上限停下时它们已经读完
                         foreach (KeyValuePair<string, List<string>> pair in entryOnly)
                             foreach (string entry in pair.Value)
@@ -359,7 +359,7 @@ namespace XGameApp
                 }
                 using (StreamReader streamReader = new StreamReader(path, new UTF8Encoding(false, true)))
                 {
-                    if (streamReader.ReadLine() != "XGAME_RENDER_ACTIVITY_V1")
+                    if (streamReader.ReadLine() != "XGAMETOOLKIT_RENDER_ACTIVITY_V1")
                     {
                         return;
                     }

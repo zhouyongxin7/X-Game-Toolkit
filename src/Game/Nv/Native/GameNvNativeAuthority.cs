@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GameNvNativeAuthority : IDisposable
     {
@@ -49,7 +49,7 @@ namespace XGameApp
 
         internal static GameNvNativeAuthority ForRecovery(GameNvCanonicalStore store, GameNvRecoveryIdentity original)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             throw new InvalidOperationException("Synthetic sources cannot issue native recovery authority");
 #endif
             if (store == null || original == null)

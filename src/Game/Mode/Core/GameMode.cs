@@ -4,7 +4,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -362,7 +362,7 @@ namespace XGameApp
 
         private Timer loopWatchdog;
 
-        internal static readonly string[] RetiredIrqObservationFiles = new string[4] { "XGame.irq-sessions.dat", "XGame.irq-sessions.dat.*.tmp", "irq-adjustment-*.xml", "irq-adjustment-*.xml.*.tmp" };
+        internal static readonly string[] RetiredIrqObservationFiles = new string[4] { "XGameToolkit.irq-sessions.dat", "XGameToolkit.irq-sessions.dat.*.tmp", "irq-adjustment-*.xml", "irq-adjustment-*.xml.*.tmp" };
 
         private readonly Dictionary<string, long> envNextAttempt = new Dictionary<string, long>(StringComparer.Ordinal);
 
@@ -539,7 +539,7 @@ namespace XGameApp
 
         private string repGame;
 
-        private long repXGameCpuStart;
+        private long repXGameToolkitCpuStart;
 
         private string repProfileId;
 

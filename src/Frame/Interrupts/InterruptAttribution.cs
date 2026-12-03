@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class InterruptAttribution : IDisposable
     {
@@ -55,9 +55,9 @@ namespace XGameApp
         private const int ErrorInvalidParameter = 87;
         private const int ErrorNoSystemResources = 1450;
 
-        private const string SessionName = "XGameInterruptProbe";
+        private const string SessionName = "XGameToolkitInterruptProbe";
 
-        private const string AliveEventName = "Global\\XGame_InterruptProbeAlive";
+        private const string AliveEventName = "Global\\XGameToolkit_InterruptProbeAlive";
 
         internal const int BucketCount = 13;
 
@@ -790,7 +790,7 @@ namespace XGameApp
 
         private static IntPtr AllocProps(uint enableFlags)
         {
-            int scaledValue = ("XGameInterruptProbe".Length + 1) * 2;
+            int scaledValue = ("XGameToolkitInterruptProbe".Length + 1) * 2;
             int allocPropsValue = Marshal.SizeOf(typeof(Native.EventTraceProperties)) + scaledValue + 16;
             IntPtr intPtr = Marshal.AllocHGlobal(allocPropsValue);
             for (int i = 0; i < allocPropsValue; i++)

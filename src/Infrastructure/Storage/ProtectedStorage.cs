@@ -5,14 +5,14 @@ using System.Security.AccessControl;
 using System.Security.Principal;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 早期测试版把数据目录和设置注册表锁成仅管理员可写 与线程绑定的恢复记录冲突 启动时识别这种锁并还原成继承的默认权限
     internal static class ProtectedStorage
     {
         internal const string MarkerName = "StorageProtectedV1";
 
-        private const string RegistryPath = "Software\\XGameAuto";
+        private const string RegistryPath = "Software\\XGameToolkitAuto";
 
         private static readonly List<string> report = new List<string>();
 
@@ -32,7 +32,7 @@ namespace XGameApp
         // 启动时调用 日志还没就绪 结果先攒着 由 FlushReport 写出
         internal static void ReleaseAtStartup(string dataDir)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return;
 #else
             SecurityIdentifier user;
@@ -49,7 +49,7 @@ namespace XGameApp
             List<string> dirs = new List<string>();
             if (IsDedicatedDataDirectory(dataDir)) dirs.Add(Path.GetFullPath(dataDir));
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            if (!string.IsNullOrEmpty(local)) dirs.Add(Path.Combine(local, "XGameAuto"));
+            if (!string.IsNullOrEmpty(local)) dirs.Add(Path.Combine(local, "XGameToolkitAuto"));
             foreach (string dir in dirs) released &= ReleaseDirectory(dir, user);
             if (released) ClearMarker();
 #endif
@@ -75,7 +75,7 @@ namespace XGameApp
         {
             if (string.IsNullOrWhiteSpace(dir)) return false;
             string name = Path.GetFileName(Path.GetFullPath(dir).TrimEnd('\\', '/'));
-            return string.Equals(name, "XGameAuto", StringComparison.OrdinalIgnoreCase) || string.Equals(name, "XGameAuto.Data", StringComparison.OrdinalIgnoreCase);
+            return string.Equals(name, "XGameToolkitAuto", StringComparison.OrdinalIgnoreCase) || string.Equals(name, "XGameToolkitAuto.Data", StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool ReleaseRegistry(SecurityIdentifier user)

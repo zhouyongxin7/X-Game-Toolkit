@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 异步所有者在准入时报告等待 ThreadStatic 恢复状态不会传递到工作线程
     internal sealed class RecoveryAttemptTrace : IDisposable

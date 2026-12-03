@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 后台资源 Job 的系统调用
     // 目标进程保留只读锚点 崩溃后按名称解除限额

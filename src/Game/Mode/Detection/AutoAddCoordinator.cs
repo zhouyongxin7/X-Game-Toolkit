@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 自动入库只通过这个接口读游戏模式的状态和请它做事 不直接碰 GameMode 的字段
     internal interface IAutoAddHost
@@ -66,7 +66,7 @@ namespace XGameApp
             this.host = host;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<long> NowForTest;
         internal Func<int> ForegroundForTest;
         internal Func<ForegroundGameWindowSnapshot> WindowForTest;
@@ -115,7 +115,7 @@ namespace XGameApp
             }
             int pid = window.Pid;
             long now = DateTime.UtcNow.Ticks;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (NowForTest != null) now = NowForTest();
 #endif
             if (now < gateTicks)
@@ -234,7 +234,7 @@ namespace XGameApp
             string path = identity.Path;
             GpuSampleDiagnostics diagnostics = null;
             Dictionary<int, double> dictionary;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (GpuForTest != null) dictionary = GpuForTest(() => Canceled(epoch));
             else
 #endif
@@ -409,7 +409,7 @@ namespace XGameApp
         }
         private bool ForegroundWindow(out ForegroundGameWindowSnapshot window)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (WindowForTest != null) { window = WindowForTest(); return window != null && window.Pid > 0; }
             if (ForegroundForTest != null)
             {
@@ -425,7 +425,7 @@ namespace XGameApp
             identity = null;
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (IdentityForTest != null)
                 {
                     identity = IdentityForTest(pid);

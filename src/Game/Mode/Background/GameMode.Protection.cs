@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -354,7 +354,7 @@ namespace XGameApp
                 numericValue ^= 0xA;
                 numericValue *= 1099511628211L;
             }
-            return "XGAME_WHITELIST_END|" + serializedRules.Count + "|" + numericValue.ToString("X16");
+            return "XGAMETOOLKIT_WHITELIST_END|" + serializedRules.Count + "|" + numericValue.ToString("X16");
         }
         internal static bool IsActiveFamilyChildStart(GameDetection detection, ProcessChange change, int ownerSession)
         {

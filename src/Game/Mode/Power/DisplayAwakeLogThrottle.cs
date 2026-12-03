@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 保持亮屏的 applied 和 restored 日志限频 每局开头清零 实例归 GameMode 所有
     // 自己不加锁 调用方都持有游戏模式的 sync
@@ -11,7 +11,7 @@ namespace XGameApp
         private bool finalRestoreLogged;
         private string recoveryState;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<long> NowForTest;
 #endif
 
@@ -55,7 +55,7 @@ namespace XGameApp
                 return false;
             }
             long ticks = DateTime.UtcNow.Ticks;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (NowForTest != null) ticks = NowForTest();
 #endif
             long lastLogTicks = ((state == "applied") ? appliedLogTicks : restoredLogTicks);

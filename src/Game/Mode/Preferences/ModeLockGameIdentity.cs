@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 模式锁只通过这个接口问游戏库 不直接碰 GameMode 的字段
     internal interface IModeLockGameHost

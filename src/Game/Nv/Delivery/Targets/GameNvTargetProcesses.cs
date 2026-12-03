@@ -2,13 +2,13 @@ using System;
 using System.Diagnostics;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GameNvTargetProcesses
     {
         internal static GameNvTargetPhase Phase(string path, int session)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             throw new InvalidOperationException("Real game process enumeration is forbidden in isolated checks");
 #endif
             if (session < 0)

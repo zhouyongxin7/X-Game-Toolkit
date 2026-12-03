@@ -1,7 +1,7 @@
 using System;
 using System.Drawing;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal struct GameLibraryRowLayout
     {

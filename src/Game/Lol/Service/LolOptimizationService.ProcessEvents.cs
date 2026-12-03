@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class LolOptimizationService
     {

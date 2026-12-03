@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // NVIDIA 档案的重试账本只通过这个接口读游戏模式的状态和请它做事 不直接碰 GameMode 的字段
     internal interface INvDriverRetryHost

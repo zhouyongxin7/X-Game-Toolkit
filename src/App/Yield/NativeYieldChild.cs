@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class NativeYieldChild
     {

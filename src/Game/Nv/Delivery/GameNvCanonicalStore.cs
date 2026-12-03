@@ -8,7 +8,7 @@ using System.Security.Principal;
 using System.Text;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GameNvCanonicalStore
     {
@@ -38,7 +38,7 @@ namespace XGameApp
 
         internal static GameNvCanonicalStore Open(string dataRoot)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             throw new InvalidOperationException("Native NVIDIA owner discovery is forbidden in isolated checks");
 #endif
             string value;
@@ -63,7 +63,7 @@ namespace XGameApp
             return new GameNvCanonicalStore(dataRoot, value, GameNvText.Hash(Encoding.UTF8.GetBytes(result.ToString("N") + "\n" + value)), true);
         }
 
-#if XGAME_SELFTEST && XGAME_GAME_NV_PROFILE_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_GAME_NV_PROFILE_CHECKS
         internal static GameNvCanonicalStore ForTest(string root, string actor, string machine)
         { return new GameNvCanonicalStore(root, actor, machine, false); }
 #endif
@@ -410,7 +410,7 @@ namespace XGameApp
             }
         }
 
-#if XGAME_SELFTEST && XGAME_GAME_NV_PROFILE_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_GAME_NV_PROFILE_CHECKS
         internal static bool RootAbsentForTest(string dataRoot, Func<string, FileAttributes> attributes)
         {
             try { return !DirectoryPresent(Path.Combine(Path.GetFullPath(dataRoot), Folder), attributes); }

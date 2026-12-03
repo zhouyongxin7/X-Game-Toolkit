@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -519,7 +519,7 @@ namespace XGameApp
             if (CapturingSessionRecovery) return RunAutomaticRestore(key, restore, out skipped, out reason);
             return RunAutomaticRestoreCore(key, restore, out skipped, out reason, session);
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal void ClearEnvRetryStateForTest() { ClearEnvRetryState(); }
 #endif
         private void ClearEnvRetryState()
@@ -555,7 +555,7 @@ namespace XGameApp
         {
             return EnvStep("services", false, pending || hasResidue(), null, restore);
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal bool ProbeEffPauseServices { get { return EffPauseServices; } }
         internal bool ProbeOptionalServicesRequested { get { return OptionalServicesRequested; } }
         internal bool StepConfiguredOptionalServicesForTest(bool applied, OptionalServicePauseEngine engine)
@@ -566,7 +566,7 @@ namespace XGameApp
 #endif
         private static bool RestorePowerPlan()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (PowerRestoreForTest != null) return PowerRestoreForTest();
 #endif
             return PowerPlan.Restore();

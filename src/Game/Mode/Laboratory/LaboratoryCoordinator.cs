@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 实验室只通过这个接口读游戏模式的状态和锁 不直接碰 GameMode 的字段
     internal interface ILaboratoryHost
@@ -75,7 +75,7 @@ namespace XGameApp
         internal bool Restore()
         {
             if (session != null) return session.WaitForRestore(8000);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return true;
 #else
             lock (host.PowerApplyGate) return LaboratorySession.Recover();

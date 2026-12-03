@@ -4,15 +4,15 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class Settings
     {
-        internal const string Key = "Software\\XGameAuto";
+        internal const string Key = "Software\\XGameToolkitAuto";
 
         internal const string GpuIdentityReceiptKey = "MonitoringGpuIdentityTraceV1";
 
-        internal const string GpuIdentitySessionPattern = "\\AXGame\\.GpuIdentity\\.[0-9]+\\.[0-9a-f]{32}\\z";
+        internal const string GpuIdentitySessionPattern = "\\AXGameToolkit\\.GpuIdentity\\.[0-9]+\\.[0-9a-f]{32}\\z";
 
         private static readonly object writeSync = new object();
 
@@ -26,7 +26,7 @@ namespace XGameApp
 
         private static int readCacheGeneration = -1;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         private static Dictionary<string, object> transientValues;
 
         internal static void UseTransientStoreForCurrentProcess()
@@ -46,7 +46,7 @@ namespace XGameApp
         }
 #endif
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Action<string> BeforePreferenceDeleteForTest;
         internal static Action AfterTransientResetForTest;
         internal static Action<string> BeforeStrictStringReadForTest;
@@ -98,7 +98,7 @@ namespace XGameApp
                     List<string> list = new List<string>();
                     try
                     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         if (transientValues != null)
                         {
                             foreach (string name in new List<string>(transientValues.Keys))
@@ -223,7 +223,7 @@ namespace XGameApp
             value = fallback;
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (BeforeStrictBoolReadForTest != null) BeforeStrictBoolReadForTest(name);
 #endif
                 object value2 = ReadValue(name);
@@ -249,31 +249,31 @@ namespace XGameApp
 
         private static RegistryKey ProfiledOpen()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (!RegistryRootIsolatedForTest) throw new InvalidOperationException("Self-tests cannot open the real user settings registry.");
 #endif
-            return Registry.CurrentUser.OpenSubKey("Software\\XGameAuto");
+            return Registry.CurrentUser.OpenSubKey("Software\\XGameToolkitAuto");
         }
 
         private static RegistryKey ProfiledCreate()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (!RegistryRootIsolatedForTest) throw new InvalidOperationException("Self-tests cannot create the real user settings registry.");
 #endif
-            return Registry.CurrentUser.CreateSubKey("Software\\XGameAuto");
+            return Registry.CurrentUser.CreateSubKey("Software\\XGameToolkitAuto");
         }
 
         private static RegistryKey ProfiledOpenWritable()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (!RegistryRootIsolatedForTest) throw new InvalidOperationException("Self-tests cannot write the real user settings registry.");
 #endif
-            return Registry.CurrentUser.OpenSubKey("Software\\XGameAuto", true);
+            return Registry.CurrentUser.OpenSubKey("Software\\XGameToolkitAuto", true);
         }
 
         private static object ReadValue(string name)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             lock (writeSync)
             {
                 if (transientValues != null)
@@ -364,10 +364,10 @@ namespace XGameApp
                     {
                         return;
                     }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (BeforeValueWriteForTest != null) BeforeValueWriteForTest(name);
 #endif
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (transientValues != null)
                     {
                         transientValues.Remove(name);
@@ -409,10 +409,10 @@ namespace XGameApp
                     {
                         return false;
                     }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (BeforeValueWriteForTest != null) BeforeValueWriteForTest(name);
 #endif
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (transientValues != null)
                     {
                         transientValues.Remove(name);
@@ -430,7 +430,7 @@ namespace XGameApp
                             registryKey.DeleteValue(name, false);
                             if (durable)
                             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                                 if (BeforeFlushForTest != null) BeforeFlushForTest(name);
 #endif
                                 registryKey.Flush();
@@ -458,7 +458,7 @@ namespace XGameApp
             {
                 return false;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             try
             {
                 if (BeforeStoredNamesReadForTest != null) BeforeStoredNamesReadForTest(prefix);
@@ -468,7 +468,7 @@ namespace XGameApp
                 return false;
             }
 #endif
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             lock (writeSync)
             {
                 if (transientValues != null)
@@ -551,7 +551,7 @@ namespace XGameApp
             present = false;
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (BeforeStrictStringReadForTest != null) BeforeStrictStringReadForTest(name);
 #endif
                 object value2 = ReadValue(name);
@@ -635,7 +635,7 @@ namespace XGameApp
                     {
                         return false;
                     }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (transientValues != null)
                     {
                         transientValues[PresentProbeReceiptKey] = valueOffset;
@@ -664,7 +664,7 @@ namespace XGameApp
         internal static bool SaveGpuIdentityReceipt(string value)
         {
             string valueOffset = value ?? "";
-            if (valueOffset.Length == 0 || Regex.IsMatch(valueOffset, "\\AXGame\\.GpuIdentity\\.[0-9]+\\.[0-9a-f]{32}\\z"))
+            if (valueOffset.Length == 0 || Regex.IsMatch(valueOffset, "\\AXGameToolkit\\.GpuIdentity\\.[0-9]+\\.[0-9a-f]{32}\\z"))
             {
                 lock (writeSync)
                 {
@@ -672,7 +672,7 @@ namespace XGameApp
                     {
                         try
                         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                             if (BeforeStringWriteForTest != null) BeforeStringWriteForTest(GpuIdentityReceiptKey);
 #endif
                             string value2;
@@ -680,7 +680,7 @@ namespace XGameApp
                             {
                                 return false;
                             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                             if (transientValues != null)
                             {
                                 transientValues[GpuIdentityReceiptKey] = valueOffset;
@@ -728,7 +728,7 @@ namespace XGameApp
                     string value = val ?? "";
                     try
                     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         if (BeforeStringWriteForTest != null) BeforeStringWriteForTest(name);
 #endif
                         string value2;
@@ -736,7 +736,7 @@ namespace XGameApp
                         {
                             return false;
                         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                         if (transientValues != null)
                         {
                             transientValues[name] = value;
@@ -752,7 +752,7 @@ namespace XGameApp
                             registryKey.SetValue(name, value, RegistryValueKind.String);
                             if (durable || RecoveryRecordKeys.Contains(name))
                             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                                 if (BeforeFlushForTest != null) BeforeFlushForTest(name);
 #endif
                                 registryKey.Flush();
@@ -788,10 +788,10 @@ namespace XGameApp
                     {
                         return false;
                     }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (BeforeValueWriteForTest != null) BeforeValueWriteForTest(name);
 #endif
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (transientValues != null)
                     {
                         transientValues[name] = val ? 1 : 0;
@@ -807,7 +807,7 @@ namespace XGameApp
                                 throw new InvalidOperationException(Lang.T("t.settings.1"));
                             }
                             registryKey.SetValue(name, val ? 1 : 0, RegistryValueKind.DWord);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                             if (durable && BeforeFlushForTest != null) BeforeFlushForTest(name);
 #endif
                             if (durable) registryKey.Flush();

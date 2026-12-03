@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class SuppressionCore
     {
-        internal const string FocusJobPrefix = "Local\\XGame.BackgroundFocusJob.V1.";
+        internal const string FocusJobPrefix = "Local\\XGameToolkit.BackgroundFocusJob.V1.";
 
         private sealed class FocusJobReceipt
         {

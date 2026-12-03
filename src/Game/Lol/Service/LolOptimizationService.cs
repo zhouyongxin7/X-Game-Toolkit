@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class LolOptimizationService : IDisposable
     {
         private readonly ProcessActionFailureBudget headlessFailures = new ProcessActionFailureBudget();
         private readonly HashSet<string> exitedHeadlessLeases = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<string, bool, Func<bool>, string> FindLolRootForTest;
         internal Func<string, string, bool, Func<bool>, string> FindWeGameRootForTest;
 #endif

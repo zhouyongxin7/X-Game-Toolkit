@@ -5,7 +5,7 @@ using System.Security.Principal;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class Program
     {
@@ -81,7 +81,7 @@ namespace XGameApp
             return mainInstanceBootstrapLease;
         }
 
-#if XGAME_MAIN_INSTANCE_BOOTSTRAP_CHECKS
+#if XGAMETOOLKIT_MAIN_INSTANCE_BOOTSTRAP_CHECKS
         internal static MainInstanceBootstrapLease AcquireMainInstanceBootstrapForTest(Mutex ownedMutex)
         { return AcquireMainInstanceBootstrap(ownedMutex); }
 
@@ -196,7 +196,7 @@ namespace XGameApp
                         if (process3.SessionId == sessionId)
                         {
                             FileVersionInfo fileVersionInfo = process3.MainModule.FileVersionInfo;
-                            if (IsOlderXGameInstance(fileVersionInfo.ProductName, fileVersionInfo.CompanyName, fileVersionInfo.FileVersion))
+                            if (IsOlderXGameToolkitInstance(fileVersionInfo.ProductName, fileVersionInfo.CompanyName, fileVersionInfo.FileVersion))
                             {
                                 fileVersion = fileVersionInfo.FileVersion;
                             }
@@ -220,7 +220,7 @@ namespace XGameApp
                 }
                 try
                 {
-                    using (EventWaitHandle eventWaitHandle = EventWaitHandle.OpenExisting("Global\\XGame_Exit"))
+                    using (EventWaitHandle eventWaitHandle = EventWaitHandle.OpenExisting("Global\\XGameToolkit_Exit"))
                     {
                         eventWaitHandle.Set();
                     }
@@ -248,10 +248,10 @@ namespace XGameApp
             }
         }
 
-        internal static bool IsOlderXGameInstance(string product, string company, string version)
+        internal static bool IsOlderXGameToolkitInstance(string product, string company, string version)
         {
             Version result;
-            if (string.Equals(product, "XGame Auto", StringComparison.OrdinalIgnoreCase) && string.Equals(company, "bdth", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(version) && Version.TryParse(NormalizeVersion(version), out result))
+            if (string.Equals(product, "XGameToolkit Auto", StringComparison.OrdinalIgnoreCase) && string.Equals(company, "bdth", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(version) && Version.TryParse(NormalizeVersion(version), out result))
             {
                 return CompareVersions(App.Version, version) > 0;
             }

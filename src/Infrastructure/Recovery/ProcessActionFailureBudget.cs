@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 采样或写入失败与正常未命中分别计预算 缓存淘汰不能退还写入次数
     internal sealed class ProcessActionFailureBudget

@@ -6,7 +6,7 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -1046,7 +1046,7 @@ namespace XGameApp
             NotifyAntiCheatSession();
             NotifyCorePlacementChanged();
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal void ProbeSessionBegin(string game) { ReportBegin(game); }
 
         internal void ProbeSessionTrack(int pid, string name) { ReportTrack(pid, name); }
@@ -1070,7 +1070,7 @@ namespace XGameApp
                 ResetBackgroundFocusGame();
                 repGame = game;
                 repStart = Stopwatch.GetTimestamp();
-                repXGameCpuStart = currentProcessCpuTicksResult;
+                repXGameToolkitCpuStart = currentProcessCpuTicksResult;
                 repProfileId = ((activeDetection != null && activeDetection.Profile != null) ? activeDetection.Profile.Id : null);
             }
         }
@@ -1146,7 +1146,7 @@ namespace XGameApp
             Dictionary<int, string> dictionary2;
             Dictionary<int, long> dictionary3;
             Dictionary<int, long> dictionary4;
-            long repXGameCpuStartSnapshot;
+            long repXGameToolkitCpuStartSnapshot;
             lock (sync)
             {
                 repGameSnapshot = repGame;
@@ -1156,13 +1156,13 @@ namespace XGameApp
                 dictionary2 = new Dictionary<int, string>(repProc);
                 dictionary3 = new Dictionary<int, long>(repCreation);
                 dictionary4 = new Dictionary<int, long>(repSealed);
-                repXGameCpuStartSnapshot = repXGameCpuStart;
+                repXGameToolkitCpuStartSnapshot = repXGameToolkitCpuStart;
                 repCpu.Clear();
                 repCreation.Clear();
                 repProc.Clear();
                 repSealed.Clear();
                 repGame = null;
-                repXGameCpuStart = 0L;
+                repXGameToolkitCpuStart = 0L;
                 repProfileId = null;
             }
             if (repGameSnapshot == null)
@@ -1212,9 +1212,9 @@ namespace XGameApp
                 repDoneText += Lang.F("rep.top", value3Snapshot, FmtCpu(numericValue2));
             }
             long currentProcessCpuTicksResult = CurrentProcessCpuTicks();
-            long cpuTicks = ((repXGameCpuStartSnapshot > 0 && currentProcessCpuTicksResult >= repXGameCpuStartSnapshot) ? (currentProcessCpuTicksResult - repXGameCpuStartSnapshot) : 0);
+            long cpuTicks = ((repXGameToolkitCpuStartSnapshot > 0 && currentProcessCpuTicksResult >= repXGameToolkitCpuStartSnapshot) ? (currentProcessCpuTicksResult - repXGameToolkitCpuStartSnapshot) : 0);
             double averageCpuPercentResult = AverageCpuPercent(cpuTicks, timeSpan);
-            repDoneText += Lang.F("rep.xgame.cpu", averageCpuPercentResult.ToString("0.00", CultureInfo.InvariantCulture));
+            repDoneText += Lang.F("rep.xgametoolkit.cpu", averageCpuPercentResult.ToString("0.00", CultureInfo.InvariantCulture));
             Logger.Info(() => Lang.T("log.gamemodesession.1") + repDoneText);
             if (!(timeSpan.TotalSeconds >= 60.0))
             {

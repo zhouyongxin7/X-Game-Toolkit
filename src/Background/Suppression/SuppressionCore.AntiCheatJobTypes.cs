@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal interface IAntiCheatJobPlatform
     {
@@ -18,7 +18,7 @@ namespace XGameApp
 
     internal static class AntiCheatJobIdentity
     {
-        internal const string Prefix = "Local\\XGame.AntiCheat.V1.";
+        internal const string Prefix = "Local\\XGameToolkit.AntiCheat.V1.";
         internal static string Name(int pid, long birth)
         {
             if (pid <= 0 || birth <= 0) return null;

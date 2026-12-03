@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -511,12 +511,12 @@ namespace XGameApp
             return SaveCoreConfiguration(profileId, expected, rawRule, enabled, plan,
                 plan != null && ManualCorePlan.Parse(expected) != null && enabled == "1", CriticalThreadRule.Parse(rawRule));
         }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<PerformancePreset, bool> LaneSupportedForTest;
 #endif
         internal static bool LaneSupported(PerformancePreset mode)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (LaneSupportedForTest != null) return LaneSupportedForTest(mode);
 #endif
             return !IsHandheld(mode);

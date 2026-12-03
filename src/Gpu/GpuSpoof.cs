@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 显卡设备名称的读写和设备重启 测试换成内存实现 正式版走 64 位注册表视图和 SetupAPI
     internal interface IGpuNameStore
@@ -129,7 +129,7 @@ namespace XGameApp
         private static readonly Dictionary<string, long> restartedAfterRestore =
             new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static IGpuNameStore StoreForTest;
 
         internal static Func<Dictionary<string, string>> VisibleNamesForTest;
@@ -174,7 +174,7 @@ namespace XGameApp
 
         private static bool IsHandheld()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return HandheldForTest != null && HandheldForTest();
 #else
             return GamingHandheldDetection.Detected;
@@ -183,7 +183,7 @@ namespace XGameApp
 
         private static LaboratoryEppDeviceKind ChassisKind()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return ChassisForTest == null ? LaboratoryEppDeviceKind.Unknown : ChassisForTest.Read();
 #else
             return LaboratoryEppEligibility.ReadChassisKind();
@@ -404,7 +404,7 @@ namespace XGameApp
             return snapshot;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static bool Apply(GpuSpoofTier tier, out string error, Func<bool> sessionBlocked = null)
         {
             bool rebootRequired;
@@ -619,13 +619,13 @@ namespace XGameApp
         // 三角洲客户端在运行时不重启显卡 游戏会丢失显卡设备直接退出
         internal static readonly string[] GameProcessNames = new string[2] { "DeltaForceClient-Win64-Shipping", "DeltaForceClient" };
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<bool> GameRunningForTest;
 #endif
 
         public static bool GameRunning()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (GameRunningForTest != null) return GameRunningForTest();
 #endif
             foreach (string name in GameProcessNames)
@@ -733,7 +733,7 @@ namespace XGameApp
                 {
                     Dictionary<string, Entry> entries = LoadLedger();
                     if (entries.Count != 0) return true;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (StoreForTest == null) return false;
 #endif
                     GpuInventory.Refresh();

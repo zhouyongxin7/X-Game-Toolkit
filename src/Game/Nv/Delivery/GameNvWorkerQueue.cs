@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GameNvWorkerQueue
     {

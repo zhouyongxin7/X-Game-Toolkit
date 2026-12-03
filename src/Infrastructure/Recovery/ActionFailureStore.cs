@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class ActionFailureStore
     {
@@ -34,7 +34,7 @@ namespace XGameApp
 
         private static bool migrated;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         static ActionFailureStore() { Settings.AfterTransientResetForTest += ReloadForTest; }
         internal static Func<string, string, bool> SaveForTest;
         internal static Func<DateTime> ClockForTest;
@@ -223,7 +223,7 @@ namespace XGameApp
 
         private static bool Save(string key, string text, bool durable = true)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (SaveForTest != null)
             {
                 string observedForTest;
@@ -578,7 +578,7 @@ namespace XGameApp
         private static ActionFailureRecord NewRecord(string action, string target, string reason, string environmentContext)
         {
             DateTime utcNow = DateTime.UtcNow;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ClockForTest != null) utcNow = ClockForTest().ToUniversalTime();
 #endif
             ActionFailureRecord actionFailureRecord = new ActionFailureRecord();

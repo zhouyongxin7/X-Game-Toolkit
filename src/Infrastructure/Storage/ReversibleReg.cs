@@ -1,11 +1,11 @@
 using System;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class ReversibleReg
     {
-        public const string Absent = "__xgame_absent__";
+        public const string Absent = "__xgametoolkit_absent__";
 
         private const char AppliedSep = '\u001f';
 
@@ -103,7 +103,7 @@ namespace XGameApp
         {
             if (value == null)
             {
-                return "__xgame_absent__";
+                return "__xgametoolkit_absent__";
             }
             if (kind == RegistryValueKind.Binary)
             {
@@ -137,7 +137,7 @@ namespace XGameApp
             value = null;
             try
             {
-                if (repr.Length == 0 || repr == "__xgame_absent__")
+                if (repr.Length == 0 || repr == "__xgametoolkit_absent__")
                 {
                     return false;
                 }
@@ -252,7 +252,7 @@ namespace XGameApp
             }
             string originalPartResult = OriginalPart(value4);
             string appliedPartResult = AppliedPart(value4);
-            bool originalAbsent = originalPartResult == "__xgame_absent__";
+            bool originalAbsent = originalPartResult == "__xgametoolkit_absent__";
             object fromBase64StringResult = null;
             if (!originalAbsent)
             {

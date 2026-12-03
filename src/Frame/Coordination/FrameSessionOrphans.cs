@@ -4,17 +4,17 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 属主进程已不在的本产品实时会话没有消费者 缓冲写满放久了会让新开的同类会话整窗丢事件
     // 会话名里带属主进程编号 属主仍在或查不清时一律不动 回执管理的会话照旧由 Heal 处理
     internal static class FrameSessionOrphans
     {
-        private static readonly Regex Owned = new Regex(@"\AXGame\.(PresentProbe|FrameCoordination|GpuIdentity)\.([0-9]+)\.[0-9a-f]{32}\z", RegexOptions.CultureInvariant);
+        private static readonly Regex Owned = new Regex(@"\AXGameToolkit\.(PresentProbe|FrameCoordination|GpuIdentity)\.([0-9]+)\.[0-9a-f]{32}\z", RegexOptions.CultureInvariant);
         private const int MaxSessions = 64, NameChars = 1024;
         private static long nextSweepTicks;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<int, bool?> OwnerAliveForTest;
         internal static Func<List<string>> SessionsForTest;
         internal static Func<string, int> StopForTest;
@@ -53,16 +53,16 @@ namespace XGameApp
 
         private static bool ActiveForTest(string name)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ActiveForTestHook != null) return ActiveForTestHook(name);
 #endif
             return FrameCoordinationTrace.ActiveSessionName(name);
         }
 
-        // 编号被别的程序复用时 它的映像路径里没有 XGame 产品和测试程序都在带 XGame 的路径下
+        // 编号被别的程序复用时 它的映像路径里没有 XGameToolkit 产品和测试程序都在带 XGameToolkit 的路径下
         private static bool? OwnerAlive(int pid)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (OwnerAliveForTest != null) return OwnerAliveForTest(pid);
 #endif
             IntPtr handle = Native.OpenProcess(0x1000, false, pid);
@@ -75,14 +75,14 @@ namespace XGameApp
                 var image = new System.Text.StringBuilder(1024);
                 uint length = (uint)image.Capacity;
                 if (!QueryFullProcessImageNameW(handle, 0, image, ref length)) return null;
-                return image.ToString().IndexOf("XGame", StringComparison.OrdinalIgnoreCase) >= 0;
+                return image.ToString().IndexOf("XGameToolkit", StringComparison.OrdinalIgnoreCase) >= 0;
             }
             finally { Native.CloseHandle(handle); }
         }
 
         private static int Stop(string name)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (StopForTest != null) return StopForTest(name);
 #endif
             int size = Marshal.SizeOf(typeof(Native.EventTraceProperties)) + NameChars * 4;
@@ -108,7 +108,7 @@ namespace XGameApp
         private static List<string> Sessions(int slots, out bool more)
         {
             more = false;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (SessionsForTest != null) return SessionsForTest();
 #endif
             var names = new List<string>();

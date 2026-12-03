@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 电源计划守护只通过这个接口读游戏模式的会话状态和请它做事 不直接碰 GameMode 的字段
     internal interface IPowerMaintenanceHost

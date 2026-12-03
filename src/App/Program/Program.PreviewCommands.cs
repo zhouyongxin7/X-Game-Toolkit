@@ -6,7 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static partial class Program
     {
@@ -73,10 +73,10 @@ namespace XGameApp
                 }
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                string dataValue = Path.Combine(Path.GetTempPath(), "XGameShot_" + Process.GetCurrentProcess().Id);
+                string dataValue = Path.Combine(Path.GetTempPath(), "XGameToolkitShot_" + Process.GetCurrentProcess().Id);
                 Directory.CreateDirectory(dataValue);
                 Paths.Data = dataValue;
-                Logger.LogPath = Path.Combine(dataValue, "XGame.log");
+                Logger.LogPath = Path.Combine(dataValue, "XGameToolkit.log");
                 int pageIndex = ((args.Length >= 3) ? int.Parse(args[2]) : 0);
                 SuppressionCore core = new SuppressionCore();
                 try
@@ -148,7 +148,7 @@ namespace XGameApp
                 Lang.Init();
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                Logger.LogPath = Path.Combine(Paths.Data, "XGame.preview.log");
+                Logger.LogPath = Path.Combine(Paths.Data, "XGameToolkit.preview.log");
                 SuppressionCore core2 = new SuppressionCore();
                 GameMode gameMode3 = new GameMode(Paths.Data, core2);
                 gameMode3.Enabled = Settings.Load("GameModeOn", true);

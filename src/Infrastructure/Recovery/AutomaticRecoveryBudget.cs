@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 主动恢复预算用尽后仍保留所有权 只有真实的新会话或配置阶段才可选择另一份预算
 

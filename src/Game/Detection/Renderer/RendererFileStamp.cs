@@ -1,6 +1,6 @@
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class RendererFileStamp
     {
@@ -8,7 +8,7 @@ namespace XGameApp
 
         internal long WriteTicks;
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static System.Action<string> BeforeReadForTest;
 #endif
 
@@ -16,7 +16,7 @@ namespace XGameApp
         {
             try
             {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (BeforeReadForTest != null) BeforeReadForTest(path);
 #endif
                 FileInfo fileInfo = new FileInfo(path);

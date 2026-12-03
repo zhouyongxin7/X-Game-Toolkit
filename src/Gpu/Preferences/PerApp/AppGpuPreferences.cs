@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class AppGpuPreferences
     {
@@ -117,7 +117,7 @@ namespace XGameApp
 
             private static void RefuseNativeInTests()
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 throw new InvalidOperationException("App GPU preference native access requires an injected test double.");
 #endif
             }

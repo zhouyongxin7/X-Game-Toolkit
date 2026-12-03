@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 语音软件对局中常开着 压到最低优先级容易卡语音 按进程名内置保护 不靠出声检测
     // 只认进程名与本机绝对路径映像文件名一致的进程 不扩大到同目录的其他程序

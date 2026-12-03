@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 白名单页手动添加的外设关键词 存在设置里 启动时载入外设目录
     // 内置名单认不出的杂牌驱动 用户填个品牌名或驱动名就能按外设保护

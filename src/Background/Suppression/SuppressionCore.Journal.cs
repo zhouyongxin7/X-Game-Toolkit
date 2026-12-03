@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class SuppressionCore
     {
@@ -110,7 +110,7 @@ namespace XGameApp
                 + FocusJobJournalSuffix(entry) + ResourceJobJournalSuffix(entry);
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Action<string, string, bool> BeforeJournalPublishForTest;
 #endif
 
@@ -121,7 +121,7 @@ namespace XGameApp
                 try
                 {
                     bool replaceExisting = File.Exists(destinationPath);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     Action<string, string, bool> beforePublish = BeforeJournalPublishForTest;
                     if (beforePublish != null) beforePublish(temporaryPath, destinationPath, replaceExisting);
 #endif
@@ -151,7 +151,7 @@ namespace XGameApp
             try
             {
                 List<string> lines = new List<string>();
-                lines.Add("XGAME_SUPPRESSION_V1");
+                lines.Add("XGAMETOOLKIT_SUPPRESSION_V1");
                 foreach (KeyValuePair<int, Entry> item in map)
                 {
                     Entry entry = item.Value;
@@ -242,7 +242,7 @@ namespace XGameApp
             try
             {
                 string[] allLines = File.ReadAllLines(journalPath, Encoding.UTF8);
-                if (allLines.Length == 0 || allLines[0] != "XGAME_SUPPRESSION_V1")
+                if (allLines.Length == 0 || allLines[0] != "XGAMETOOLKIT_SUPPRESSION_V1")
                 {
                     return;
                 }
@@ -470,11 +470,11 @@ namespace XGameApp
             if (!GameAffinityJobLease.Recover(out jobReason)) return 0;
             int processedCount = 0;
             List<string> unsettledLines = new List<string>();
-            unsettledLines.Add("XGAME_SUPPRESSION_V1");
+            unsettledLines.Add("XGAMETOOLKIT_SUPPRESSION_V1");
             try
             {
                 string[] allLines = File.ReadAllLines(statePath, Encoding.UTF8);
-                if (allLines.Length == 0 || allLines[0] != "XGAME_SUPPRESSION_V1")
+                if (allLines.Length == 0 || allLines[0] != "XGAMETOOLKIT_SUPPRESSION_V1")
                 {
                     return 0;
                 }

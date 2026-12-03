@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 只在 ETW 消费者退出后的摘要阶段让出执行机会 继续处理原样本 不重新采集或消耗新次数
     internal sealed class CaptureProcessingPacer

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class SuppressionCore
     {
@@ -270,7 +270,7 @@ namespace XGameApp
 
         internal const string SelfProtectedDetail = "self-protected";
 
-        public const string StateFileName = "XGame.suppression.state";
+        public const string StateFileName = "XGameToolkit.suppression.state";
 
         internal const string FailureAction = "BackgroundSuppression";
 

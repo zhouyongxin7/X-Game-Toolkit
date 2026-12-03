@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<string, IntPtr, long?> BoostActionReadForTest;
         internal static Func<string, IntPtr, long, int> BoostActionWriteForTest;
         internal static Func<IntPtr, long, int> BoostActionIdentityForTest;
@@ -15,14 +15,14 @@ namespace XGameApp
 #endif
         private static int BoostActionIdentity(IntPtr handle, long creation)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BoostActionIdentityForTest != null) return BoostActionIdentityForTest(handle, creation);
 #endif
             return Native.QueryProcessIdentityState(handle, creation);
         }
         private static string BoostActionTarget(IntPtr handle)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BoostActionPathForTest != null)
             {
                 string pathForTest = BoostActionPathForTest(handle);
@@ -46,7 +46,7 @@ namespace XGameApp
         }
         private static long? ReadBoostAction(string action, IntPtr handle)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BoostActionReadForTest != null) return BoostActionReadForTest(action, handle);
 #endif
             switch (action)
@@ -94,7 +94,7 @@ namespace XGameApp
         }
         private static int WriteBoostAction(string action, IntPtr handle, long value)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BoostActionWriteForTest != null) return BoostActionWriteForTest(action, handle, value);
 #endif
             switch (action)
@@ -132,7 +132,7 @@ namespace XGameApp
         }
         private static int WriteHighQoSBoost(IntPtr handle)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BoostActionWriteForTest != null)
                 return BoostActionWriteForTest("GameEcoQoS", handle, QosValue(Native.TimerExemptWanted ? 5 : 1, 0));
 #endif

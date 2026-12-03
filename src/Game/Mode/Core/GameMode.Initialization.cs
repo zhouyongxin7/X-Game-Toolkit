@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
@@ -14,8 +14,8 @@ namespace XGameApp
             "NvVrrWindowed", "NvVrrModeSnap", "EnvFuse_nvvrr",
             "AutoGameMitigationsV1", "AutoOpenGlThreadsV1",
             "GmMmcss", "GmMmcssDefaultOffV1", "EnvFuse_mmcss", "Mmcss_Resp", "Mmcss_Sched", "Mmcss_NoLazy",
-            "AmdSamByXGame", "AmdSamPreferenceV2",
-            "PrevHwSch", "HagsOnByXGame",
+            "AmdSamByXGameToolkit", "AmdSamPreferenceV2",
+            "PrevHwSch", "HagsOnByXGameToolkit",
             "EnvStorageIdleV1", "EnvStorageIdleV1State", "EnvStorageIdleV1Boot",
             "EnvStorageRuntimeV1", "EnvStorageRuntimeV1State", "EnvStorageRuntimeV1Boot",
             "EnvStorageD3ColdV1", "EnvStorageD3ColdV1State", "EnvStorageD3ColdV1Boot",
@@ -45,8 +45,8 @@ namespace XGameApp
             dataDir = dir;
             InitializeGameNvDeliveryMetadata();
             PurgeRetiredIrqObservation(dir);
-            whitePath = Path.Combine(dir, "XGame.whitelist.txt");
-            autoIgnorePath = Path.Combine(dir, "XGame.autoignore.txt");
+            whitePath = Path.Combine(dir, "XGameToolkit.whitelist.txt");
+            autoIgnorePath = Path.Combine(dir, "XGameToolkit.autoignore.txt");
             profileStore = new GameProfileStore(dir);
             libraryIgnoreTransaction = new LibraryIgnoreTransaction(dir, profileStore);
             if (libraryIgnoreTransaction.TryRecover())
@@ -128,7 +128,7 @@ namespace XGameApp
             Settings.Remove("GpuPrefStage");
             Settings.Remove("GmWsTrimV1");
             Settings.Remove("GmIdlePolicyV1");
-            // 计时器节拍已下线 开关值不再有意义 启动配置的恢复只看 XGame 自己的记录
+            // 计时器节拍已下线 开关值不再有意义 启动配置的恢复只看 XGameToolkit 自己的记录
             Settings.Remove("AutoTimerTick");
             // 时间片 最后访问时间 短文件名已下线 只按恢复记录还原 开关值和时间片档位一并清掉
             Settings.Remove(PerformanceActionCatalog.Quantum);
@@ -198,7 +198,7 @@ namespace XGameApp
                         continue;
                     }
                     if (string.Equals(entryTextTrimmed, WhitelistRule.RetiredServiceHeader, StringComparison.Ordinal)
-                        || string.Equals(entryTextTrimmed, "XGAME_WHITELIST_V4", StringComparison.Ordinal) || string.Equals(entryTextTrimmed, "XGAME_WHITELIST_V3", StringComparison.Ordinal) || string.Equals(entryTextTrimmed, "XGAME_WHITELIST_V2", StringComparison.Ordinal))
+                        || string.Equals(entryTextTrimmed, "XGAMETOOLKIT_WHITELIST_V4", StringComparison.Ordinal) || string.Equals(entryTextTrimmed, "XGAMETOOLKIT_WHITELIST_V3", StringComparison.Ordinal) || string.Equals(entryTextTrimmed, "XGAMETOOLKIT_WHITELIST_V2", StringComparison.Ordinal))
                     {
                         if (headerRead || malformedWhitelist || whitelistReadFailed)
                         {
@@ -206,11 +206,11 @@ namespace XGameApp
                         }
                         headerRead = true;
                         retiredServiceFile = string.Equals(entryTextTrimmed, WhitelistRule.RetiredServiceHeader, StringComparison.Ordinal);
-                        needsWhitelistUpgrade = !string.Equals(entryTextTrimmed, "XGAME_WHITELIST_V4", StringComparison.Ordinal);
-                        legacyWhitelist = string.Equals(entryTextTrimmed, "XGAME_WHITELIST_V2", StringComparison.Ordinal);
+                        needsWhitelistUpgrade = !string.Equals(entryTextTrimmed, "XGAMETOOLKIT_WHITELIST_V4", StringComparison.Ordinal);
+                        legacyWhitelist = string.Equals(entryTextTrimmed, "XGAMETOOLKIT_WHITELIST_V2", StringComparison.Ordinal);
                         continue;
                     }
-                    if (entryTextTrimmed.StartsWith("XGAME_WHITELIST_END|", StringComparison.Ordinal))
+                    if (entryTextTrimmed.StartsWith("XGAMETOOLKIT_WHITELIST_END|", StringComparison.Ordinal))
                     {
                         if (!headerRead || whitelistReadFailed)
                         {

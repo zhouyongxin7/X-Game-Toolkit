@@ -1,10 +1,10 @@
-#if !XGAME_EMBEDDED_NATIVE
+#if !XGAMETOOLKIT_EMBEDDED_NATIVE
 using System;
 using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 测试构建里原生 ETW 组件的落盘与核对 正式构建把原生代码链进 exe 不编译这个类
     // Windows 只能从文件加载 DLL 或启动 EXE 所以首次使用时写到数据目录的 native\<哈希前 16 位>\<文件名>
@@ -22,7 +22,7 @@ namespace XGameApp
             string hash = Hash(image);
             if (image.Length != length || hash != sha256) { reason = NativeEtw.LoadReason("exe 内的原生组件镜像损坏", "native component image inside the exe is corrupt"); return null; }
             // 程序启动时总会初始化数据目录 只有不经启动流程的测试才会落到临时目录
-            string root = RootForTest ?? Paths.Data ?? Path.Combine(Path.GetTempPath(), "XGameAuto");
+            string root = RootForTest ?? Paths.Data ?? Path.Combine(Path.GetTempPath(), "XGameToolkitAuto");
             string nativeRoot = Path.Combine(root, "native");
             string directory = Path.Combine(nativeRoot, hash.Substring(0, 16));
             Directory.CreateDirectory(directory);

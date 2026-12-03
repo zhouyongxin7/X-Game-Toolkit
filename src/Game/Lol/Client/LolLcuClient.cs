@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LolLcuClient
     {
@@ -96,11 +96,11 @@ namespace XGameApp
                 string stableHashResult = LolHeadlessLease.StableHash(lolRoot);
                 try
                 {
-                    mutex = new Mutex(false, "Global\\XGame_LolUxRestore_" + stableHashResult);
+                    mutex = new Mutex(false, "Global\\XGameToolkit_LolUxRestore_" + stableHashResult);
                 }
                 catch
                 {
-                    mutex = new Mutex(false, "XGame_LolUxRestore_" + stableHashResult);
+                    mutex = new Mutex(false, "XGameToolkit_LolUxRestore_" + stableHashResult);
                 }
                 try
                 {
@@ -250,7 +250,7 @@ namespace XGameApp
                 httpWebRequest.Timeout = timeoutMs;
                 httpWebRequest.ReadWriteTimeout = timeoutMs;
                 httpWebRequest.Accept = "application/json";
-                httpWebRequest.UserAgent = "XGame-LolRuntime";
+                httpWebRequest.UserAgent = "XGameToolkit-LolRuntime";
                 httpWebRequest.Headers[HttpRequestHeader.Authorization] = "Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes("riot:" + credentials.Token));
                 httpWebRequest.ServerCertificateValidationCallback = ValidateLoopbackCertificate;
                 if (string.Equals(method, "POST", StringComparison.OrdinalIgnoreCase))

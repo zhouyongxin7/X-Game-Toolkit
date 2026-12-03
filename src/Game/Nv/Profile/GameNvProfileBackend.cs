@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class GameNvProfileBackend : IGameNvProfileReader, IDisposable
     {
@@ -831,7 +831,7 @@ namespace XGameApp
 
         internal GameNvProfileBackend()
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             throw new InvalidOperationException("Native game NVIDIA calls are forbidden in isolated builds; inject a fake reader");
 #endif
             try
@@ -1067,7 +1067,7 @@ namespace XGameApp
                 authority.RequireRecovery(original);
             }, original, name, path, own, predefined, scopeHash, originals, targets, recovery);
         }
-#if XGAME_SELFTEST && XGAME_GAME_NV_PROFILE_CHECKS
+#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_GAME_NV_PROFILE_CHECKS
         internal static IGameNvProfileWriter FreshWriterForTest(Func<IGameNvProfileWriter> open, Func<IDisposable> gate,
             Action forward, Action recover, GameNvRecoveryIdentity original, string name, string path, bool own,
             uint predefined, string scope, IDictionary<uint, GameNvSetting> originals, IDictionary<uint, uint> targets, bool recovery = false)

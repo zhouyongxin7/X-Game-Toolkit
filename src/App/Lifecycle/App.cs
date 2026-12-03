@@ -1,8 +1,8 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class App
     {
-        public const string DisplayName = "XGAME AUTO";
+        public const string DisplayName = "X Game Toolkit";
 
         public const string Version = "1.0.0.0";
 

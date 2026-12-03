@@ -4,17 +4,17 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed class FrameCoordinationTrace
     {
         internal const string TraceKey = "FrameCoordinationTraceV1";
         internal const string IdentityTraceKey = Settings.GpuIdentityReceiptKey;
         // 只恢复与本方各通道前缀匹配的记录 包括已退役的遥测通道
-        internal const string FrameSessionPrefix = "XGame.FrameCoordination.", IdentitySessionPrefix = "XGame.GpuIdentity.";
-        internal const string PresentSessionPrefix = "XGame.PresentProbe.";
+        internal const string FrameSessionPrefix = "XGameToolkit.FrameCoordination.", IdentitySessionPrefix = "XGameToolkit.GpuIdentity.";
+        internal const string PresentSessionPrefix = "XGameToolkit.PresentProbe.";
         internal const string PresentProbeReceiptKey = "PresentProbeTraceV1";
-        internal const string PresentProbeSessionPattern = @"\AXGame\.PresentProbe\.[0-9]+\.[0-9a-f]{32}\z";
+        internal const string PresentProbeSessionPattern = @"\AXGameToolkit\.PresentProbe\.[0-9]+\.[0-9a-f]{32}\z";
         internal static readonly Guid DxgKrnl = new Guid("802ec45a-1e99-4b83-9920-87c98277ba9d");
         // 微软 DxgKrnl 的 Present 关键字以本机清单为准 DXGI D3D9 使用 Analytic 与 Events
         internal const ulong DxgKrnlPresentKeyword = 0x8000000UL, RuntimePresentKeyword = 0x8000000000000002UL;
@@ -27,7 +27,7 @@ namespace XGameApp
         { return build < FirstBuildWithPresentKeyword ? DxgKrnlPresentKeyword | DxgKrnlBaseKeyword : DxgKrnlPresentKeyword; }
         private static int SystemBuild()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (BuildForTest > 0) return BuildForTest;
 #endif
             return Environment.OSVersion.Version.Build;
@@ -57,7 +57,7 @@ namespace XGameApp
             {
                 internal Native.EventTraceProperties Properties;
                 internal string LogFileName;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 internal string LoggerName;
 #endif
             }
@@ -66,7 +66,7 @@ namespace XGameApp
             private readonly Guid id;
             private ulong handle;
             private Readback baseline;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             private Native.EventTraceProperties requested;
             private Readback lastReadback;
             private int? lastQueryStatus;
@@ -110,7 +110,7 @@ namespace XGameApp
                 IntPtr pointer = ReserveProperties(Name, value, false);
                 try
                 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     requested = (Native.EventTraceProperties)Marshal.PtrToStructure(pointer, typeof(Native.EventTraceProperties));
                     lastQueryStatus = null;
 #endif
@@ -184,7 +184,7 @@ namespace XGameApp
                 readback = default(Readback);
                 if (!OwnsSession) return TraceMissing;
                 int result = Change(0, Name, id, TraceQuery, 0, out readback);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 lastQueryStatus = result;
                 lastReadback = readback;
 #endif
@@ -231,7 +231,7 @@ namespace XGameApp
                     var value = (Native.EventTraceProperties)Marshal.PtrToStructure(pointer, typeof(Native.EventTraceProperties));
                     bool query = result == 0 && command == TraceQuery;
                     readback = new Readback { Properties = value, LogFileName = query ? ReadOutputString(pointer, value.LogFileNameOffset) : null };
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (query) readback.LoggerName = ReadOutputString(pointer, value.LoggerNameOffset);
 #endif
                     return result;
@@ -280,7 +280,7 @@ namespace XGameApp
             // 有界遥测通道自行处理过期记录 健康运行时不视为待恢复债务
             internal bool Telemetry { get { return Identity || Present; } }
         }
-        private static readonly Channel frameChannel = new Channel { Key = TraceKey, Pattern = @"\AXGame\.FrameCoordination\.[0-9]+\.[0-9a-f]{32}\z" },
+        private static readonly Channel frameChannel = new Channel { Key = TraceKey, Pattern = @"\AXGameToolkit\.FrameCoordination\.[0-9]+\.[0-9a-f]{32}\z" },
             identityChannel = new Channel { Key = IdentityTraceKey, Pattern = Settings.GpuIdentitySessionPattern, Identity = true },
             presentChannel = new Channel { Key = PresentProbeReceiptKey, Pattern = PresentProbeSessionPattern, Present = true };
         // 仅在进程退出的 CloseIdentity 中设置 由 ledgerGate 保护
@@ -443,7 +443,7 @@ namespace XGameApp
         }
         [DllImport("kernel32.dll")] private static extern ushort GetActiveProcessorGroupCount();
         [StructLayout(LayoutKind.Sequential)] private struct Filter { internal ulong Ptr; internal uint Size, Type; }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal delegate int StartTraceHook(string traceName, IntPtr props, out ulong handle);
         internal static Func<ulong, string, IntPtr, uint, int> ControlForTest;
         internal static Func<ulong, int> CloseForTest;
@@ -472,35 +472,35 @@ namespace XGameApp
 #endif
         private static int Control(ulong handle, string traceName, IntPtr props, uint command)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ControlForTest != null) return ControlForTest(handle, traceName, props, command);
 #endif
             return Native.ControlTrace(handle, traceName, props, command);
         }
         private static int CloseConsumer(ulong handle)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (CloseForTest != null) return CloseForTest(handle);
 #endif
             return Native.CloseTrace(handle);
         }
         private static int StartSession(out ulong handle, string traceName, IntPtr props)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (StartForTest != null) return StartForTest(traceName, props, out handle);
 #endif
             return Native.StartTrace(out handle, traceName, props);
         }
         private static ulong OpenConsumer(ref Native.EventTraceLogfile log)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (OpenForTest != null) return OpenForTest();
 #endif
             return Native.OpenTrace(ref log);
         }
         private int ProcessConsumer(ulong handle)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ProcessForTest != null) return ProcessForTest(handle, callback);
 #endif
             return Native.ProcessTrace(new[] { handle }, 1, IntPtr.Zero, IntPtr.Zero);
@@ -535,7 +535,7 @@ namespace XGameApp
                 LoggerNameOffset = (uint)bytes };
             Marshal.StructureToPtr(value, p, false); Marshal.Copy(bytes2, 0, IntPtr.Add(p, bytes), bytes2.Length); return p;
         }
-#if XGAME_SELFTEST || XGAME_FRAME_LIFECYCLE
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_FRAME_LIFECYCLE
         internal bool Start(int pid, Native.EventRecordCallback receive)
         { lock (cleanup) return StartLocked(pid, receive); }
 #endif
@@ -550,7 +550,7 @@ namespace XGameApp
                 return true;
             }
         }
-#if XGAME_SELFTEST || XGAME_FRAME_LIFECYCLE
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_FRAME_LIFECYCLE
         private bool StartLocked(int pid, Native.EventRecordCallback receive)
         {
             if (started || stopRequested) { RecordPrimaryFailure(1247, "already-started"); return false; }
@@ -622,7 +622,7 @@ namespace XGameApp
 
         private unsafe int EnableFrameProvider(int pid, Guid provider)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (FrameProviderForTest != null) return FrameProviderForTest(session, provider, 1);
 #endif
             Filter filter = new Filter { Ptr = (ulong)&pid, Size = 4, Type = 0x80000004 };
@@ -677,7 +677,7 @@ namespace XGameApp
         }
         private int EnableProvider(Guid provider, ulong keyword, ushort[] ids)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (EnableForTest != null) return EnableForTest(provider, keyword, ids);
 #endif
             var parameters = new Native.EnableTraceParameters { Version = 2 };
@@ -730,7 +730,7 @@ namespace XGameApp
                 }
             });
             pump.IsBackground = true; pump.Priority = ThreadPriority.BelowNormal;
-            pump.Name = "XGame.FrameEvents"; pump.Start();
+            pump.Name = "XGameToolkit.FrameEvents"; pump.Start();
             return true;
         }
         // 调用方持有 ledgerGate 取得通道归属后返回 0 拒绝阶段写入 Stage
@@ -784,7 +784,7 @@ namespace XGameApp
         private static int StopWaitMs()
         {
             int waitMs = 3000;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             waitMs = StopWaitMsForTest;
 #endif
             return waitMs;
@@ -878,7 +878,7 @@ namespace XGameApp
 
         private int DisableFrameProvider(Guid provider)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (FrameProviderForTest != null) return FrameProviderForTest(session, provider, 0);
 #endif
             var parameters = new Native.EnableTraceParameters { Version = 2 };

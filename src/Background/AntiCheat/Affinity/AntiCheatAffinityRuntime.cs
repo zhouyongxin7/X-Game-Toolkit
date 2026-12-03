@@ -5,7 +5,7 @@ using System.Linq;
 using System.Diagnostics;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal struct AntiCheatAffinityPlacement
     {

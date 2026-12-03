@@ -2,12 +2,12 @@ using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 每个目标独立 Job 只锁优先级和可选核心
     internal sealed class AntiCheatJobPlatform : IAntiCheatJobPlatform
     {
-        internal const string Prefix = "Local\\XGame.AntiCheat.V1.";
+        internal const string Prefix = "Local\\XGameToolkit.AntiCheat.V1.";
         internal const uint AffinityLimit = 0x10;
         internal const uint PriorityLimit = 0x20;
         internal const uint SilentBreakaway = 0x1000;

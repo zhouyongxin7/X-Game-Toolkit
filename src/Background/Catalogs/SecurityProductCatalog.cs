@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 安全软件清单在启动时一次封存 会话和设置变化均不能重新打开探测
     internal static class SecurityProductCatalog

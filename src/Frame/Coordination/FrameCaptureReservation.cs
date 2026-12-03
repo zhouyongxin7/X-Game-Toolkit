@@ -3,15 +3,15 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class FrameCaptureReservation
     {
         internal const string ReceiptKey = "FrameCaptureReservationV1";
-        internal const string SessionPrefix = "XGame.FrameReserve.";
+        internal const string SessionPrefix = "XGameToolkit.FrameReserve.";
         internal const int NoSystemSlot = 1450;
         internal const int Canceled = 995;
-        private const string LedgerMutex = @"Global\XGame_FrameCaptureReservation";
+        private const string LedgerMutex = @"Global\XGameToolkit_FrameCaptureReservation";
         private const int LedgerError = 5, Busy = 170, InvalidReceipt = 13;
         private static readonly TimeSpan IdleRetryInterval = TimeSpan.FromMinutes(10);
         private static readonly TimeSpan GameRetryInterval = TimeSpan.FromSeconds(60);
@@ -489,7 +489,7 @@ namespace XGameApp
             reserveFailureCode = 0;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static bool WaitForRequestsForTest(int timeout)
         {
             return SpinWait.SpinUntil(delegate { lock (requests) return !requestWorkerQueued; }, timeout);

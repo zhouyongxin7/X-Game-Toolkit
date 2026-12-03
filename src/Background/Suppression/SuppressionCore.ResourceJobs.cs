@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class SuppressionCore
     {
-        internal const string ResourceJobPrefix = "Local\\XGame.BackgroundJob.V1.";
+        internal const string ResourceJobPrefix = "Local\\XGameToolkit.BackgroundJob.V1.";
 
         // 产品启动时注入 空着表示不用资源 Job
         internal static IResourceJobPlatform ResourceJobPlatform;

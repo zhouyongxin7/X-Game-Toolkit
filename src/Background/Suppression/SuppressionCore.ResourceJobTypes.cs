@@ -1,6 +1,6 @@
 using System;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 普通后台用 CPU 和磁盘限额 重点压制另外锁定 Idle
     internal sealed class ResourceJobLimits

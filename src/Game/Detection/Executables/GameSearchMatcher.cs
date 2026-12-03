@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class GameSearchMatcher
     {

@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 厂商性能档的工作线程只通过这个接口读游戏模式的状态和请它做事 不直接碰 GameMode 的字段
     internal interface ILaptopPerformanceHost
@@ -126,12 +126,12 @@ namespace XGameApp
                     && !ActionFailureStore.IsBlocked("PowerPlanOn", "system"));
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<bool> AcPowerForTest;
 #endif
         private bool OnAcPower()
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             return AcPowerForTest != null && AcPowerForTest();
 #else
             return Native.ConfirmedAcPower();

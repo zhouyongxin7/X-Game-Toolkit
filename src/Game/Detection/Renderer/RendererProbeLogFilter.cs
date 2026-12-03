@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 同一进程的探测结论不变时只合并次数 结论改变时记下本次读数和省略次数
     internal sealed class RendererProbeLogFilter

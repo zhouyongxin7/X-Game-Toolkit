@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class HardwareSchedulingProbe
     {
@@ -45,7 +45,7 @@ namespace XGameApp
 
             private void Admit()
             {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
                 throw new InvalidOperationException("Native HWSCH bridge is forbidden in test builds");
 #pragma warning disable 0162
 #endif
@@ -53,7 +53,7 @@ namespace XGameApp
                 {
                     throw new ObjectDisposedException("WindowsBridge");
                 }
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
 #pragma warning restore 0162
 #endif
             }
@@ -174,13 +174,13 @@ namespace XGameApp
 
         internal static HardwareSchedulingObservation Query(string verifiedRendererLuid)
         {
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
             return Unavailable(verifiedRendererLuid, HardwareSchedulingProbeReason.NativeForbiddenInTestBuild,
                 "Native HWSCH observations are forbidden in test builds; inject a fake bridge", null, null, null);
 #pragma warning disable 0162
 #endif
             return QueryWithBridge(verifiedRendererLuid, new WindowsBridge());
-#if XGAME_SELFTEST || XGAME_PERFLAB
+#if XGAMETOOLKIT_SELFTEST || XGAMETOOLKIT_PERFLAB
 #pragma warning restore 0162
 #endif
         }

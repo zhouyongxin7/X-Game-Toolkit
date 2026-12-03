@@ -3,7 +3,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LolHeadlessLease
     {
@@ -11,9 +11,9 @@ namespace XGameApp
 
         private const string Prefix = "V2|";
 
-        private const string GlobalMutex = "Global\\XGame_LolHeadlessLease";
+        private const string GlobalMutex = "Global\\XGameToolkit_LolHeadlessLease";
 
-        private const string LocalMutex = "XGame_LolHeadlessLease";
+        private const string LocalMutex = "XGameToolkit_LolHeadlessLease";
 
         public static bool Exists()
         {

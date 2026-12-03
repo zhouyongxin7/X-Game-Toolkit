@@ -1,7 +1,7 @@
 using System;
 using System.Text.RegularExpressions;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LolCredentialParser
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {

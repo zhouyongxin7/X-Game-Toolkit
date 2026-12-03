@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class AppDataReset
     {
@@ -11,13 +11,13 @@ namespace XGameApp
 
         private static readonly HashSet<string> UserFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "XGame.games.txt", "XGame.whitelist.txt", "XGame.targets.txt", "XGame.autoignore.txt", "XGame.profiles.dat", "XGame.renderer-observations.dat", "XGame.library-ignore.txn", "XGame.log", "XGame.log.old", "XGame.preview.log",
+            "XGameToolkit.games.txt", "XGameToolkit.whitelist.txt", "XGameToolkit.targets.txt", "XGameToolkit.autoignore.txt", "XGameToolkit.profiles.dat", "XGameToolkit.renderer-observations.dat", "XGameToolkit.library-ignore.txn", "XGameToolkit.log", "XGameToolkit.log.old", "XGameToolkit.preview.log",
             "crash.log", "backdrop.img", "donate.png"
         };
 
-        private static readonly string[] AtomicFiles = new string[7] { "XGame.games.txt", "XGame.whitelist.txt", "XGame.targets.txt", "XGame.autoignore.txt", "XGame.profiles.dat", "XGame.renderer-observations.dat", "XGame.library-ignore.txn" };
+        private static readonly string[] AtomicFiles = new string[7] { "XGameToolkit.games.txt", "XGameToolkit.whitelist.txt", "XGameToolkit.targets.txt", "XGameToolkit.autoignore.txt", "XGameToolkit.profiles.dat", "XGameToolkit.renderer-observations.dat", "XGameToolkit.library-ignore.txn" };
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal static Func<ResetDataReport> ClearUserPreferencesForTest;
         internal static Action<string> BeforeFileDeleteForTest;
 #endif
@@ -204,7 +204,7 @@ namespace XGameApp
                     return true;
                 }
             }
-            if (name.StartsWith("XGame.", StringComparison.OrdinalIgnoreCase) || name.StartsWith("crash.", StringComparison.OrdinalIgnoreCase))
+            if (name.StartsWith("XGameToolkit.", StringComparison.OrdinalIgnoreCase) || name.StartsWith("crash.", StringComparison.OrdinalIgnoreCase))
             {
                 return name.EndsWith(".log", StringComparison.OrdinalIgnoreCase);
             }
@@ -330,7 +330,7 @@ namespace XGameApp
             {
                 int removed;
                 string failure;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                 if (ClearUserPreferencesForTest != null)
                 {
                     ResetDataReport preferences = ClearUserPreferencesForTest();
@@ -362,7 +362,7 @@ namespace XGameApp
                             try
                             {
                                 ValidateDataDirectory(validateDataDirectoryResult);
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                                 if (BeforeFileDeleteForTest != null) BeforeFileDeleteForTest(path);
 #endif
                                 DeleteFile(path);

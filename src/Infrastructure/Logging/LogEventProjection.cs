@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LogEventProjection
     {

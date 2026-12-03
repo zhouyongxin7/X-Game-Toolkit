@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
 #pragma warning disable 0649
     internal struct HwsFeatureResult

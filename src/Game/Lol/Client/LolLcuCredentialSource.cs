@@ -5,7 +5,7 @@ using System.IO;
 using System.Management;
 using System.Text;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal static class LolLcuCredentialSource
     {

@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 渲染进程的后台取证只通过这个接口读游戏模式的状态和请它做事 不直接碰 GameMode 的字段
     internal interface IRendererProbeHost
@@ -57,7 +57,7 @@ namespace XGameApp
             this.host = host;
         }
 
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<RendererProbeTicket, Func<bool>, IDictionary<int, double>> ProbeGpuForTest;
         internal Func<GameDetection, Func<bool>, IDictionary<int, double>> ActivityGpuForTest;
         internal Func<long> ObservationNowForTest;
@@ -145,7 +145,7 @@ namespace XGameApp
                                 Stopwatch presentWindow = capture != null ? Stopwatch.StartNew() : null;
                                 try
                                 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                                     if (ProbeGpuForTest != null) windowUtilization = GameMode.SampleRendererGpu(failureBudget, ticket.Detection, func,
                                         () => ProbeGpuForTest(ticket, func));
                                     else
@@ -300,7 +300,7 @@ namespace XGameApp
             }
             if (!explicitlyForced) return;
             long rendererNowMsResult = host.RendererNowMs();
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (ObservationNowForTest != null) rendererNowMsResult = ObservationNowForTest();
 #endif
             int epoch = host.RendererHandoffEpoch;
@@ -369,7 +369,7 @@ namespace XGameApp
                                             {
                                                 GpuSampleDiagnostics diagnostics = null;
                                                 IDictionary<int, double> dictionary;
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                                                 if (ActivityGpuForTest != null) dictionary = ActivityGpuForTest(target, func);
                                                 else
 #endif

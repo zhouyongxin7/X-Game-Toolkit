@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal sealed partial class LolOptimizationService
     {
@@ -156,7 +156,7 @@ namespace XGameApp
                 string weGameRoot2;
                 try
                 {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     lolRoot2 = FindLolRootForTest != null ? FindLolRootForTest(lolRootSnapshot, discoveryNeeded, func) : LolInstallDiscovery.FindLolRoot(lolRootSnapshot, discoveryNeeded, func);
                     weGameRoot2 = ((func != null && func()) ? weGameRootSnapshot : (FindWeGameRootForTest != null ? FindWeGameRootForTest(weGameRootSnapshot, lolRoot2, discoveryNeeded, func) : LolInstallDiscovery.FindWeGameRoot(weGameRootSnapshot, lolRoot2, discoveryNeeded, func)));
 #else

@@ -1,4 +1,4 @@
-namespace XGameApp
+namespace XGameToolkitApp
 {
     // 自动化日志里只决定写不写 以及会话日志显示什么名字 不参与执行状态判断
     // 没有自己的锁 读写都在游戏模式的 sync 里 实例归 GameMode 所有

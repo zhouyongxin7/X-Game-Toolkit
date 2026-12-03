@@ -2,11 +2,11 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace XGameApp
+namespace XGameToolkitApp
 {
     internal partial class GameMode
     {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
         internal Func<bool> CoreEngageForTest;
         internal Func<int, IntPtr> CorePlacementOpenForTest;
         internal Func<IntPtr, ulong?> CoreAffinityReadForTest;
@@ -97,7 +97,7 @@ namespace XGameApp
         }
         private bool ReadCoreAffinity(IntPtr handle, out ulong observed)
         {
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (CoreAffinityReadForTest != null)
             {
                 ulong? value = CoreAffinityReadForTest(handle);
@@ -449,7 +449,7 @@ namespace XGameApp
                 coreEngaged = true;
                 return true;
             }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
             if (CoreEngageForTest != null)
             {
                 lock (coreIsolationGate)
@@ -668,7 +668,7 @@ namespace XGameApp
                     {
                         return;
                     }
-#if XGAME_SELFTEST
+#if XGAMETOOLKIT_SELFTEST
                     if (CorePlacementOpenForTest != null) intPtr = CorePlacementOpenForTest(pass.RendererPid);
                     else
 #endif
