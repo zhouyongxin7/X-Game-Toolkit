@@ -1,4 +1,4 @@
-// 作者：bdth，2074055628@qq.com。
+// 作者：周永鑫，zhouyongxin777@gmail.com。
 using System;
 
 namespace XGameToolkitApp

@@ -52,7 +52,7 @@ namespace XGameToolkitApp
             string[] textEntries = new string[4] { "about.author", "about.douyin", "about.repo", "about.lic" };
             string[] textEntries2 = new string[4]
             {
-                "bdth 2074055628@qq.com",
+                "Zhou Yongxin zhouyongxin777@gmail.com",
                 "44601770838",
                 App.RepoUrl.Replace("https://", ""),
                 Lang.T("about.lic.value")
@@ -110,7 +110,7 @@ namespace XGameToolkitApp
             roundPanel3.Name = "aboutWebsite";
             roundPanel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             CardLabel(roundPanel3, Lang.Effective == Lang.Portuguese ? "X Game Toolkit // SITE OFICIAL" : "X Game Toolkit // OFFICIAL WEBSITE", 14, 6, remainingAboutPageValue4 - 68, 18, 7.3f, true, Theme.Faint).Name = "aboutWebsiteHeading";
-            AccentLabel(roundPanel3, "pavise.club", 14, 25, remainingAboutPageValue4 - 68, 25, 10f, true).Name = "aboutWebsiteAddress";
+            AccentLabel(roundPanel3, "github.com/zhouyongxin7/XGame", 14, 25, remainingAboutPageValue4 - 68, 25, 10f, true).Name = "aboutWebsiteAddress";
             RoundPanel roundPanel4 = MakeConsolePanel(roundPanel2, 20, 218, remainingAboutPageValue4 - 40, 60, false);
             roundPanel4.Name = "aboutPrivacy";
             roundPanel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -683,7 +683,7 @@ namespace XGameToolkitApp
             };
             headerWebsite.Click += delegate
             {
-                OpenExternal("https://pavise.club/");
+                OpenExternal("https://github.com/zhouyongxin7/XGame");
             };
             RogLinkButton donate = (btnDonate = new RogLinkButton(Lang.T("donate.entry"), "", "heart")
             {

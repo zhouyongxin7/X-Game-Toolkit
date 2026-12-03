@@ -19,12 +19,12 @@ namespace XGameToolkitApp
             messages.Add("irqcheck.slow.row", new string[2] { "最长 {0} μs · p99 {1} μs", "max {0} μs · p99 {1} μs" });
             messages.Add("irqcheck.slow.hint", new string[2] { "慢驱动只做提示，不做修改；建议更新或更换驱动版本。", "Reported only, never changed; consider a different driver version." });
             messages.Add("irqcheck.restore.btn", new string[2] { "恢复系统默认", "Restore system defaults" });
-            messages.Add("irqcheck.restore.hint", new string[2] { "撤销 Pavise 做过的全部中断调整，重启后生效。", "Undo every interrupt adjustment Pavise made; takes effect after a restart." });
-            messages.Add("irqcheck.restore.confirm", new string[2] { "撤销 Pavise 做过的全部中断调整？\r\n\r\n需要重启电脑才会生效。", "Undo every interrupt adjustment Pavise made?\r\n\r\nA restart is needed for it to take effect." });
+            messages.Add("irqcheck.restore.hint", new string[2] { "撤销 X Game Toolkit 做过的全部中断调整，重启后生效。", "Undo every interrupt adjustment X Game Toolkit made; takes effect after a restart." });
+            messages.Add("irqcheck.restore.confirm", new string[2] { "撤销 X Game Toolkit 做过的全部中断调整？\r\n\r\n需要重启电脑才会生效。", "Undo every interrupt adjustment X Game Toolkit made?\r\n\r\nA restart is needed for it to take effect." });
             messages.Add("irqcheck.restore.done", new string[2] { "已恢复，重启电脑后生效。", "Restored; takes effect after a restart." });
             messages.Add("irqcheck.restore.failed", new string[2] { "恢复没有完全成功，详见日志；可以稍后再试一次。", "Restoring did not fully succeed; see the log and try again later." });
             messages.Add("irqcheck.restorefailed", new string[2] { "恢复没有完全成功，可以在系统体检的显卡中断配置项中重试还原", "Restoring did not fully succeed; retry restoring the GPU interrupt configuration in System Checkup" });
-            messages.Add("irqcheck.needadmin", new string[2] { "需要以管理员身份运行 Pavise 才能检测。", "Pavise must run as administrator to check." });
+            messages.Add("irqcheck.needadmin", new string[2] { "需要以管理员身份运行 X Game Toolkit 才能检测。", "X Game Toolkit must run as administrator to check." });
             messages.Add("irqcheck.ingame", new string[2] { "请先退出游戏再检测。", "Exit the game before checking." });
             messages.Add("irqcheck.lossy", new string[2] { "测量期间丢了事件，结果不可信，请再试一次。", "Events were lost during the measurement, so the result is unreliable; please try again." });
             messages.Add("irqcheck.dialog.title", new string[2] { "显卡中断检测", "GPU interrupt check" });
@@ -47,7 +47,7 @@ namespace XGameToolkitApp
             messages.Add("irqcheck.out.noslow", new string[2] { "没有发现慢驱动。", "No slow drivers found." });
             messages.Add("irqcheck.reason.config", new string[2] { "显卡的中断配置读不出来", "the GPU interrupt configuration cannot be read" });
             messages.Add("irqcheck.reason.multimessage", new string[2] { "这块显卡使用多路中断，固定核心会损失并行", "this GPU uses multiple interrupt messages; pinning would cost parallelism" });
-            messages.Add("irqcheck.reason.externalpin", new string[2] { "显卡中断已被其他设置固定，Pavise 不接管", "the GPU interrupt is already pinned by another setting; Pavise leaves it alone" });
+            messages.Add("irqcheck.reason.externalpin", new string[2] { "显卡中断已被其他设置固定，X Game Toolkit 不接管", "the GPU interrupt is already pinned by another setting; X Game Toolkit leaves it alone" });
             messages.Add("irqcheck.reason.fused", new string[2] { "此前在当前驱动版本上验收没有通过", "a previous attempt failed verification on this driver version" });
             messages.Add("irqcheck.reason.notarget", new string[2] { "游戏核心之外没有可用的性能核，不做调整。", "No performance cores are available outside the game cores; nothing is changed." });
             messages.Add("irqcheck.reason.reset", new string[2] { "重启后出现过显卡驱动重置", "the display driver was reset after the restart" });
@@ -67,7 +67,7 @@ namespace XGameToolkitApp
             messages.Add("audit.fix.revert", new string[2] { "还原修复", "Revert fix" });
             messages.Add("rep.log.none", new string[2] { "日志为空", "Log is empty" });
             messages.Add("rep.clear.log", new string[3] { "清除日志", "Clear log", "ログを消去" });
-            messages.Add("rep.clear.ask", new string[2] { "清空 Pavise.log？归档日志不受影响。", "Clear Pavise.log? Archived logs are unaffected." });
+            messages.Add("rep.clear.ask", new string[2] { "清空 XGameToolkit.log？归档日志不受影响。", "Clear XGameToolkit.log? Archived logs are unaffected." });
             messages.Add("audit.fth.confirm", new string[2] { "解除 FTH 垫片？\r\n\r\n可能减少开销，也可能恢复崩溃；文件保留，可还原。", "Remove the FTH shim?\r\n\r\nIt may reduce overhead or restore crashes. The file remains; reversible." });
             messages.Add("audit.input.devices", new string[2] { "输入设备", "Input devices" });
             messages.Add("t.interruptattribution.7", new string[2] { "内核会话丢失 {0} 个事件 {1} 个缓冲 本轮观测作废", "The kernel session dropped {0} events and {1} buffers; this round of observation is void" });
@@ -85,7 +85,7 @@ namespace XGameToolkitApp
             messages.Add("audit.mem.healthy", new string[2] { "已开启 · 正常", "Enabled · Healthy" });
             messages.Add("audit.mem.todo", new string[2] { "已关闭 · 建议开启", "Disabled · Enable recommended" });
             messages.Add("audit.mem.unknown", new string[2] { "无法确认内存压缩状态，本次不执行修复。", "Memory compression state could not be verified; repair is unavailable." });
-            messages.Add("audit.mem.owned", new string[2] { "保留了 Pavise 改动前的还原记录。", "A restore record for Pavise's changes is retained." });
+            messages.Add("audit.mem.owned", new string[2] { "保留了 X Game Toolkit 改动前的还原记录。", "A restore record for X Game Toolkit's changes is retained." });
             messages.Add("audit.mem.policy", new string[2] { "建议开启内存压缩；点击开启或一键修复执行，仅处理压缩，不联动页合并。", "Enable memory compression here or with Fix all. Page combining is left unchanged." });
             messages.Add("audit.mem.keep", new string[2] { "内存压缩已开启，无需修复；保留当前页合并设置。", "Memory compression is enabled; no repair is needed. The current page-combining setting is retained." });
             messages.Add("audit.mem.capacity", new string[2] { "安装内存 {0} GB。", "Installed memory: {0} GB." });
@@ -126,7 +126,7 @@ namespace XGameToolkitApp
             messages.Add("rep.done", new string[2] { "{0} 本局 {1}，压制 {2} 个后台进程，合计占用 {3} CPU", "{0} this match {1}, suppressed {2} background processes, {3} CPU combined" });
             messages.Add("rep.top", new string[2] { " · 最高 {0} {1}", " · top {0} {1}" });
             messages.Add("rep.brief", new string[2] { "{0} · {1} · 压制 {2} 个后台", "{0} · {1} · {2} background processes" });
-            messages.Add("rep.pavise.cpu", new string[2] { " · Pavise 自身平均 CPU {0}%", " · Pavise itself averaged {0}% CPU" });
+            messages.Add("rep.xgametoolkit.cpu", new string[2] { " · X Game Toolkit 自身平均 CPU {0}%", " · X Game Toolkit itself averaged {0}% CPU" });
             messages.Add("os.old.body", new string[2] { "当前系统版本 {0}，需 Windows 10 2004（{1}）或更高版本才能运行，推荐 Windows 11 24H2（{2}）。\r\n\r\n此前版本的系统改动已还原，程序将退出。", "Current system build: {0}. Requires Windows 10 2004 ({1}) or later; Windows 11 24H2 ({2}) is recommended.\r\n\r\nEarlier system changes were restored. The app will exit." });
             messages.Add("os.old.restorefail", new string[2] { "\r\n\r\n部分改动还原失败，详见日志。", "\r\n\r\nSome changes could not be restored; see the log." });
             messages.Add("t.peripheralcatalog.9", new string[2] { "蓝牙", "Bluetooth" });
@@ -184,7 +184,7 @@ namespace XGameToolkitApp
             messages.Add("t.systemauditverdicts.3", new string[2] { "当前 ", "Current " });
             messages.Add("t.systemauditverdicts.4", new string[2] { "Hz 可用 ", "Hz, available " });
             messages.Add("t.systemauditverdicts.5", new string[2] { "Hz。刷新率差值会直接限制帧率上限。请在设置 → 显示 → 高级显示中改为 ", "Hz. The gap directly limits frame-rate ceiling. In Settings → Display → Advanced display, change it to " });
-            messages.Add("t.systemauditverdicts.6", new string[2] { "Hz。该项为持久设置，修改一次后长期生效，Pavise 不代为修改。", "Hz. This is a persistent setting: change it once and it stays. Pavise does not change it for you." });
+            messages.Add("t.systemauditverdicts.6", new string[2] { "Hz。该项为持久设置，修改一次后长期生效，X Game Toolkit 不代为修改。", "Hz. This is a persistent setting: change it once and it stays. X Game Toolkit does not change it for you." });
             messages.Add("t.systemauditverdicts.7", new string[2] { "筛选键", "Filter Keys" });
             messages.Add("t.systemauditverdicts.8", new string[2] { "筛选键已在输入路径上插入 ", "Filter Keys is inserting " });
             messages.Add("t.systemauditverdicts.9", new string[2] { " 毫秒接受延迟，远高于键鼠外设常见的 1–5 毫秒。请在系统环境页开启「辅助功能按键拦截」。", " ms of acceptance delay, far above the usual 1–5 ms peripheral path. Enable Accessibility key interception on System Environment." });
@@ -265,7 +265,7 @@ namespace XGameToolkitApp
             messages.Add("t.systemaudit.65", new string[2] { "节能模式", "Energy saver mode" });
             messages.Add("t.systemaudit.66", new string[2] { "开着", "On" });
             messages.Add("t.systemaudit.67", new string[2] { "关着", "Off" });
-            messages.Add("t.systemaudit.68", new string[2] { "系统节能模式会限制功耗并锁定电源模式，使 Pavise 电源优化失效。请先在系统设置中关闭。", "Windows Energy Saver limits power and locks power mode, blocking Pavise power tuning. Disable it in Settings first." });
+            messages.Add("t.systemaudit.68", new string[2] { "系统节能模式会限制功耗并锁定电源模式，使 X Game Toolkit 电源优化失效。请先在系统设置中关闭。", "Windows Energy Saver limits power and locks power mode, blocking X Game Toolkit power tuning. Disable it in Settings first." });
             messages.Add("t.systemaudit.69", new string[2] { "未拦截电源优化", "Not blocking power optimizations" });
             messages.Add("t.systemaudit.70", new string[2] { "生效中", "Active" });
             messages.Add("t.systemaudit.71", new string[2] { "长时间无键鼠输入时，前台程序不会被降级。", "The foreground app is not demoted after a long stretch without keyboard or mouse input." });
@@ -274,7 +274,7 @@ namespace XGameToolkitApp
             messages.Add("t.systemaudit.74", new string[2] { " 窗口 ", " window " });
             messages.Add("t.systemaudit.75", new string[2] { "显卡页的 ReBAR 强制开启可用。", "ReBAR force-enable on the Graphics page is available." });
             messages.Add("t.systemaudit.76", new string[2] { "未在 BIOS 中启用时，ReBAR 强制开启无效，需先在 BIOS 中开启。", "While it is disabled in the BIOS, ReBAR force-enable has no effect; enable it in the BIOS first." });
-            messages.Add("t.systemaudit.77", new string[2] { "AMD 平台称为 SAM，驱动侧已自动受益，无需 Pavise 干预。", "On AMD platforms this is called SAM; the driver side already benefits automatically and needs no intervention from Pavise." });
+            messages.Add("t.systemaudit.77", new string[2] { "AMD 平台称为 SAM，驱动侧已自动受益，无需 X Game Toolkit 干预。", "On AMD platforms this is called SAM; the driver side already benefits automatically and needs no intervention from X Game Toolkit." });
             messages.Add("t.systemaudit.78", new string[2] { "AMD 称为 SAM；需在 BIOS 开启 Above 4G Decoding 与 ReBAR。", "AMD calls it SAM; enable Above 4G Decoding and ReBAR in BIOS." });
             messages.Add("t.systemaudit.79", new string[2] { "内存", "Memory" });
             messages.Add("t.systemaudit.80", new string[2] { " GB 已用 ", " GB, used " });
@@ -319,7 +319,7 @@ namespace XGameToolkitApp
             messages.Add("t.systemaudit.133", new string[2] { "已被禁用", "Disabled" });
             messages.Add("t.systemaudit.134", new string[2] { "系统默认", "System default" });
             messages.Add("t.systemaudit.135", new string[2] { "OverlayTestMode 已禁用 MPO，可能影响录屏、直播和远程抓屏。删除 HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm 下的 OverlayTestMode 并重启可恢复。", "OverlayTestMode disabled MPO and may affect capture, streaming, and remote apps. Delete OverlayTestMode under HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm and reboot." });
-            messages.Add("t.systemaudit.136", new string[2] { "保持系统默认，本项 Pavise 不再提供开关。", "At the system default; Pavise no longer provides a switch for this item." });
+            messages.Add("t.systemaudit.136", new string[2] { "保持系统默认，本项 X Game Toolkit 不再提供开关。", "At the system default; X Game Toolkit no longer provides a switch for this item." });
             messages.Add("t.systemaudit.137", new string[2] { "Xbox Game Bar 正在后台录制并占用资源，建议在优化策略页关闭。", "Xbox Game Bar is recording in the background and using resources. Disable it on Optimization Policy." });
             messages.Add("t.systemaudit.138", new string[2] { "已关闭，无需处理。", "Disabled; no action required." });
             messages.Add("t.systemaudit.139", new string[2] { "当前电源计划", "Current power plan" });

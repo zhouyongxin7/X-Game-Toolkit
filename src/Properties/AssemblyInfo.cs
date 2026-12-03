@@ -5,8 +5,8 @@ using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Permissions;
 
-[assembly: AssemblyCompany("bdth")]
-[assembly: AssemblyCopyright("Copyright 2026 bdth")]
+[assembly: AssemblyCompany("Zhou Yongxin")]
+[assembly: AssemblyCopyright("Copyright 2026 Zhou Yongxin")]
 [assembly: AssemblyDescription("Windows game resource scheduling utility")]
 [assembly: AssemblyTitle("X Game Toolkit")]
 [assembly: AssemblyProduct("X Game Toolkit")]

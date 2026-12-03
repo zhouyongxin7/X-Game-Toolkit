@@ -251,7 +251,7 @@ namespace XGameToolkitApp
         internal static bool IsOlderXGameToolkitInstance(string product, string company, string version)
         {
             Version result;
-            if (string.Equals(product, "XGameToolkit Auto", StringComparison.OrdinalIgnoreCase) && string.Equals(company, "bdth", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(version) && Version.TryParse(NormalizeVersion(version), out result))
+            if (string.Equals(product, "X Game Toolkit", StringComparison.OrdinalIgnoreCase) && string.Equals(company, "Zhou Yongxin", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(version) && Version.TryParse(NormalizeVersion(version), out result))
             {
                 return CompareVersions(App.Version, version) > 0;
             }

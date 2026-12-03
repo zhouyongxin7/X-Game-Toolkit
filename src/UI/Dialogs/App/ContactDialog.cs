@@ -165,7 +165,7 @@ namespace XGameToolkitApp
             ctorValue3 += 58;
             AddRow(BodyX, ctorValue3, ctorValue, Lang.T("contact.qq5"), "1109874913", CopyAction("1109874913"), Lang.T("contact.copy"));
             ctorValue3 += 58;
-            AddRow(BodyX, ctorValue3, BodyW, Lang.T("site.entry"), "pavise.club", OpenAction("https://pavise.club/"), Lang.T("contact.open"));
+            AddRow(BodyX, ctorValue3, BodyW, Lang.T("site.entry"), "github.com/zhouyongxin7/XGame", OpenAction("https://github.com/zhouyongxin7/XGame"), Lang.T("contact.open"));
             ctorValue3 += 70;
             BuildUpdateArea(BodyX, ctorValue3, BodyW);
             Label label2 = new Label();

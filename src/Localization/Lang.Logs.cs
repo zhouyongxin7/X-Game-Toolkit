@@ -51,7 +51,7 @@ namespace XGameToolkitApp
             messages.Add("log.crashguard.3", new string[2] { "仍有 ", "Still " });
             messages.Add("log.crashguard.4", new string[2] { " 个提优进程暂时无法恢复 身份快照已保留待下次重试", " boosted processes cannot be recovered yet; identity snapshots kept for the next retry" });
             messages.Add("log.legacypurge.31", new string[2] { " 项未能还原 ", " items could not be restored " });
-            messages.Add("log.legacypurge.37", new string[2] { " 先还原 Pavise 改过的全部系统项", " restoring all system items Pavise changed first" });
+            messages.Add("log.legacypurge.37", new string[2] { " 先还原 X Game Toolkit 改过的全部系统项", " restoring all system items X Game Toolkit changed first" });
             messages.Add("log.legacypurge.38", new string[2] { " 已中止 ", " aborted " });
             messages.Add("log.legacypurge.39", new string[2] { " 没有删除任何文件", " no files deleted" });
             messages.Add("log.legacypurge.45", new string[2] { "进程状态记账仍有未能核实的项，恢复记录保留；相关进程退出或重启电脑后可重试。", "Some process state bookkeeping entries could not be verified. Recovery records are retained; retry after the affected processes exit or the PC restarts." });

@@ -6,9 +6,9 @@ namespace XGameToolkitApp
 
         public const string Version = "1.0.0.0";
 
-        public const string Author = "bdth";
+        public const string Author = "Zhou Yongxin";
 
-        public const string AuthorEmail = "2074055628@qq.com";
+        public const string AuthorEmail = "zhouyongxin777@gmail.com";
 
         public const string QqGroup = "1051472054";
 

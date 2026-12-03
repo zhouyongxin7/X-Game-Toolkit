@@ -13,13 +13,13 @@ namespace XGameToolkitApp
         {
             messages.Add("tuning.intro.title", new string[2] { "环境设置使用提示", "About Environment settings" });
             messages.Add("tuning.intro.body", new string[2] {
-                "不熟悉这里的选项？保持默认即可，不调整也没关系。\n\nPavise 的核心功能会在游戏调度中按配置自动运行，包括对局中的资源编排与后台治理，无需在这里逐项设置。\n\n这里只是苍蝇再小也是肉，按需选择即可。",
-                "Not sure what these options do? Leave the defaults as they are. There is no need to adjust them.\n\nPavise's core features run automatically during game scheduling according to your configuration, including resource orchestration and background governance during matches. You do not need to configure them one by one here.\n\nThese are just small extras; every little bit counts. Choose what suits you."
+                "不熟悉这里的选项？保持默认即可，不调整也没关系。\n\nX Game Toolkit 的核心功能会在游戏调度中按配置自动运行，包括对局中的资源编排与后台治理，无需在这里逐项设置。\n\n这里只是苍蝇再小也是肉，按需选择即可。",
+                "Not sure what these options do? Leave the defaults as they are. There is no need to adjust them.\n\nX Game Toolkit's core features run automatically during game scheduling according to your configuration, including resource orchestration and background governance during matches. You do not need to configure them one by one here.\n\nThese are just small extras; every little bit counts. Choose what suits you."
             });
             messages.Add("tuning.intro.accept", new string[2] { "知道了", "Got it" });
             messages.Add("tuning.intro.countdown", new string[2] { "知道了（{0} 秒）", "Got it ({0}s)" });
             messages.Add("v15.about.identity", new string[2] { "Windows 性能守护", "Windows performance guardian" });
-            messages.Add("v20.about.system", new string[2] { "PAVISE // SYSTEM IDENTITY", "PAVISE // SYSTEM IDENTITY" });
+            messages.Add("v20.about.system", new string[2] { "X GAME TOOLKIT // SYSTEM IDENTITY", "X GAME TOOLKIT // SYSTEM IDENTITY" });
             messages.Add("v20.about.build", new string[2] { "当前构建", "CURRENT BUILD" });
             messages.Add("v20.about.platform", new string[2] { "目标平台", "TARGET PLATFORM" });
             messages.Add("v20.about.state", new string[2] { "运行状态", "SYSTEM STATE" });
@@ -57,7 +57,7 @@ namespace XGameToolkitApp
             messages.Add("v15.library.autoadd.desc", new string[3] { "自动识别并添加游戏。", "Detects and adds games automatically.", "ゲームを自動検出・登録。" });
             messages.Add("log.appgpuabandon.1", new string[2] { "重置 应用显卡偏好 ", "Reset: app GPU preference for " });
             messages.Add("log.appgpuabandon.2", new string[2] { " 的记录无法确认归属 按仅移除记录处理 保留当前系统值", " cannot be claimed; treated as forget-record-only, current system value kept" });
-            messages.Add("v14.master", new string[2] { "Pavise 智能守护", "Pavise Smart Guardian" });
+            messages.Add("v14.master", new string[2] { "X Game Toolkit 智能守护", "X Game Toolkit Smart Guardian" });
             messages.Add("v14.boost.disabled", new string[2] { "游戏提优已关闭", "Game boost is off" });
             messages.Add("v14.boost.wait", new string[2] { "等待游戏画面输出", "Waiting for game frame output" });
             messages.Add("v14.boost.no.renderer", new string[2] { "已识别启动器，等待游戏本体", "Launcher detected, waiting for the game itself" });
@@ -72,7 +72,7 @@ namespace XGameToolkitApp
             messages.Add("t.linkmetric.bad", new string[2] { "走无线", "Wireless" });
             messages.Add("linkmetric.ok", new string[2] { "默认路由已在有线口", "The default route is already on the wired adapter" });
             messages.Add("linkmetric.wireless", new string[2] { "有线已连通且带网关，但默认路由走无线。修复将有线跃点设为 5，优先走有线。", "Wired is connected with a gateway, but the default route uses Wi-Fi. Repair sets the wired metric to 5 to prefer wired." });
-            messages.Add("linkmetric.repaired", new string[2] { "已由 Pavise 把有线口跃点设为 5，撤销即恢复自动跃点", "Pavise set the wired metric to 5; reverting restores the automatic metric" });
+            messages.Add("linkmetric.repaired", new string[2] { "已由 X Game Toolkit 把有线口跃点设为 5，撤销即恢复自动跃点", "X Game Toolkit set the wired metric to 5; reverting restores the automatic metric" });
             messages.Add("linkmetric.nowired", new string[2] { "没有带网关的有线口", "No wired adapter with a gateway" });
             messages.Add("linkmetric.ambiguous", new string[2] { "多张有线口都带网关，不猜出口，不修", "More than one wired adapter has a gateway; the exit is not guessed, so nothing is repaired" });
             messages.Add("log.linkmetric.1", new string[2] { "有线跃点写入失败", "Wired metric write failed" });
@@ -91,7 +91,7 @@ namespace XGameToolkitApp
             messages.Add("quantum.fixed", new string[2] { "定长", "fixed" });
             messages.Add("fth.off", new string[2] { "本机容错堆功能已关闭，系统不会给任何程序挂堆垫片。", "The fault tolerant heap is disabled on this machine, so the system will not attach a heap shim to any program." });
             messages.Add("fth.clean", new string[2] { "未发现被挂堆垫片的程序，无需处理。", "No program was found carrying a heap shim; no action required." });
-            messages.Add("fth.cleared", new string[2] { "已由 Pavise 解除，垫片文件保留在原处未删除，可随时还原。", "Already removed by Pavise. The shim file is left in place and untouched, so this can be reverted at any time." });
+            messages.Add("fth.cleared", new string[2] { "已由 X Game Toolkit 解除，垫片文件保留在原处未删除，可随时还原。", "Already removed by X Game Toolkit. The shim file is left in place and untouched, so this can be reverted at any time." });
             messages.Add("fth.hit", new string[2] { "系统已给 {0} 挂上容错堆垫片。", "The system has attached a fault-tolerant-heap shim to {0}." });
             messages.Add("fth.hit.why", new string[2] { "{0} 在 {1} 分钟内崩溃 {2} 次，已挂载 FTH 垫片。", "{0} crashed {2} times within {1} minutes, so an FTH shim was attached." });
             messages.Add("gs.noff", new string[2] { "未开启", "Not enabled" });
@@ -295,11 +295,11 @@ namespace XGameToolkitApp
             messages.Add("env.gtimer.state.failed", new string[2] { "配置、精度申请或释放未完成，可能仍有请求或设置待恢复；请查看日志。", "Configuration, request or release did not complete. A request or setting may still need recovery; check the log." });
             messages.Add("env.gtimer.state.stopped", new string[2] { "本阶段执行已停止，恢复记录已保留；请查看日志。", "Execution stopped for this phase. Recovery records are retained; check the log." });
             messages.Add("env.gtimer.state.restore-failed", new string[2] { "原配置尚未完全还原，恢复记录已保留供重试；请查看日志。", "The original configuration was not fully restored. Recovery records are retained for retry; check the log." });
-            messages.Add("env.gtimer.state.restored", new string[2] { "Pavise 的配置已恢复，当前未持有请求；其他程序仍可能维持较高精度。", "Pavise's configuration is restored and no request is held. Other applications may still keep a finer resolution." });
+            messages.Add("env.gtimer.state.restored", new string[2] { "X Game Toolkit 的配置已恢复，当前未持有请求；其他程序仍可能维持较高精度。", "X Game Toolkit's configuration is restored and no request is held. Other applications may still keep a finer resolution." });
             messages.Add("env.gtimer.state.unsupported", new string[2] { "本系统不支持全局计时配置；对局中仍会请求计时器精度，只对自己请求精度的游戏生效（大多数游戏会请求）。", "This Windows version does not support the global timer configuration. Match requests still apply to games that request a timer resolution themselves, which most games do." });
             messages.Add("env.gtimer.state.requested", new string[2] { "已执行对局精度请求，仍需实际读回才能确认是否达标。", "A match timer request was made. An actual reading is still needed to confirm the target." });
             messages.Add("env.gtimer.state.pending", new string[2] { "已选择开启，正在等待配置确认；尚未确认生效。", "Enabled in settings and awaiting configuration confirmation. Not yet confirmed." });
-            messages.Add("env.gtimer.state.off", new string[2] { "功能已关闭，Pavise 当前未持有请求；其他程序仍可能维持较高精度。", "The feature is off and Pavise holds no timer request. Other applications may still keep a finer resolution." });
+            messages.Add("env.gtimer.state.off", new string[2] { "功能已关闭，X Game Toolkit 当前未持有请求；其他程序仍可能维持较高精度。", "The feature is off and X Game Toolkit holds no timer request. Other applications may still keep a finer resolution." });
             messages.Add("env.gtimer.state.release-pending", new string[2] { "关闭已提交，但当前精度请求尚未释放。", "Turning off was requested, but the timer request has not yet been released." });
         }
     }

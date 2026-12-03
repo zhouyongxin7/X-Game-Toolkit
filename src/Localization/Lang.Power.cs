@@ -91,7 +91,7 @@ namespace XGameToolkitApp
             messages.Add("t.powerplanschemes.53", new string[2] { "E核延迟敏感解除停放", "E-core latency sensitivity unparking" });
             messages.Add("t.powerplanschemes.54", new string[2] { "切换显卡全局策略", "Switchable graphics global policy" });
             messages.Add("t.powerplan.1", new string[2] { "卓越性能", "Ultimate Performance" });
-            messages.Add("t.powerplan.2", new string[2] { "由软件调度 ", "Scheduled by Pavise " });
+            messages.Add("t.powerplan.2", new string[2] { "由软件调度 ", "Scheduled by X Game Toolkit " });
             messages.Add("t.powerplan.3", new string[2] { "高性能", "High Performance" });
             messages.Add("t.powerplan.4", new string[2] { "平衡", "Balanced" });
             messages.Add("t.powerplan.5", new string[2] { "节能", "Power Saver" });
