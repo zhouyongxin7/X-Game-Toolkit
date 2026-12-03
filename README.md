@@ -4,7 +4,7 @@
 
 # XGame
 
-**简体中文** · [English](README.zh-CN.md)
+**简体中文** · [English](README.en.md)
 
 ### 把资源留给游戏。 -永鑫
 
