@@ -111,7 +111,7 @@ namespace XGameToolkitApp
             int top = Theme.S(42);
             bool stacked = width < Theme.S(340);
             int labelWidth = Theme.S(Lang.Cur == 0 ? 100 : 112);
-            for (int index = 0; index < 4; index++)
+            for (int index = 0; index < 3; index++)
             {
                 int labelBottom = LayoutAboutText(card, "aboutIdentityLabel" + index, pad, top,
                     stacked ? inner : labelWidth, Theme.S(20));
