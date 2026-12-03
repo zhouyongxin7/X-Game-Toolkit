@@ -136,7 +136,6 @@ namespace XGameToolkitApp
             {
                 try
                 {
-                    if (!SelfUpdateInstaller.AllowStartupMaintenance(Application.ExecutablePath)) throw new IOException("Startup maintenance is blocked by an active update or a newer committed version.");
                     string arguments = BuildStartupArguments(Paths.Data);
                     string executable = StartupPayload.Ensure(Application.ExecutablePath);
                     return RegisterStartupTask(executable, arguments, true);
@@ -170,7 +169,6 @@ namespace XGameToolkitApp
         {
             try
             {
-                if (!SelfUpdateInstaller.AllowStartupMaintenance(Application.ExecutablePath)) return;
                 int cleanupResult = StartupPayload.Cleanup(StartupPayload.ManagedRoot, executable, Application.ExecutablePath);
                 string legacyRoot = StartupPayload.LegacyRoot;
                 if (!string.IsNullOrEmpty(legacyRoot)) cleanupResult += StartupPayload.Cleanup(legacyRoot, executable, Application.ExecutablePath);
@@ -462,7 +460,6 @@ namespace XGameToolkitApp
                 try
                 {
                     string executablePath = Application.ExecutablePath;
-                    if (!SelfUpdateInstaller.AllowStartupMaintenance(executablePath)) return;
                     if (!TaskExists())
                     {
                         return;
@@ -748,7 +745,6 @@ namespace XGameToolkitApp
             lock (startupGate)
             {
                 string path = Path.Combine(transactionDirectory, "startup-task.xml");
-                SelfUpdateInstaller.RejectRedirects(path);
                 try
                 {
                     File.WriteAllText(path, xml, Encoding.Unicode);
@@ -764,9 +760,6 @@ namespace XGameToolkitApp
         {
             if (originalXml == null)
             {
-#if XGAMETOOLKIT_SELFTEST && XGAMETOOLKIT_UPDATE_INSTALLER_CHECKS
-                if (SelfUpdateInstaller.FixtureRoot != null) return true;
-#endif
                 return ReadStartupTaskPresence() == false;
             }
             lock (startupGate)
