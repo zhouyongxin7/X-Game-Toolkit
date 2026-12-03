@@ -19,6 +19,8 @@ jobs:
         run: build.cmd -b prod
       - name: Package and publish pre-release
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           Compress-Archive -Path build/XGameToolkit.exe,build/XGameToolkit.exe.config,build/LICENSE,build/NOTICE,build/Uninstall-Rtss.ps1 -DestinationPath build/XGameToolkit-windows.zip
           $notes = @"
