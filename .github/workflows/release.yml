@@ -1,0 +1,29 @@
+name: Publish pre-release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build without starting X Game Toolkit
+        shell: cmd
+        run: build.cmd -b prod
+      - name: Package and publish pre-release
+        shell: pwsh
+        run: |
+          Compress-Archive -Path build/XGameToolkit.exe,build/XGameToolkit.exe.config,build/LICENSE,build/NOTICE,build/Uninstall-Rtss.ps1 -DestinationPath build/XGameToolkit-windows.zip
+          $notes = @"
+          X Game Toolkit v1.0.0 先行版（Pre-release）。
+          从 main 分支构建。下载下面的 XGameToolkit-windows.zip，解压后以管理员身份运行 XGameToolkit.exe。需要 Windows 10/11 + .NET Framework 4.x。
+          Pre-release build from main. Download XGameToolkit-windows.zip, extract, and run XGameToolkit.exe as administrator. Requires Windows 10/11 + .NET Framework 4.x.
+          "@
+          gh release create v1.0.0 --prerelease --title "X Game Toolkit v1.0.0（先行版）" --notes $notes build/XGameToolkit-windows.zip
