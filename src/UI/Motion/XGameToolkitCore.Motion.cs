@@ -68,16 +68,25 @@ namespace XGameToolkitApp
             GraphicsState saved=g.Save();
             try
             {
-                if(Backdrop.AppliesTo(this))Backdrop.Paint(g,this,ClientRectangle);
-                else {EnsureMotionBackground(color);g.DrawImageUnscaled(motionBackground,0,0);}
-                if(!motionPaintFailed)
+                if(Backdrop.AppliesTo(this))
                 {
-                    if(motionScene==null)motionScene=new CoreMotionScene();
-                    RectangleF bounds=new RectangleF(0,0,Width,Height);
-                    motionScene.Draw(g,bounds,id,seconds*(guardEnabled?1:.35),color,Theme.LightMode);
+                    // 壁纸开启时只画壁纸 + 壁纸动效，原来的动效场景（星鲸/视界）不再画，避免挡住壁纸上的 X。
+                    Backdrop.Paint(g,this,ClientRectangle);
+                    DrawBackdropPulse(g,seconds*(guardEnabled?1:.35),color);
                 }
-                else DrawMotionFallback(g,color);
-                DrawBackdropPulse(g,seconds*(guardEnabled?1:.35),color);
+                else
+                {
+                    EnsureMotionBackground(color);
+                    g.DrawImageUnscaled(motionBackground,0,0);
+                    if(!motionPaintFailed)
+                    {
+                        if(motionScene==null)motionScene=new CoreMotionScene();
+                        RectangleF bounds=new RectangleF(0,0,Width,Height);
+                        motionScene.Draw(g,bounds,id,seconds*(guardEnabled?1:.35),color,Theme.LightMode);
+                    }
+                    else DrawMotionFallback(g,color);
+                    DrawBackdropPulse(g,seconds*(guardEnabled?1:.35),color);
+                }
             }
             catch(ArgumentException error){ FailMotion(error);DrawMotionFallback(g,color); }
             catch(ExternalException error){ FailMotion(error);DrawMotionFallback(g,color); }

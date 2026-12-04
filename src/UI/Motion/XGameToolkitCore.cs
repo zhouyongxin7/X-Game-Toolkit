@@ -638,6 +638,13 @@ namespace XGameToolkitApp
             Color baseAccent = previewAppearance ? Theme.ModeColor(mode) : Theme.Accent;
             Color primaryAccent = (guardEnabled ? baseAccent : Col.Lerp(Theme.Faint, baseAccent, 0.55f));
             Color accent = (guardEnabled ? (previewAppearance ? Theme.ModeColor2(mode) : Theme.Accent2) : Theme.Faint);
+            if (Backdrop.AppliesTo(this))
+            {
+                // 壁纸开启时只画壁纸 + 壁纸动效：原来的中心全息图（智能水晶/竞技结构/中枢）不再画，避免挡住壁纸上的 X。
+                Backdrop.Paint(g, this, base.ClientRectangle);
+                DrawBackdropPulse(g, seconds * (guardEnabled ? 1.0 : 0.35), primaryAccent);
+                return;
+            }
             EnsureStaticLayer(primaryAccent, accent);
             if (Backdrop.AppliesTo(this))
             {
