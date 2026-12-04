@@ -36,6 +36,22 @@ namespace XGameToolkitApp
             "UnityCrashHandler32", "UnityCrashHandler64", "crashpad_handler", "WerFault", "WerFaultSecure", "QtWebEngineProcess", "cef_subprocess", "msedgewebview2", "DXSETUP", "vcredist_x86",
             "vcredist_x64"
         };
+
+        // 非游戏应用：启动器、聊天、浏览器、直播剪辑、音乐视频、下载网盘、加速器、安全、办公输入压缩。
+        // 自动入库扫描（GameScan.RunManifests）会从注册表已安装程序和开始菜单快捷方式扫到它们，
+        // 在此排除，避免被当成游戏加进游戏库。名字不带 .exe 后缀，与 helpers 写法一致。
+        private static readonly HashSet<string> nonGameApps = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Steam", "WeGame", "EpicGamesLauncher", "Battle.net", "Battle.net Launcher", "UbisoftConnect", "Uplay", "EADesktop", "Origin", "RiotClientServices", "GalaxyClient", "XboxPcApp", "GamingServices",
+            "WeChat", "QQ", "TIM", "DingTalk", "Feishu", "Discord", "YY", "KOOK", "ts3client_win64", "wemeetapp",
+            "chrome", "msedge", "firefox", "360se", "QQBrowser", "SogouExplorer", "2345Explorer",
+            "obs64", "JianyingPro", "bdcam", "直播伴侣", "斗鱼", "虎牙",
+            "cloudmusic", "QQMusic", "KuGou", "KwMusic", "PotPlayerMini64", "vlc", "StormPlayer",
+            "Thunder", "ThunderPlatform", "BaiduNetdisk", "BaiduNetdiskHost", "aDrive", "Quark", "BitComet", "uTorrent",
+            "uu", "xunyou", "leigod", "tgpa", "MSIAfterburner", "RTSS", "fraps", "gamepp",
+            "360tray", "360safe", "QQPCmgr", "QQPCRTP", "HipsTray", "HipsMain",
+            "WINWORD", "EXCEL", "POWERPNT", "wps", "wpp", "Acrobat", "FoxitReader", "SGTool", "ChsIME", "WinRAR", "7zFM", "Bandizip", "360zip"
+        };
 #if XGAMETOOLKIT_SELFTEST
         internal static Func<string, Metadata> MetadataForTest;
         internal static Func<long> ClockForTest;
@@ -54,7 +70,7 @@ namespace XGameToolkitApp
         {
             name = WhitelistRule.NormalizeName(name);
             string imagePath = WhitelistRule.NormalizeImagePath(path);
-            if (helpers.Contains(name) || HardwareControlCatalog.IsHardwareControlProcess(name))
+            if (helpers.Contains(name) || nonGameApps.Contains(name) || HardwareControlCatalog.IsHardwareControlProcess(name))
             {
                 return true;
             }
