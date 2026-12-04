@@ -46,9 +46,9 @@ namespace XGameToolkitApp
 
         private static bool light;
 
-        private static Color accent = Color.FromArgb(214, 180, 81); // XGameToolkit black-and-gold accent (#D6B451)
+        private static Color accent = Color.FromArgb(225, 6, 0); // X Game Toolkit black-and-red accent (#E10600)
 
-        private static Color accent2 = Color.FromArgb(146, 116, 38); // XGameToolkit dark gold
+        private static Color accent2 = Color.FromArgb(146, 4, 0); // X Game Toolkit dark red
 
         private static Color fromAccent = accent;
 
@@ -93,7 +93,7 @@ namespace XGameToolkitApp
             {
                 if (!light)
                 {
-                    return Color.FromArgb(9, 10, 12);
+                    return Color.FromArgb(11, 11, 13);
                 }
                 return Color.FromArgb(238, 242, 247);
             }
@@ -105,7 +105,7 @@ namespace XGameToolkitApp
             {
                 if (!light)
                 {
-                    return Color.FromArgb(6, 7, 9);
+                    return Color.FromArgb(14, 14, 16);
                 }
                 return Color.FromArgb(225, 231, 239);
             }
@@ -117,7 +117,7 @@ namespace XGameToolkitApp
             {
                 if (!light)
                 {
-                    return Color.FromArgb(17, 19, 23);
+                    return Color.FromArgb(23, 23, 26);
                 }
                 return Color.FromArgb(251, 252, 254);
             }
@@ -129,7 +129,7 @@ namespace XGameToolkitApp
             {
                 if (!light)
                 {
-                    return Color.FromArgb(23, 27, 33);
+                    return Color.FromArgb(30, 30, 35);
                 }
                 return Color.FromArgb(245, 248, 252);
             }
@@ -141,7 +141,7 @@ namespace XGameToolkitApp
             {
                 if (!light)
                 {
-                    return Color.FromArgb(7, 8, 10);
+                    return Color.FromArgb(8, 8, 10);
                 }
                 return Color.FromArgb(228, 234, 242);
             }
@@ -404,9 +404,9 @@ namespace XGameToolkitApp
             default:
                 if (!light)
                 {
-                    return Color.FromArgb(214, 180, 81);
+                    return Color.FromArgb(225, 6, 0);
                 }
-                return Color.FromArgb(146, 116, 38);
+                return Color.FromArgb(198, 4, 0);
             }
         }
 
@@ -439,9 +439,9 @@ namespace XGameToolkitApp
             default:
                 if (!light)
                 {
-                    return Color.FromArgb(146, 116, 38);
+                    return Color.FromArgb(146, 4, 0);
                 }
-                return Color.FromArgb(110, 86, 28);
+                return Color.FromArgb(110, 3, 0);
             }
         }
 

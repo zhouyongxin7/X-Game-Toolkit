@@ -9,7 +9,7 @@ namespace XGameToolkitApp
         internal static GraphicsPath Create(Rectangle bounds)
         {
             GraphicsPath graphicsPath = new GraphicsPath(FillMode.Alternate);
-            // Single bold "X" wordmark (black-and-gold X brand).
+            // Single bold "X" wordmark (black-and-red X brand).
             // One 12-point outline polygon on the same 136 x 24 canvas as the
             // previous wordmark, so the scaling math below is unchanged:
             // the X spans x = 52..84 (centred on 68), y = 0..24.
