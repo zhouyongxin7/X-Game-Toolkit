@@ -144,6 +144,40 @@ namespace XGameToolkitApp
             }
             return result;
         }
+        // 卸载/删除后 exe 已不存在的入库条目：文件没了就从库里去掉；
+        // 所在盘符暂时不可达（移动硬盘拔掉、网络盘断开）时不动，免得误删。
+        // 只在读档时跑一次，随现有的安装目录刷新一起保存。
+        internal static bool PruneMissingExecutables(IList<GameProfile> library)
+        {
+            bool result = false;
+            if (library == null)
+            {
+                return false;
+            }
+            for (int i = library.Count - 1; i >= 0; i--)
+            {
+                GameProfile profile = library[i];
+                if (profile == null || string.IsNullOrEmpty(profile.ExecutablePath))
+                {
+                    continue;
+                }
+                string root = null;
+                try
+                {
+                    root = Path.GetPathRoot(profile.ExecutablePath);
+                }
+                catch
+                {
+                }
+                bool driveReachable = string.IsNullOrEmpty(root) || Directory.Exists(root);
+                if (driveReachable && !File.Exists(profile.ExecutablePath))
+                {
+                    library.RemoveAt(i);
+                    result = true;
+                }
+            }
+            return result;
+        }
         internal bool SetProfileFullscreenOptimizations(string profileId, bool on)
         {
             return SetProfileOverride(profileId, "GameDisableFullscreenOptimizationsV1", on ? "1" : "0");

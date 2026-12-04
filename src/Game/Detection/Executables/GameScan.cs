@@ -887,7 +887,8 @@ namespace XGameToolkitApp
                         if (match3.Success)
                         {
                             string name = (match2.Success ? match2.Groups[1].Value : null);
-                            AddManifestHit(root, hits, roots, name, Path.Combine(steamappsPath, "common\\" + match3.Groups[1].Value), null);
+                            string installDir = Path.Combine(steamappsPath, "common\\" + match3.Groups[1].Value);
+                            AddManifestHit(root, hits, roots, name, installDir, LaunchExecutable(input));
                         }
                     }
                     catch
@@ -895,6 +896,24 @@ namespace XGameToolkitApp
                     }
                 }
             }
+        }
+
+        // Steam 清单里的启动项（UserConfig.launch 下第一个 executable）就是游戏主程序；
+        // 直接用它可以避免在安装目录里多个 exe 并列时猜错（例如 CS2 的 cs2.exe 与 hammer.exe
+        // 都会被判为图形程序而平局，导致之前只能记成 NeedsChoice、自动入库直接跳过）。
+        private static string LaunchExecutable(string acf)
+        {
+            if (string.IsNullOrEmpty(acf))
+            {
+                return null;
+            }
+            Match match = Regex.Match(acf, "\"launch\"\\s*\\{[^}]*?\"executable\"\\s+\"([^\"]+)\"", RegexOptions.IgnoreCase);
+            if (!match.Success)
+            {
+                return null;
+            }
+            string exe = match.Groups[1].Value.Replace("\\\\", "\\").Replace('/', '\\').Trim();
+            return string.IsNullOrEmpty(exe) ? null : exe;
         }
 
         internal static string JsonStr(string json, string key)

@@ -340,7 +340,8 @@ namespace XGameToolkitApp
                 {
                     // 读档时读到过旧的渲染进程记录 安装目录没有变化也要保存一次
                     bool rootsRefreshed = RefreshLibraryInstallRoots(list2);
-                    if ((rootsRefreshed || profileStore.ReadLegacyRendererRecords) && SaveProfileSnapshotLocked(list2))
+                    bool stalePruned = PruneMissingExecutables(list2);
+                    if ((rootsRefreshed || profileStore.ReadLegacyRendererRecords || stalePruned) && SaveProfileSnapshotLocked(list2))
                     {
                         profiles.Clear();
                         profiles.AddRange(list2);

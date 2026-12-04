@@ -276,6 +276,10 @@ namespace XGameToolkitApp
                         {
                             continue;
                         }
+                        if (!File.Exists(hit.Exe))
+                        {
+                            continue;
+                        }
                         if (ignored.Contains(hit.Exe))
                         {
                             continue;
