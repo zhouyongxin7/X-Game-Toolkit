@@ -651,6 +651,7 @@ namespace XGameToolkitApp
                 GraphicsState smartState = BeginDesign(g);
                 DrawSmartMotion(g, seconds * (guardEnabled ? 1.0 : 0.35), primaryAccent);
                 g.Restore(smartState);
+                DrawBackdropPulse(g, seconds * (guardEnabled ? 1.0 : 0.35), primaryAccent);
                 return;
             }
             GraphicsState motionState = BeginDesign(g);
@@ -674,6 +675,7 @@ namespace XGameToolkitApp
             DrawFrontLight(g, animationTime, primaryAccent);
             g.Restore(motionState);
             DrawLayer(g, staticLayers.ForegroundLayer, (transitionLayers == null) ? null : transitionLayers.ForegroundLayer);
+            DrawBackdropPulse(g, animationTime, primaryAccent);
         }
 
         private void EnsureStaticLayer(Color accent, Color accent2)
