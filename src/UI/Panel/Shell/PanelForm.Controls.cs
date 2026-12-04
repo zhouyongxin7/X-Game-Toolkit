@@ -440,10 +440,6 @@ namespace XGameToolkitApp
                     lblAuditStatus.Text = "";
                 }
             }
-            if (previewMode == "settings-appearance" && pageIndex == 8 && settingsTabs != null)
-            {
-                settingsTabs.Index = AppearanceTab;
-            }
             if (previewMode == "settings-maint" && pageIndex == 8 && settingsTabs != null)
             {
                 settingsTabs.Index = 0;

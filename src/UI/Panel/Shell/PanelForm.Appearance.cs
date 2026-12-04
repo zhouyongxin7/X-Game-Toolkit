@@ -221,10 +221,6 @@ namespace XGameToolkitApp
                         Native.RefreshDark(control);
                     }
                 }
-                if (themeSwitch != null)
-                {
-                    themeSwitch.SetSilently(Theme.LightMode);
-                }
                 for (int i = 0; i < modeSwatches.Length; i++)
                 {
                     foreach (ColorSwatch item2 in modeSwatches[i])

@@ -351,65 +351,6 @@ namespace XGameToolkitApp
                 };
             }
         }
-        private void BuildAppearanceSection(Control scroll)
-        {
-            SettingsAppearanceEditorPanel settingsAppearanceEditorPanel = new SettingsAppearanceEditorPanel();
-            settingsAppearanceEditorPanel.Name = "SettingsAppearanceEditor";
-            settingsAppearanceEditorPanel.BackColor = Theme.Card;
-            settingsAppearanceEditorPanel.AccessibleRole = AccessibleRole.Grouping;
-            settingsAppearanceEditorPanel.AccessibleName = Lang.T("sec.appearance");
-            SettingsAppearanceEditorPanel settingsAppearanceEditorPanel2 = settingsAppearanceEditorPanel;
-            settingsAppearanceEditorPanel2.SetBounds(0, Theme.S(2), Theme.S(ScrollContentW), Theme.S(200));
-            scroll.Controls.Add(settingsAppearanceEditorPanel2);
-            backdropPreview = new BackdropPreview();
-            backdropPreview.Name = "SettingsBackdropPreview";
-            backdropPreview.EmptyText = Lang.T("backdrop.preview.empty");
-            settingsAppearanceEditorPanel2.Controls.Add(backdropPreview);
-            CardLabel(settingsAppearanceEditorPanel2, Lang.T("backdrop.title"), 0, 0, 280, 24, 9f, true, Theme.Fg).Name = "SettingsBackdropTitle";
-            lblBackdropState = CardLabel(settingsAppearanceEditorPanel2, "", 0, 0, 280, 40, 8.5f, false, Theme.Dim);
-            lblBackdropState.Name = "SettingsBackdropState";
-            btnBackdrop = new PillButton(Lang.T(Backdrop.Active ? "btn.backdrop.change" : "btn.backdrop.set"));
-            btnBackdrop.Name = "SettingsBackdropChoose";
-            btnBackdrop.Size = new Size(Theme.S(116), Theme.S(30));
-            btnBackdrop.Click += delegate
-            {
-                OnBackdropPick();
-            };
-            settingsAppearanceEditorPanel2.Controls.Add(btnBackdrop);
-            btnBackdropReset = new PillButton(Lang.T("btn.backdrop.reset"));
-            btnBackdropReset.Name = "SettingsBackdropReset";
-            btnBackdropReset.Size = new Size(Theme.S(104), Theme.S(30));
-            btnBackdropReset.Click += delegate
-            {
-                OnBackdropReset();
-            };
-            settingsAppearanceEditorPanel2.Controls.Add(btnBackdropReset);
-            CardLabel(settingsAppearanceEditorPanel2, Lang.T("backdrop.dim"), 0, 0, 160, 24, 8.6f, true, Theme.Fg).Name = "SettingsBackdropDimTitle";
-            pickBackdropDim = new TierPicker
-            {
-                Name = "SettingsBackdropDimPicker"
-            };
-            pickBackdropDim.Labels = new string[4]
-            {
-                Lang.T("backdrop.dim.off"),
-                Lang.T("backdrop.dim.1"),
-                Lang.T("backdrop.dim.2"),
-                Lang.T("backdrop.dim.3")
-            };
-            pickBackdropDim.Index = (Backdrop.Active ? (Backdrop.Dim + 1) : 0);
-            pickBackdropDim.Size = new Size(Theme.S(276), Theme.S(30));
-            pickBackdropDim.IndexChanged = OnBackdropDim;
-            settingsAppearanceEditorPanel2.Controls.Add(pickBackdropDim);
-            Panel panel = new Panel();
-            panel.Name = "SettingsAppearanceSeparator";
-            panel.BackColor = Col.Lerp(Theme.Card, Theme.Stroke, 0.62f);
-            settingsAppearanceEditorPanel2.Controls.Add(panel);
-            CardLabel(settingsAppearanceEditorPanel2, Lang.T("sec.theme"), 0, 0, 280, 24, 9f, true, Theme.Fg).Name = "SettingsAccentTitle";
-            CardLabel(settingsAppearanceEditorPanel2, Lang.T("theme.hint"), 0, 0, 280, 18, 8f, false, Theme.Dim).Name = "SettingsAccentHint";
-            BuildThemeColorRows(settingsAppearanceEditorPanel2, 0);
-            SyncBackdropAppearance();
-            BuildMotionAppearance(scroll);
-        }
         private void BuildThemeColorRows(Control parent, int startY)
         {
             PerformancePreset[] visibleOrderResult = PresetValue.VisibleOrder();
@@ -514,12 +455,6 @@ namespace XGameToolkitApp
             {
                 Glyphs.Draw(e.Graphics, "shield", new Rectangle(0, Theme.S(4), Theme.S(16), Theme.S(16)), lblSub.ForeColor);
             };
-            WorkspaceBrand workspaceBrand = new WorkspaceBrand();
-            workspaceBrand.Name = "WorkspaceBrand";
-            WorkspaceBrand workspaceBrand2 = workspaceBrand;
-            workspaceBrand2.SetState(gameMode.ActivePreset, gameMode.Enabled);
-            workspaceBrand2.SetBounds(Theme.S(24), Theme.S(4), Theme.S(270), Theme.S(52));
-            workspaceBrand2.MouseDown += DragMove;
             modeButton = new ModeButton();
             modeButton.Compact = true;
             modeButton.Name = "StrategyButton";
@@ -527,11 +462,6 @@ namespace XGameToolkitApp
             modeButton.Clicked = ToggleModeFlyout;
             modeButton.SetMode(gameMode.ActivePreset);
             modeButton.SetSource(ModeSourceText(gameMode.SessionPolicySourceName, true));
-            themeSwitch = new ThemeSwitch(Theme.LightMode);
-            themeSwitch.Compact = false;
-            themeSwitch.Name = "WorkspaceThemeSwitch";
-            themeSwitch.SetBounds(Theme.S(PageW - 450), Theme.S(12), Theme.S(94), Theme.S(46));
-            themeSwitch.Toggled = OnThemeToggled;
             BuildHeaderLinks();
             BuildStrategyControls();
             int scaledDimension = Theme.S(WinW - RailW);
@@ -551,7 +481,7 @@ namespace XGameToolkitApp
             {
                 BeginOutro();
             };
-            topBar.Controls.AddRange(new Control[7] { workspaceBrand2, lblSub, headerWebsite, themeSwitch, modeButton, captionButton, captionButton4 });
+            topBar.Controls.AddRange(new Control[5] { lblSub, headerWebsite, modeButton, captionButton, captionButton4 });
             pages = new DBPanel[(int)PageId.Count];
             pages[0] = (pageOverview = MakePage());
             pages[1] = (pageLibrary = MakePage());

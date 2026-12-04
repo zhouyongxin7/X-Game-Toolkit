@@ -553,128 +553,6 @@ namespace XGameToolkitApp
                 }
             }
         }
-        private void LayoutCompactSettingsAppearance(DBPanel panel)
-        {
-            Point autoScrollPosition = new Point(0, -panel.AutoScrollPosition.Y);
-            panel.AutoScrollPosition = Point.Empty;
-            int width = SettingsContentWidth(panel);
-            int nextTop = 0;
-            SettingsWorkspaceTile scaleTile = SettingsTile(panel, "SettingsUiScale");
-            if (scaleTile != null)
-            {
-                scaleTile.CompactRow = true;
-                scaleTile.BottomSeparator = false;
-                scaleTile.SetBounds(0, 0, width, scaleTile.MeasureHeight(width));
-                scaleTile.ArrangeContent();
-                nextTop = scaleTile.Bottom + Theme.S(12);
-            }
-            SettingsAppearanceEditorPanel settingsAppearanceEditorPanel = panel.Controls["SettingsAppearanceEditor"] as SettingsAppearanceEditorPanel;
-            if (settingsAppearanceEditorPanel != null)
-            {
-                int left = Theme.S(16);
-                int scaledDimension = Theme.S(24);
-                int availableWidth = Math.Max(1, width - left * 2);
-                bool sideBySide = width >= Theme.S(780);
-                int sLimit = (sideBySide ? Math.Min(Theme.S(490), (width - scaledDimension) * 44 / 100) : width);
-                int sLimitOffset = (sideBySide ? (sLimit + scaledDimension) : 0);
-                int remainingWidth = (sideBySide ? (width - sLimitOffset) : width);
-                int scaledDimension2 = Theme.S(22);
-                int top = Theme.S(12);
-                int top2 = Theme.S(48);
-                settingsAppearanceEditorPanel.BackgroundIconBounds = new Rectangle(left, top, scaledDimension2, scaledDimension2);
-                Control control = settingsAppearanceEditorPanel.Controls["SettingsBackdropTitle"];
-                if (control != null)
-                {
-                    control.SetBounds(left + Theme.S(34), top, Math.Max(1, sLimit - left * 2 - Theme.S(34)), Theme.S(24));
-                }
-                backdropPreview.SetBounds(left, top2, Theme.S(120), Theme.S(80));
-                int left2 = left + Theme.S(136);
-                int width2 = Math.Max(1, sLimit - left2 - left);
-                int height = Math.Max(Theme.S(24), Math.Max(CompactAppearanceTextHeight(Lang.T("backdrop.status.off"), lblBackdropState.Font, width2), CompactAppearanceTextHeight(Lang.F("backdrop.status.on", Lang.T("backdrop.dim.3")), lblBackdropState.Font, width2)));
-                lblBackdropState.SetBounds(left2, top2, width2, height);
-                int compactAppearanceButtonWidthLimit = Math.Max(CompactAppearanceButtonWidth(btnBackdrop), TextRenderer.MeasureText(Lang.T("btn.backdrop.change"), btnBackdrop.Font, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding).Width + Theme.S(28));
-                int compactAppearanceButtonWidthResult = CompactAppearanceButtonWidth(btnBackdropReset);
-                int scaledDimension3 = Theme.S(8);
-                bool actionsFitBesidePreview = width2 >= compactAppearanceButtonWidthLimit + compactAppearanceButtonWidthResult + scaledDimension3;
-                int left3 = (actionsFitBesidePreview ? left2 : left);
-                int top3 = (actionsFitBesidePreview ? (top2 + height + Theme.S(8)) : (Math.Max(backdropPreview.Bottom, lblBackdropState.Bottom) + Theme.S(12)));
-                int remainingLeft = sLimit - left3 - left;
-                bool stackActions = remainingLeft < compactAppearanceButtonWidthLimit + compactAppearanceButtonWidthResult + scaledDimension3;
-                btnBackdropReset.SetBounds(left3, top3, Math.Min(compactAppearanceButtonWidthResult, remainingLeft), Theme.S(32));
-                btnBackdrop.SetBounds(stackActions ? left3 : (btnBackdropReset.Right + scaledDimension3), stackActions ? (btnBackdropReset.Bottom + scaledDimension3) : top3, Math.Min(compactAppearanceButtonWidthLimit, remainingLeft), Theme.S(32));
-                Control control2 = settingsAppearanceEditorPanel.Controls["SettingsBackdropDimTitle"];
-                int top4 = Math.Max(Math.Max(backdropPreview.Bottom, lblBackdropState.Bottom), btnBackdrop.Bottom) + Theme.S(16);
-                int scaledDimension4 = ((control2 == null) ? Theme.S(100) : TextRenderer.MeasureText(control2.Text, control2.Font, Size.Empty, TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding).Width);
-                int compactAppearancePickerWidthResult = CompactAppearancePickerWidth(pickBackdropDim);
-                bool valuesMatch = sLimit - left * 2 >= scaledDimension4 + Theme.S(16) + compactAppearancePickerWidthResult;
-                if (control2 != null)
-                {
-                    control2.SetBounds(left, top4, Math.Min(availableWidth, scaledDimension4 + Theme.S(4)), Theme.S(32));
-                }
-                int left4 = (valuesMatch ? (left + scaledDimension4 + Theme.S(16)) : left);
-                pickBackdropDim.SetBounds(left4, valuesMatch ? top4 : (top4 + Theme.S(34)), Math.Min(compactAppearancePickerWidthResult, Math.Max(1, sLimit - left4 - left)), Theme.S(32));
-                int bottom = pickBackdropDim.Bottom;
-                int top5 = (sideBySide ? top : (bottom + Theme.S(28)));
-                settingsAppearanceEditorPanel.AccentIconBounds = new Rectangle(sLimitOffset + left, top5, scaledDimension2, scaledDimension2);
-                Control control3 = settingsAppearanceEditorPanel.Controls["SettingsAccentTitle"];
-                Control control4 = settingsAppearanceEditorPanel.Controls["SettingsAccentHint"];
-                if (control3 != null)
-                {
-                    control3.SetBounds(sLimitOffset + left + Theme.S(34), top5, Math.Max(1, remainingWidth - left * 2 - Theme.S(34)), Theme.S(24));
-                }
-                if (control4 != null)
-                {
-                    control4.Visible = false;
-                }
-                int top6 = top5 + Theme.S(36);
-                int scaledDimension5 = Theme.S(30);
-                int height2 = Theme.S(24);
-                int width3 = Theme.S(82);
-                int sOffset = sLimitOffset + left + width3 + Theme.S(8);
-                int lowerBound = Math.Max(1, remainingWidth - left * 2 - width3 - Theme.S(8));
-                int lowerBound2 = Math.Max(1, (lowerBound + scaledDimension5 - height2) / scaledDimension5);
-                PerformancePreset[] visibleOrderResult = PresetValue.VisibleOrder();
-                foreach (PerformancePreset performancePreset in visibleOrderResult)
-                {
-                    Label label = modeAccentLabels[(int)performancePreset];
-                    if (label != null)
-                    {
-                        label.SetBounds(sLimitOffset + left, top6, width3, height2);
-                    }
-                    int processedCount = 0;
-                    foreach (ColorSwatch item in modeSwatches[(int)performancePreset])
-                    {
-                        item.SetBounds(sOffset + processedCount % lowerBound2 * scaledDimension5, top6 + processedCount / lowerBound2 * scaledDimension5, height2, height2);
-                        processedCount++;
-                    }
-                    top6 += Math.Max(Theme.S(32), (processedCount + lowerBound2 - 1) / lowerBound2 * scaledDimension5);
-                }
-                int height3 = Math.Max(bottom, top6) + Theme.S(16);
-                Control control5 = settingsAppearanceEditorPanel.Controls["SettingsAppearanceSeparator"];
-                if (control5 != null)
-                {
-                    if (sideBySide)
-                    {
-                        control5.SetBounds(sLimit + scaledDimension / 2, Theme.S(12), Math.Max(1, Theme.S(1)), Math.Max(1, height3 - Theme.S(24)));
-                    }
-                    else
-                    {
-                        control5.SetBounds(left, bottom + Theme.S(14), availableWidth, Math.Max(1, Theme.S(1)));
-                    }
-                }
-                settingsAppearanceEditorPanel.SetBounds(0, nextTop, width, height3);
-                settingsAppearanceEditorPanel.Invalidate();
-                nextTop = settingsAppearanceEditorPanel.Bottom + Theme.S(12);
-            }
-            if (motionAppearance != null && !motionAppearance.IsDisposed && motionAppearance.Parent == panel)
-            {
-                motionAppearance.SetBounds(0, nextTop, width, motionAppearance.MeasureHeight(width));
-                motionAppearance.PerformLayout();
-                nextTop = motionAppearance.Bottom + Theme.S(4);
-            }
-            panel.AutoScrollMinSize = new Size(0, nextTop);
-            panel.AutoScrollPosition = autoScrollPosition;
-        }
         private static int CompactAppearanceTextHeight(string text, Font font, int width)
         {
             return TextRenderer.MeasureText(text, font, new Size(Math.Max(1, width), int.MaxValue), TextFormatFlags.NoPrefix | TextFormatFlags.WordBreak | TextFormatFlags.NoPadding).Height;
@@ -745,7 +623,6 @@ namespace XGameToolkitApp
                 for (int pass = 0; pass < 2; pass++)
                 {
                     LayoutSettingsGeneral(settingsTabPanels[0]);
-                    LayoutSettingsAppearance(settingsTabPanels[AppearanceTab]);
                     LayoutAboutViewport();
                     if (!aboutSelected) height = Math.Min(lowerBound, top2 + dBPanel2.AutoScrollMinSize.Height + Theme.S(8));
                     settingsWorkspaceSurface.Height = height;
@@ -835,10 +712,6 @@ namespace XGameToolkitApp
             }
             panel.AutoScrollMinSize = new Size(0, top);
             panel.AutoScrollPosition = autoScrollPosition;
-        }
-        private void LayoutSettingsAppearance(DBPanel panel)
-        {
-            LayoutCompactSettingsAppearance(panel);
         }
         private void WhiteBounds(Control control, int x, int y, int width, int height)
         {
@@ -1030,20 +903,10 @@ namespace XGameToolkitApp
             {
                 modeButton.SetBounds(Math.Max(0, remainingWidth - width3), rowY, width3, Theme.S(44));
             }
-            if (themeSwitch != null)
-            {
-                themeSwitch.SetBounds(Math.Max(0, remainingWidth - width3 - scaledDimension2 - width2), rowY, width2, Theme.S(44));
-            }
             Control control4 = ((coreBackBar != null && coreBackBar.Visible) ? coreBackBar : ((overviewBackBar != null && overviewBackBar.Visible) ? overviewBackBar : null));
             int floor = (tallHeader ? Theme.S(24) : ((control4 != null) ? (control4.Right + Theme.S(20)) : Theme.S(196)));
-            int layoutHeaderLinksResult = LayoutHeaderLinks(themeSwitch.Left, rowY, scaledDimension2, floor);
-            Control control5 = bar.Controls["WorkspaceBrand"];
-            if (control5 != null)
-            {
-                int remainingS = (tallHeader ? (bar.Width - scaledDimension - width * 2 - Theme.S(12)) : (layoutHeaderLinksResult - Theme.S(20)));
-                control5.SetBounds(Theme.S(24), Theme.S(4), Math.Max(1, Math.Min(Theme.S(270), remainingS - Theme.S(24))), Theme.S(52));
-                control5.Visible = control4 == null;
-            }
+            int headerRight = (modeButton != null) ? modeButton.Left : remainingWidth;
+            LayoutHeaderLinks(headerRight, rowY, scaledDimension2, floor);
         }
         private void LayoutModeFlyout()
         {

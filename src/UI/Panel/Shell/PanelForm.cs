@@ -1215,8 +1215,6 @@ namespace XGameToolkitApp
 
         private ModeButton modeButton;
 
-        private ThemeSwitch themeSwitch;
-
         private TechSelect powerButton;
 
         private StrategyFlyout modeFlyout;
@@ -1369,7 +1367,7 @@ namespace XGameToolkitApp
         {
             get
             {
-                return 1220;
+                return 1600;
             }
         }
 
@@ -1377,7 +1375,7 @@ namespace XGameToolkitApp
         {
             get
             {
-                return 760;
+                return 900;
             }
         }
 

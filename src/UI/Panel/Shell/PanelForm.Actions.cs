@@ -683,7 +683,6 @@ namespace XGameToolkitApp
                 item.Invalidate();
             }
             RefreshModeAccentLabels();
-            if (motionAppearance != null && !motionAppearance.IsDisposed) motionAppearance.RefreshPalette();
             if (modeVisualInitialized && mode == visualMode)
             {
                 using (Icon runtimeIcon = IconArt.MakeMultiIcon(visualMode, visualEnabled))
@@ -1240,18 +1239,6 @@ namespace XGameToolkitApp
             }
             catch
             {
-            }
-        }
-        private void OnThemeToggled(bool light)
-        {
-            if (Theme.LightMode != light)
-            {
-                StopPageReveal();
-                UiPalette previous = new UiPalette();
-                Settings.Save("UiLight", light);
-                Theme.SetLight(light);
-                ApplyUiPalette(previous);
-                Logger.Log(() => Lang.T("log.panelform.8") + (light ? Lang.T("log.panelform.9") : Lang.T("log.panelform.10")));
             }
         }
         protected override void OnFormClosing(FormClosingEventArgs e)

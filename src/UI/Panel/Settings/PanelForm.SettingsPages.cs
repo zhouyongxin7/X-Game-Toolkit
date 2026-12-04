@@ -226,17 +226,21 @@ namespace XGameToolkitApp
             TierPicker tierPicker = new TierPicker();
             tierPicker.Name = "SettingsLanguagePicker";
             TierPicker tierPicker2 = tierPicker;
-            tierPicker2.Labels = new string[3]
+            // 只保留中英双语：之前存过葡萄牙语的用户，打开设置时迁回中文（葡萄牙语表格本身不动，回归检查照常跑）。
+            if (Lang.Cur == Lang.Portuguese)
+            {
+                Lang.Set(Lang.Chinese);
+            }
+            tierPicker2.Labels = new string[2]
             {
                 Lang.T("lang.zh"),
-                Lang.T("lang.en"),
-                "PT-BR"
+                Lang.T("lang.en")
             };
-            tierPicker2.Index = Lang.Cur == Lang.Portuguese ? 2 : Lang.Cur;
+            tierPicker2.Index = Lang.Cur == Lang.English ? 1 : 0;
             tierPicker2.Size = new Size(Theme.S(232), Theme.S(40));
             tierPicker2.IndexChanged = delegate(int index)
             {
-                if (!Lang.Set(index == 2 ? Lang.Portuguese : index))
+                if (!Lang.Set(index == 1 ? Lang.English : Lang.Chinese))
                 {
                     XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
                 }
@@ -288,51 +292,7 @@ namespace XGameToolkitApp
             ((SettingsWorkspaceTile)cardShader).Summary = AutoText("清理后首次启动游戏需重新编译", "Games recompile shaders on their next launch");
             cardShader.Value = " ";
             SyncShaderCleanupPresentation();
-            scroll = settingsTabPanels[AppearanceTab];
-            BuildUiScaleSetting(scroll);
-            BuildAppearanceSection(scroll);
             LayoutSettingsWorkspace();
         }
-        private void BuildUiScaleSetting(Control parent)
-        {
-            TechSelect picker = new TechSelect
-            {
-                Name = "SettingsUiScalePicker",
-                Size = new Size(Theme.S(220), Theme.S(34)),
-                AccessibleName = Lang.T("set.scale")
-            };
-            string[] choices = new string[10];
-            choices[0] = Lang.T("set.scale.windows");
-            for (int i = 1; i < choices.Length; i++)
-            {
-                choices[i] = ((75 + i * 25).ToString(System.Globalization.CultureInfo.InvariantCulture)) + "%";
-            }
-            picker.SetItems(choices);
-            int currentPercent = Dpi.ScalePreferencePercent;
-            picker.SetSilently(currentPercent == 0 ? 0 : 1 + (currentPercent - 100) / 25);
-            picker.SelectionChanged += delegate(int index)
-            {
-                int percent = index == 0 ? 0 : 100 + (index - 1) * 25;
-                string storedValue = percent.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                if (!Settings.SaveStr("UiScalePercent", storedValue))
-                {
-                    picker.SetSilently(Dpi.ScalePreferencePercent == 0 ? 0 : 1 + (Dpi.ScalePreferencePercent - 100) / 25);
-                    XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("set.scale.fail"));
-                    return;
-                }
-                Dpi.UpdateWindowEnvironment(base.Handle);
-                if (Dpi.SetScalePreference(percent))
-                {
-                    BeginInvoke(new MethodInvoker(delegate
-                    {
-                        if (base.IsDisposed || base.Disposing || runtimeShutdownBusy) return;
-                        Dpi.UpdateWindow(base.Handle);
-                        RebuildUiForScale();
-                    }));
-                }
-            };
-            AddSettingsTile(parent, "SettingsUiScale", Lang.T("set.scale"), Lang.T("set.scale.n"), "appearance", picker);
-        }
-
     }
 }

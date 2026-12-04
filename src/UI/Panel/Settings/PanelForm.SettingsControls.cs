@@ -7,7 +7,7 @@ namespace XGameToolkitApp
 {
     internal partial class PanelForm : Form
     {
-        private const int AppearanceTab = 1, AboutTab = 2;
+        private const int AboutTab = 1;
 
         private int startupTaskChanging;
 
@@ -270,10 +270,9 @@ namespace XGameToolkitApp
                 Visible = false,
                 TabStop = false
             };
-            string[] labels = new string[3]
+            string[] labels = new string[2]
             {
                 Lang.T("sec.app"),
-                Lang.T("sec.appearance"),
                 Lang.T("nav.about")
             };
             settingsTabs.SetTabs(labels, null);

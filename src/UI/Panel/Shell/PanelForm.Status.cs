@@ -1179,15 +1179,6 @@ namespace XGameToolkitApp
             visualActive = isActive;
             visualPolicySource = sessionPolicySourceName;
             modeVisualInitialized = true;
-            if (root != null)
-            {
-                Control control = root.Controls["WorkspaceTopBar"];
-                WorkspaceBrand workspaceBrand = ((control == null) ? null : (control.Controls["WorkspaceBrand"] as WorkspaceBrand));
-                if (workspaceBrand != null)
-                {
-                    workspaceBrand.SetState(activePreset, enabled);
-                }
-            }
             if (presetChanged)
             {
                 RefreshModeAccentLabels();
