@@ -1337,11 +1337,16 @@ namespace XGameToolkitApp
             }
             using (GraphicsPath path3 = DockPath(dockBounds, sResult))
             {
-                Color color = (Theme.LightMode ? Color.FromArgb(246, 248, 251) : Color.FromArgb(21, 23, 28));
-                Color color2 = (Theme.LightMode ? Color.FromArgb(224, 230, 237) : Color.FromArgb(11, 13, 17));
+                // 液态玻璃：磨砂半透明 dock 底（壁纸从后面透出来）
+                Color color = (Theme.LightMode ? Color.FromArgb(246, 248, 251) : Color.FromArgb(205, 21, 23, 28));
+                Color color2 = (Theme.LightMode ? Color.FromArgb(224, 230, 237) : Color.FromArgb(205, 11, 13, 17));
                 using (LinearGradientBrush brush2 = new LinearGradientBrush(dockBounds, color, color2, LinearGradientMode.Vertical))
                 {
                     g.FillPath(brush2, path3);
+                }
+                using (Pen hi = new Pen(Color.FromArgb(36, Color.White), 1f))
+                {
+                    g.DrawLine(hi, dockBounds.Left + sResult, dockBounds.Top + 0.5f, dockBounds.Right - sResult, dockBounds.Top + 0.5f);
                 }
                 using (Pen pen4 = new Pen(Col.Alpha(accent, Theme.LightMode ? 130 : 180)))
                 {

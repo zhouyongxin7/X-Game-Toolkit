@@ -14,7 +14,19 @@ namespace XGameToolkitApp
                 Backdrop.Paint(g, control, control.ClientRectangle);
                 using (var brush = new SolidBrush(Backdrop.CardFill(control, fill))) g.FillRectangle(brush, control.ClientRectangle);
             }
-            else using (var brush = new SolidBrush(fill)) g.FillRectangle(brush, control.ClientRectangle);
+            else
+            {
+                // 液态玻璃：磨砂半透明底 + 纵向光泽渐变（顶亮、底暗、微红调）+ 顶部高光线
+                Rectangle rect = control.ClientRectangle;
+                using (var brush = new LinearGradientBrush(rect, Col.Lerp(Col.Lerp(fill, Color.White, 0.10f), Theme.Accent, 0.05f), Col.Lerp(fill, Color.Black, 0.12f), LinearGradientMode.Vertical))
+                {
+                    g.FillRectangle(brush, rect);
+                }
+                using (var pen = new Pen(Color.FromArgb(20, Color.White), 1f))
+                {
+                    g.DrawLine(pen, rect.Left, rect.Top + 0.5f, rect.Right, rect.Top + 0.5f);
+                }
+            }
         }
         public static Rectangle GradientRect(Rectangle r)
         {

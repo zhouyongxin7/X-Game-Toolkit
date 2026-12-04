@@ -58,7 +58,10 @@ namespace XGameToolkitApp
                 }
                 else
                 {
-                    using (SolidBrush brush2 = new SolidBrush(Backdrop.CardFill(this, Fill)))
+                    // 液态玻璃：磨砂半透明底 + 纵向光泽渐变（顶亮、底暗、微红调）
+                    Color glassTop = Backdrop.CardFill(this, Col.Lerp(Col.Lerp(Fill, Color.White, 0.10f), Theme.Accent, 0.05f));
+                    Color glassBottom = Backdrop.CardFill(this, Col.Lerp(Fill, Color.Black, 0.12f));
+                    using (LinearGradientBrush brush2 = new LinearGradientBrush(rectangle, glassTop, glassBottom, LinearGradientMode.Vertical))
                     {
                         graphics.FillPath(brush2, graphicsPath);
                     }
@@ -88,6 +91,14 @@ namespace XGameToolkitApp
                 using (Pen pen2 = new Pen(Theme.LightMode ? Col.Alpha(Theme.Accent, 24) : Col.Alpha(Color.White, 13)))
                 {
                     graphics.DrawLine(pen2, Theme.S(1), Theme.S(1), Math.Max(Theme.S(2), base.Width - Radius), Theme.S(1));
+                }
+                if (!Theme.LightMode)
+                {
+                    // 细腻高光边：整圈 1px 低 alpha 白 rim
+                    using (Pen rim = new Pen(Col.Alpha(Color.White, 22), 1f))
+                    {
+                        graphics.DrawPath(rim, graphicsPath);
+                    }
                 }
                 if (Theme.LightMode)
                 {

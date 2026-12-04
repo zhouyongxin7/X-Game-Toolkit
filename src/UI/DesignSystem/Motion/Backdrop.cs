@@ -17,7 +17,7 @@ namespace XGameToolkitApp
         // 随 exe 内嵌的默认壁纸（src/Assets/Backdrop.png，由构建编进程序集）；文件缺失时回退纯色背景
         private const string BundledResourceName = "XGameToolkit.Brand.Backdrop.png";
 
-        private const int CardAlphaDark = 208;
+        private const int CardAlphaDark = 182; // 液态玻璃：更透，壁纸从卡片后面透出来
 
         private const int CardAlphaLight = 100;
 
@@ -131,7 +131,7 @@ namespace XGameToolkitApp
             {
                 return baseFill;
             }
-            return Col.Alpha(baseFill, Theme.LightMode ? NavAlphaLight : 198);
+            return Col.Alpha(baseFill, Theme.LightMode ? NavAlphaLight : 180); // 液态玻璃：导航底更透
         }
 
         public static Color CardFill(Control control, Color baseFill)
