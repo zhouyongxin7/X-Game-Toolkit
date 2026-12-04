@@ -278,6 +278,15 @@ try {
         foreach ($plan in @(Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'src\Assets\PowerPlans') -Filter '*.pow' | Sort-Object Name)) {
             $linkLines.Add('/ASSEMBLYRESOURCE:"' + $plan.FullName + '",XGameToolkit.PowerPlans.' + $plan.Name)
         }
+        # 应用内红 X 图标与默认壁纸以内嵌资源编进 exe；文件缺失时跳过，代码侧回退到矢量/纯色背景
+        $brandIcon = Join-Path $sourceRoot 'docs\icon.png'
+        if (Test-Path -LiteralPath $brandIcon) {
+            $linkLines.Add('/ASSEMBLYRESOURCE:"' + $brandIcon + '",XGameToolkit.Brand.XIcon.png')
+        }
+        $brandBackdrop = Join-Path $sourceRoot 'src\Assets\Backdrop.png'
+        if (Test-Path -LiteralPath $brandBackdrop) {
+            $linkLines.Add('/ASSEMBLYRESOURCE:"' + $brandBackdrop + '",XGameToolkit.Brand.Backdrop.png')
+        }
     }
     $linkResponse = Join-Path $work 'link.rsp'
     [IO.File]::WriteAllLines($linkResponse, [string[]]$linkLines, $utf8)

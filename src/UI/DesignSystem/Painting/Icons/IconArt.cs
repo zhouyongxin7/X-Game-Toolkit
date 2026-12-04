@@ -13,6 +13,16 @@ namespace XGameToolkitApp
 
         private static readonly Color Rim = Color.FromArgb(40, 255, 255, 255);
 
+        // 用户红 X 图标（docs/icon.png，256x256）以内嵌资源编进 exe，应用内图标直接用它画，
+        // 不再用代码画的闪电矢量；资源缺失时回退到红色 X 矢量。
+        private const string BrandResourceName = "XGameToolkit.Brand.XIcon.png";
+
+        private static Bitmap brandImage;
+
+        private static bool brandTried;
+
+        private static readonly object brandLock = new object();
+
         [DllImport("user32.dll")]
         private static extern bool DestroyIcon(IntPtr h);
 
@@ -83,9 +93,22 @@ namespace XGameToolkitApp
                         graphics.DrawPath(pen, path);
                     }
                 }
+                Bitmap brand = TryGetBrandImage();
+                if (brand != null)
+                {
+                    graphics.DrawImage(brand, 7f, 7f, 86f, 86f);
+                    if (!enabled)
+                    {
+                        using (SolidBrush veil = new SolidBrush(Color.FromArgb(110, 105, 110, 121)))
+                        {
+                            graphics.FillRectangle(veil, 7f, 7f, 86f, 86f);
+                        }
+                    }
+                    return bitmap;
+                }
                 using (SolidBrush brush2 = new SolidBrush(color2))
                 {
-                    graphics.FillPolygon(brush2, BoltPts());
+                    FillRedX(graphics, brush2);
                     return bitmap;
                 }
             }
@@ -103,22 +126,61 @@ namespace XGameToolkitApp
             return graphicsPath;
         }
 
-        private static PointF[] BoltPts()
+        private static Bitmap TryGetBrandImage()
         {
-            PointF[] pointFItems = new PointF[6]
+            if (brandTried)
             {
-                new PointF(58f, 26f),
-                new PointF(38f, 54f),
-                new PointF(50f, 54f),
-                new PointF(43f, 76f),
-                new PointF(65f, 44f),
-                new PointF(53f, 44f)
-            };
-            for (int i = 0; i < pointFItems.Length; i++)
-            {
-                pointFItems[i] = new PointF(50f + (pointFItems[i].X - 50f) * 1.36f, 50f + (pointFItems[i].Y - 50f) * 1.36f);
+                return brandImage;
             }
-            return pointFItems;
+            lock (brandLock)
+            {
+                if (brandTried)
+                {
+                    return brandImage;
+                }
+                brandTried = true;
+                try
+                {
+                    using (Stream stream = typeof(IconArt).Assembly.GetManifestResourceStream(BrandResourceName))
+                    {
+                        if (stream != null)
+                        {
+                            using (Image image = Image.FromStream(stream, false, true))
+                            {
+                                brandImage = new Bitmap(image);
+                            }
+                        }
+                    }
+                }
+                catch
+                {
+                    brandImage = null;
+                }
+                return brandImage;
+            }
+        }
+
+        // 回退：红色粗 X（两条交叉斜杠），内嵌图标资源缺失时用
+        private static void FillRedX(Graphics graphics, Brush brush)
+        {
+            using (GraphicsPath path = new GraphicsPath())
+            {
+                path.AddPolygon(new PointF[4]
+                {
+                    new PointF(34f, 22f),
+                    new PointF(46f, 22f),
+                    new PointF(66f, 78f),
+                    new PointF(54f, 78f)
+                });
+                path.AddPolygon(new PointF[4]
+                {
+                    new PointF(66f, 22f),
+                    new PointF(54f, 22f),
+                    new PointF(34f, 78f),
+                    new PointF(46f, 78f)
+                });
+                graphics.FillPath(brush, path);
+            }
         }
     }
 }

@@ -24,6 +24,9 @@ if not exist "%CSC%" (
 set REFS=-unsafe+ -reference:System.dll -reference:System.Drawing.dll -reference:System.Windows.Forms.dll -reference:System.Core.dll -reference:System.Management.dll -reference:System.Xml.dll -reference:System.Security.dll
 set POWER_RESOURCE_RSP=build\PowerPlans.resources.rsp
 > "%POWER_RESOURCE_RSP%" (for %%P in (src\Assets\PowerPlans\*.pow) do @echo -resource:"%%P",XGameToolkit.PowerPlans.%%~nxP)
+set BRAND_RESOURCE_RSP=build\Brand.resources.rsp
+> "%BRAND_RESOURCE_RSP%" echo -resource:"docs\icon.png",XGameToolkit.Brand.XIcon.png
+if exist src\Assets\Backdrop.png >> "%BRAND_RESOURCE_RSP%" echo -resource:"src\Assets\Backdrop.png",XGameToolkit.Brand.Backdrop.png
 set OUT=build\XGameToolkit.exe
 if not "%~3"=="" set OUT=%~3
 if /i "%~4"=="--selftest" goto selftest
@@ -61,7 +64,7 @@ if errorlevel 1 goto err
 goto identity
 :ilonly
 rem 同一份源码编出的纯 IL 版本 原生代码从 DLL 镜像加载 只给要用反射加载程序的测试和发布检查用
-"%CSC%" -nologo -target:winexe -optimize+ -codepage:65001 -define:XGAMETOOLKIT_STABILITY_COMPARISON -win32icon:src\Assets\XGame.ico -win32manifest:"%MANIFEST%" -out:"%OUT%" %REFS% -resource:"tools\Uninstall-Rtss.ps1",XGameToolkit.LegacyCleanup.RtssUninstall.ps1 @"%POWER_RESOURCE_RSP%" -recurse:src\*.cs
+"%CSC%" -nologo -target:winexe -optimize+ -codepage:65001 -define:XGAMETOOLKIT_STABILITY_COMPARISON -win32icon:src\Assets\XGame.ico -win32manifest:"%MANIFEST%" -out:"%OUT%" %REFS% -resource:"tools\Uninstall-Rtss.ps1",XGameToolkit.LegacyCleanup.RtssUninstall.ps1 @"%POWER_RESOURCE_RSP%" @"%BRAND_RESOURCE_RSP%" -recurse:src\*.cs
 if errorlevel 1 goto err
 :identity
 echo [2/2] checking implementation and version identity...
@@ -88,7 +91,7 @@ goto :eof
 :selftest
 if "%~3"=="" set OUT=build\XGameToolkit.selftest.exe
 echo [selftest] compiling isolated regression runner...
-"%CSC%" -nologo -target:exe -platform:x64 -optimize+ -codepage:65001 -main:XGameToolkitApp.OfficialBuildContractChecks -out:"%OUT%" %REFS% -resource:"tools\Uninstall-Rtss.ps1",XGameToolkit.LegacyCleanup.RtssUninstall.ps1 @"%POWER_RESOURCE_RSP%" -recurse:src\*.cs tests\Official3106\BuildContractChecks.cs
+"%CSC%" -nologo -target:exe -platform:x64 -optimize+ -codepage:65001 -main:XGameToolkitApp.OfficialBuildContractChecks -out:"%OUT%" %REFS% -resource:"tools\Uninstall-Rtss.ps1",XGameToolkit.LegacyCleanup.RtssUninstall.ps1 @"%POWER_RESOURCE_RSP%" @"%BRAND_RESOURCE_RSP%" -recurse:src\*.cs tests\Official3106\BuildContractChecks.cs
 set BUILD_EXIT=%ERRORLEVEL%
 call :restorecp
 exit /b %BUILD_EXIT%
