@@ -14,6 +14,9 @@ namespace XGameToolkitApp
 
         private const string StoreName = "backdrop.img";
 
+        // 随 exe 内嵌的默认壁纸（src/Assets/Backdrop.png，由构建编进程序集）；文件缺失时回退纯色背景
+        private const string BundledResourceName = "XGameToolkit.Brand.Backdrop.png";
+
         private const int CardAlphaDark = 208;
 
         private const int CardAlphaLight = 100;
@@ -52,6 +55,35 @@ namespace XGameToolkitApp
             {
                 return Path.Combine(Paths.Data, StoreName);
             }
+        }
+
+        // 把壁纸图上的相对点（fx/fy：0..1）换算成指定控件内的坐标；没有壁纸时返回 false。
+        // 与 DrawCover 同一套 cover 缩放：图按 max(宽比, 高比) 放大后居中裁切。
+        internal static bool TryImagePoint(Control c, float fx, float fy, out PointF point)
+        {
+            point = PointF.Empty;
+            if (source == null || c == null)
+            {
+                return false;
+            }
+            Form form = c.FindForm();
+            Size size = ((form != null) ? form.ClientSize : c.ClientSize);
+            if (size.Width <= 0 || size.Height <= 0 || source.Width <= 0 || source.Height <= 0)
+            {
+                return false;
+            }
+            float scale = Math.Max((float)size.Width / (float)source.Width, (float)size.Height / (float)source.Height);
+            float w = source.Width * scale;
+            float h = source.Height * scale;
+            float x = (size.Width - w) / 2f + fx * w;
+            float y = (size.Height - h) / 2f + fy * h;
+            for (Control parent = c; parent != null && !(parent is Form); parent = parent.Parent)
+            {
+                x -= parent.Left;
+                y -= parent.Top;
+            }
+            point = new PointF(x, y);
+            return true;
         }
 
         public static int Dim
@@ -170,7 +202,8 @@ namespace XGameToolkitApp
                 Logger.LogFailure(Lang.T("log.backdrop.2"), error);
                 return;
             }
-            Drop();
+            // 清掉自定义背景后回到内嵌默认壁纸（没有内嵌壁纸时回到纯色背景）
+            LoadFromStore();
         }
 
         public static void Paint(Graphics g, Control c, Rectangle client)
@@ -278,11 +311,44 @@ namespace XGameToolkitApp
             {
                 Logger.LogFailure(Lang.T("log.backdrop.3"), error);
             }
+            if (source == null)
+            {
+                TryLoadBundled();
+            }
+        }
+
+        private static bool TryLoadBundled()
+        {
+            try
+            {
+                using (Stream stream = typeof(Backdrop).Assembly.GetManifestResourceStream(BundledResourceName))
+                {
+                    if (stream == null)
+                    {
+                        return false;
+                    }
+                    using (MemoryStream copy = new MemoryStream())
+                    {
+                        stream.CopyTo(copy);
+                        source = Decode(copy.ToArray());
+                        return source != null;
+                    }
+                }
+            }
+            catch (Exception error)
+            {
+                Logger.LogFailure(Lang.T("log.backdrop.3"), error);
+                return false;
+            }
         }
 
         private static Bitmap Read(string path)
         {
-            byte[] buffer = File.ReadAllBytes(path);
+            return Decode(File.ReadAllBytes(path));
+        }
+
+        private static Bitmap Decode(byte[] buffer)
+        {
             using (MemoryStream stream = new MemoryStream(buffer))
             {
                 using (Image image = Image.FromStream(stream, false, true))
@@ -358,6 +424,15 @@ namespace XGameToolkitApp
                         {
                             graphics4.FillRectangle(brush, 0, 0, size.Width, size.Height);
                         }
+                    }
+                }
+                // 底部留空：向底部菜单栏/文字区域渐隐到纯色底，壁纸图案不压住底部
+                int fadeH = Math.Max(Theme.S(80), size.Height * 15 / 100);
+                using (LinearGradientBrush fade = new LinearGradientBrush(new Rectangle(0, size.Height - fadeH, size.Width, fadeH), Color.FromArgb(0, Theme.Bg), Theme.Bg, LinearGradientMode.Vertical))
+                {
+                    using (Graphics graphics5 = Graphics.FromImage(bitmap))
+                    {
+                        graphics5.FillRectangle(fade, 0, size.Height - fadeH, size.Width, fadeH);
                     }
                 }
                 fitted = bitmap;
