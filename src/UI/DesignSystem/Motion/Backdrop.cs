@@ -35,6 +35,8 @@ namespace XGameToolkitApp
 
         private static Size fittedFor;
 
+        private static int fittedReserve = -1;
+
         private static int fittedDim = -1;
 
         private static bool fittedLight;
@@ -68,6 +70,8 @@ namespace XGameToolkitApp
             }
             Form form = c.FindForm();
             Size size = ((form != null) ? form.ClientSize : c.ClientSize);
+            // 与 Fit 同一套铺图区域：只铺到窗体底部菜单栏上方。
+            size = new Size(size.Width, Math.Max(1, size.Height - DockReserve(form)));
             if (size.Width <= 0 || size.Height <= 0 || source.Width <= 0 || source.Height <= 0)
             {
                 return false;
@@ -373,6 +377,50 @@ namespace XGameToolkitApp
             }
         }
 
+        // 底部菜单栏（MainNavigation）在窗体底部占用的高度：壁纸只铺到菜单栏上方。
+        // 菜单栏位置只随窗体尺寸变化（LayoutWorkspaceViewport 按窗体尺寸定位），
+        // 所以按窗体尺寸找一次即可；找不到菜单栏（预览/测试）时返回 0，走原来的整窗铺图。
+        private static int DockReserve(Form form)
+        {
+            if (form == null)
+            {
+                return 0;
+            }
+            Control dock = FindDock(form);
+            if (dock == null || !dock.Visible)
+            {
+                return 0;
+            }
+            int top = dock.Top;
+            for (Control parent = dock.Parent; parent != null && !(parent is Form); parent = parent.Parent)
+            {
+                top += parent.Top;
+            }
+            int reserve = form.ClientSize.Height - top;
+            return (reserve > 0 && reserve < form.ClientSize.Height) ? reserve : 0;
+        }
+
+        private static Control FindDock(Control parent)
+        {
+            if (parent == null)
+            {
+                return null;
+            }
+            foreach (Control child in parent.Controls)
+            {
+                if (child.Name == "MainNavigation")
+                {
+                    return child;
+                }
+                Control found = FindDock(child);
+                if (found != null)
+                {
+                    return found;
+                }
+            }
+            return null;
+        }
+
         private static Bitmap Fit(Control c)
         {
             Form form = c.FindForm();
@@ -381,7 +429,11 @@ namespace XGameToolkitApp
             {
                 return null;
             }
-            if (fitted != null && fittedFor == size && fittedDim == dim && fittedLight == Theme.LightMode)
+            // 壁纸只铺到窗体底部菜单栏（MainNavigation）上方：菜单栏占用的高度不铺图，
+            // 壁纸底部的标语落在菜单栏之上，不被遮住。
+            int reserve = DockReserve(form);
+            Size content = new Size(size.Width, Math.Max(1, size.Height - reserve));
+            if (fitted != null && fittedFor == size && fittedReserve == reserve && fittedDim == dim && fittedLight == Theme.LightMode)
             {
                 return fitted;
             }
@@ -389,17 +441,17 @@ namespace XGameToolkitApp
             Bitmap bitmap = null;
             try
             {
-                bitmap = new Bitmap(size.Width, size.Height);
+                bitmap = new Bitmap(content.Width, content.Height);
                 using (Graphics graphics = Graphics.FromImage(bitmap))
                 {
                     graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
                     graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-                    DrawCover(graphics, new Rectangle(0, 0, size.Width, size.Height), Theme.LightMode);
+                    DrawCover(graphics, new Rectangle(0, 0, content.Width, content.Height), Theme.LightMode);
                 }
                 if (Theme.LightMode)
                 {
-                    int width = Math.Max(1, size.Width / 2);
-                    int height = Math.Max(1, size.Height / 2);
+                    int width = Math.Max(1, content.Width / 2);
+                    int height = Math.Max(1, content.Height / 2);
                     using (Bitmap image = new Bitmap(width, height))
                     {
                         using (Graphics graphics2 = Graphics.FromImage(image))
@@ -412,7 +464,7 @@ namespace XGameToolkitApp
                         {
                             graphics3.InterpolationMode = InterpolationMode.HighQualityBicubic;
                             graphics3.PixelOffsetMode = PixelOffsetMode.HighQuality;
-                            graphics3.DrawImage(image, new Rectangle(0, 0, size.Width, size.Height), new Rectangle(0, 0, width, height), GraphicsUnit.Pixel);
+                            graphics3.DrawImage(image, new Rectangle(0, 0, content.Width, content.Height), new Rectangle(0, 0, width, height), GraphicsUnit.Pixel);
                         }
                     }
                 }
@@ -422,22 +474,26 @@ namespace XGameToolkitApp
                     {
                         using (SolidBrush brush = new SolidBrush(Col.Alpha(Theme.Bg, DimDark[dim])))
                         {
-                            graphics4.FillRectangle(brush, 0, 0, size.Width, size.Height);
+                            graphics4.FillRectangle(brush, 0, 0, content.Width, content.Height);
                         }
                     }
                 }
-                // 底部留空：向底部菜单栏/文字区域渐隐到纯色底，壁纸图案不压住底部
-                int fadeH = Math.Max(Theme.S(80), size.Height * 15 / 100);
-                using (LinearGradientBrush fade = new LinearGradientBrush(new Rectangle(0, size.Height - fadeH, size.Width, fadeH), Color.FromArgb(0, Theme.Bg), Theme.Bg, LinearGradientMode.Vertical))
+                // 没有底部菜单栏时才向底部渐隐到纯色底；有菜单栏时壁纸本身就只铺到菜单栏上方，标语上方不再渐隐。
+                if (reserve == 0)
                 {
-                    using (Graphics graphics5 = Graphics.FromImage(bitmap))
+                    int fadeH = Math.Max(Theme.S(80), content.Height * 15 / 100);
+                    using (LinearGradientBrush fade = new LinearGradientBrush(new Rectangle(0, content.Height - fadeH, content.Width, fadeH), Color.FromArgb(0, Theme.Bg), Theme.Bg, LinearGradientMode.Vertical))
                     {
-                        graphics5.FillRectangle(fade, 0, size.Height - fadeH, size.Width, fadeH);
+                        using (Graphics graphics5 = Graphics.FromImage(bitmap))
+                        {
+                            graphics5.FillRectangle(fade, 0, content.Height - fadeH, content.Width, fadeH);
+                        }
                     }
                 }
                 fitted = bitmap;
                 bitmap = null;
                 fittedFor = size;
+                fittedReserve = reserve;
                 fittedDim = dim;
                 fittedLight = Theme.LightMode;
             }
@@ -511,6 +567,7 @@ namespace XGameToolkitApp
                 fitted = null;
             }
             fittedFor = Size.Empty;
+            fittedReserve = -1;
             fittedDim = -1;
         }
 
