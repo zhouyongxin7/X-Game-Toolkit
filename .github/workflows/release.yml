@@ -24,7 +24,7 @@ jobs:
         run: |
           Compress-Archive -Path build/XGameToolkit.exe,build/XGameToolkit.exe.config,build/LICENSE,build/NOTICE,build/Uninstall-Rtss.ps1 -DestinationPath build/XGameToolkit-windows.zip
           $notes = @"
-          X Game Toolkit v1.2.0 正式版。
+          X Game Toolkit V26.12.5 正式版。
           从 main 分支构建。下载下面的 XGameToolkit-windows.zip，解压后以管理员身份运行 XGameToolkit.exe。需要 Windows 10/11 + .NET Framework 4.x。
 
           本次更新：性能页「游戏优化」区新增 8 项持久开关，默认全部关闭（与 1.1.0 的 5 项合计 13 项）：
@@ -36,11 +36,11 @@ jobs:
           6. 禁用 DiagTrack 服务（停服务 + 禁用启动，关闭恢复原启动类型）
           7. MSI 中断优先级（只改 GPU 与网卡，DevicePriority=3，需重启电脑才生效）
           8. TCP 自动调谐（normal，Windows 默认值，收益有限，主要修复自动调谐被关掉的系统）
-          首次开启前备份原值，关闭恢复原值；另有「恢复默认」一键还原全部 13 项。精简系统、显卡伪装、查挂工具、动 Vanguard 服务、捆绑第三方工具、注册表清理与本地账号登录均未加入；显卡改名软件里已有（环境页）。
+          首次开启前备份原值，关闭恢复原值；另有「恢复默认」一键还原全部 13 项。
 
           Release build from main. Download XGameToolkit-windows.zip, extract, and run XGameToolkit.exe as administrator. Requires Windows 10/11 + .NET Framework 4.x.
 
-          What is new in v1.2.0: the Performance page Gaming tweaks section gains eight more persistent switches, all off by default (13 in total with the five from v1.1.0):
+          What is new in V26.12.5: the Performance page Gaming tweaks section gains eight more persistent switches, all off by default (13 in total with the five from v1.1.0):
           1. Per-game QoS marking (DSCP 46 for Valorant, Fortnite, Delta Force, Naraka: Bladepoint, League of Legends, PUBG, CS2 and Apex; ISPs usually ignore the mark outside the LAN)
           2. NIC power saving off (about 20 power-saving, sleep and wake features; needs a PC restart)
           3. Alibaba public DNS (223.5.5.5 / 223.6.6.6; changes only DNS, not IP, gateway or other network settings; a One-click DNS repair button flushes the DNS cache, resets Winsock and TCP/IP, and releases and renews the IP address)
@@ -49,7 +49,6 @@ jobs:
           6. DiagTrack service disable (stops the service and disables its start type; restores the original start type when switched off)
           7. MSI interrupt priority (GPU and NIC only, DevicePriority=3; needs a PC restart)
           8. TCP auto-tuning (normal, the Windows default; limited benefit, mainly repairs systems where auto-tuning was turned off)
-          Originals are backed up before first use and restored when switched off; a Restore defaults button reverts all thirteen. Slimmed-system playbooks, GPU spoofing, cheat scanners, Vanguard service changes, bundled third-party tools, registry cleanup and local account login are not included; GPU renaming is already in the app under Environment.
+          Originals are backed up before first use and restored when switched off; a Restore defaults button reverts all thirteen.
           "@
-          gh release create v1.2.0 --title "X Game Toolkit v1.2.0（正式版）" --notes $notes build/XGameToolkit-windows.zip
-
+          gh release create V26.12.5 --title "X Game Toolkit V26.12.5（正式版）" --notes $notes build/XGameToolkit-windows.zip
