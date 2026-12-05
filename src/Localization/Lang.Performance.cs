@@ -202,6 +202,13 @@ namespace XGameToolkitApp
             messages.Add("log.gtweaks.2", new string[2] { "游戏优化已关闭并还原：{0}", "Gaming tweak disabled and restored: {0}" });
             messages.Add("log.gtweaks.3", new string[2] { "游戏优化写入或回读失败，本轮未开启：{0}", "Gaming tweak write or read-back failed; not enabled this round: {0}" });
             messages.Add("log.gtweaks.4", new string[2] { "游戏优化还原失败，请核对注册表：{0}", "Gaming tweak restore failed; check the registry: {0}" });
+            messages.Add("log.gtweaks2.1", new string[2] { "游戏优化（新增）已开启：{0}", "Gaming tweak (new) enabled: {0}" });
+            messages.Add("log.gtweaks2.2", new string[2] { "游戏优化（新增）已关闭并还原：{0}", "Gaming tweak (new) disabled and restored: {0}" });
+            messages.Add("log.gtweaks2.3", new string[2] { "游戏优化（新增）写入或回读失败，本轮未开启：{0}", "Gaming tweak (new) write or read-back failed; not enabled this round: {0}" });
+            messages.Add("log.gtweaks2.4", new string[2] { "游戏优化（新增）还原失败，请核对注册表：{0}", "Gaming tweak (new) restore failed; check the registry: {0}" });
+            messages.Add("log.gtweaks2.5", new string[2] { "DNS 一键修复完成。", "DNS repair completed." });
+            messages.Add("log.gtweaks2.6", new string[2] { "DNS 一键修复未完成。", "DNS repair did not complete." });
+            messages.Add("log.gtweaks2.7", new string[2] { "DiagTrack 服务停止失败。", "Failed to stop the DiagTrack service." });
             messages.Add("log.adlxapi.1", new string[2] { "ADLX 初始化失败 (ADLX_RESULT ", "ADLX initialization failed (ADLX_RESULT " });
             messages.Add("log.adlxapi.2", new string[2] { ")，AMD 调优不可用", "), AMD tuning unavailable" });
             messages.Add("log.adlxtweaks.11", new string[2] { "AMD 流体运动帧：本机驱动或 GPU 不支持", "AMD Fluid Motion Frames: not supported by this machine's driver or GPU" });

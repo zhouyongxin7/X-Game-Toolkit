@@ -909,6 +909,42 @@ namespace XGameToolkitApp
 
         private SettingCard cardGtMouseAccel;
 
+        private Toggle swGt2Qos;
+
+        private SettingCard cardGt2Qos;
+
+        private Toggle swGt2NicPowerSave;
+
+        private SettingCard cardGt2NicPowerSave;
+
+        private Toggle swGt2Dns;
+
+        private SettingCard cardGt2Dns;
+
+        private PillButton btnGt2DnsRepair;
+
+        private bool dnsRepairRunning;
+
+        private Toggle swGt2ForegroundLock;
+
+        private SettingCard cardGt2ForegroundLock;
+
+        private Toggle swGt2VisualFx;
+
+        private SettingCard cardGt2VisualFx;
+
+        private Toggle swGt2DiagTrack;
+
+        private SettingCard cardGt2DiagTrack;
+
+        private Toggle swGt2MsiPriority;
+
+        private SettingCard cardGt2MsiPriority;
+
+        private Toggle swGt2TcpAutotune;
+
+        private SettingCard cardGt2TcpAutotune;
+
         private GameCardDetailsButton systemEnhancementAdjust;
 
         private SystemEnhancementDialog systemEnhancementDialog;

@@ -384,10 +384,76 @@ namespace XGameToolkitApp
         {
             ApplyGamingTweak(GamingTweaks.Key.MouseAccel, swGtMouseAccel);
         }
+        private void OnGt2QosToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak2(GamingTweaks2.Key.Qos, swGt2Qos);
+        }
+        private void OnGt2NicPowerSaveToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak2(GamingTweaks2.Key.NicPowerSave, swGt2NicPowerSave);
+        }
+        private void OnGt2DnsToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak2(GamingTweaks2.Key.Dns, swGt2Dns);
+        }
+        private void OnGt2DnsRepairClick(object sender, EventArgs e)
+        {
+            if (dnsRepairRunning)
+            {
+                return;
+            }
+            dnsRepairRunning = true;
+            if (btnGt2DnsRepair != null)
+            {
+                btnGt2DnsRepair.Enabled = false;
+            }
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                bool ok = GamingTweaks2.RunDnsRepair();
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    dnsRepairRunning = false;
+                    if (btnGt2DnsRepair != null)
+                    {
+                        btnGt2DnsRepair.Enabled = true;
+                    }
+                    if (ok)
+                    {
+                        XGameToolkitDialog.Success(this, Lang.T("set.gtweaks2.dnsrepair"), Lang.T("set.gtweaks2.dnsrepair.done"));
+                    }
+                    else
+                    {
+                        XGameToolkitDialog.Warn(this, Lang.T("set.gtweaks2.dnsrepair"), Lang.T("set.gtweaks2.dnsrepair.failed"));
+                    }
+                });
+            });
+        }
+        private void OnGt2ForegroundLockToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak2(GamingTweaks2.Key.ForegroundLock, swGt2ForegroundLock);
+        }
+        private void OnGt2VisualFxToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak2(GamingTweaks2.Key.VisualFx, swGt2VisualFx);
+        }
+        private void OnGt2DiagTrackToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak2(GamingTweaks2.Key.DiagTrack, swGt2DiagTrack);
+        }
+        private void OnGt2MsiPriorityToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak2(GamingTweaks2.Key.MsiPriority, swGt2MsiPriority);
+        }
+        private void OnGt2TcpAutotuneToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak2(GamingTweaks2.Key.TcpAutotune, swGt2TcpAutotune);
+        }
         private void OnGtRestoreDefaults(object sender, EventArgs e)
         {
             bool restoreAllSucceeded = GamingTweaks.RestoreAll();
+            restoreAllSucceeded = GamingTweaks2.RestoreAll() && restoreAllSucceeded;
             SyncGamingTweaks();
+            SyncGamingTweaks2();
             if (!restoreAllSucceeded)
             {
                 XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
@@ -401,6 +467,19 @@ namespace XGameToolkitApp
             }
             bool setEnabledSucceeded = GamingTweaks.SetEnabled(key, toggle.Checked);
             SyncGamingTweaks();
+            if (!setEnabledSucceeded)
+            {
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
+            }
+        }
+        private void ApplyGamingTweak2(GamingTweaks2.Key key, Toggle toggle)
+        {
+            if (toggle == null)
+            {
+                return;
+            }
+            bool setEnabledSucceeded = GamingTweaks2.SetEnabled(key, toggle.Checked);
+            SyncGamingTweaks2();
             if (!setEnabledSucceeded)
             {
                 XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));

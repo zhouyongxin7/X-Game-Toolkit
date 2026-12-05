@@ -6,7 +6,7 @@ namespace XGameToolkitApp
     {
         private const string SeenKey = "LastSeenNotesVersion";
 
-        public static readonly ReleaseNote[] All = new ReleaseNote[3]
+        public static readonly ReleaseNote[] All = new ReleaseNote[4]
         {
             new ReleaseNote("1.0.0.0", "2026-12-01",
                 new string[][]
@@ -99,6 +99,37 @@ namespace XGameToolkitApp
                         "Game DVR and per-game fullscreen optimization disabling were already implemented and are unchanged: the former turns off background recording during matches, the latter is toggled per game in Library deep tuning." },
                     new[] { "中英文 README 已同步更新到 1.1。",
                         "The Chinese and English READMEs are updated to 1.1." },
+                }),
+
+            new ReleaseNote("1.2.0.0", "2026-12-05",
+                new string[][]
+                {
+                    new[] { "「维护」页并入「常规」页。",
+                        "The Maintenance tab is merged into General." },
+                    new[] { "版本号升至 1.2.0。",
+                        "Version bumped to 1.2.0." },
+                    new[] { "性能页「游戏优化」区新增 8 项持久开关：按游戏 QoS 标记、网卡节能全关、阿里公共 DNS、前台锁定超时归零、关视觉特效、禁用 DiagTrack 服务、MSI 中断优先级与 TCP 自动调谐，默认全部关闭，首次开启前备份原值，关闭恢复原值。",
+                        "The Performance page Gaming tweaks section gains eight more persistent switches: per-game QoS marking, NIC power saving off, Alibaba public DNS, foreground lock timeout, visual effects off, DiagTrack service disable, MSI interrupt priority and TCP auto-tuning. All are off by default; originals are backed up before first use and restored when switched off." },
+                    new[] { "按游戏 QoS 标记为无畏契约、堡垒之夜、三角洲行动、永劫无间、英雄联盟、PUBG、CS2、Apex 的流量打 DSCP 46 标记；标记出局域网后一般会被运营商忽略。",
+                        "Per-game QoS marking tags traffic from Valorant, Fortnite, Delta Force, Naraka: Bladepoint, League of Legends, PUBG, CS2 and Apex with DSCP 46; ISPs usually ignore the mark outside the LAN." },
+                    new[] { "网卡节能全关关闭约 20 项节能、休眠与唤醒特性，需重启电脑（或禁用再启用网卡）才生效。",
+                        "Turning off NIC power saving disables about 20 power-saving, sleep and wake features and takes effect after a PC restart (or after disabling and re-enabling the adapter)." },
+                    new[] { "阿里公共 DNS 将已连接网卡的 DNS 改为 223.5.5.5 / 223.6.6.6，只改 DNS，不动 IP、网关等其他网络设置；「DNS 一键修复」另可清理 DNS 缓存、重置 Winsock 与 TCP/IP、释放并重新获取 IP。",
+                        "Alibaba public DNS sets connected adapters to 223.5.5.5 / 223.6.6.6 and changes only DNS, not IP, gateway or other network settings; One-click DNS repair also flushes the DNS cache, resets Winsock and TCP/IP, and releases and renews the IP address." },
+                    new[] { "前台锁定超时归零将 ForegroundLockTimeout 设为 0；关视觉特效将 VisualFXSetting 设为 2（最佳性能），需注销并重新登录才生效。",
+                        "Foreground lock timeout sets ForegroundLockTimeout to 0; disabling visual effects sets VisualFXSetting to 2 (best performance) and takes effect after logging out and back in." },
+                    new[] { "禁用 DiagTrack 服务停止诊断跟踪服务并将其启动类型设为禁用；关闭恢复原来的启动类型，服务在下次开机时按原设置启动。",
+                        "Disabling the DiagTrack service stops the diagnostics tracking service and sets its start type to disabled; turning it off restores the original start type, and the service starts at next boot as before." },
+                    new[] { "MSI 中断优先级只改显卡与网卡，把中断优先级设为高（DevicePriority=3），需重启电脑才生效；其他设备不动。",
+                        "MSI interrupt priority only touches the GPU and network adapter, setting their interrupt priority to High (DevicePriority=3); it takes effect after a PC restart and leaves other devices alone." },
+                    new[] { "TCP 自动调谐设为 normal（Windows 默认值），收益有限：主要修复自动调谐被关掉的系统。",
+                        "TCP auto-tuning is set to normal (the Windows default); the benefit is limited, as it mainly repairs systems where auto-tuning was turned off." },
+                    new[] { "这次新增的 8 项同样是持久开关而非对局期策略；开关的每次改动都会记录日志。",
+                        "These eight new items are also persistent switches rather than per-match policies; every switch change is logged." },
+                    new[] { "精简系统、显卡伪装、查挂工具、动 Vanguard 服务、捆绑第三方工具、注册表清理与本地账号登录均未加入；显卡改名软件里已有（环境页）。",
+                        "Slimmed-system playbooks, GPU spoofing, cheat scanners, Vanguard service changes, bundled third-party tools, registry cleanup and local account login are not included; GPU renaming is already in the app under Environment." },
+                    new[] { "中英文 README 已同步更新到 1.2。",
+                        "The Chinese and English READMEs are updated to 1.2." },
                 }),
 
         };

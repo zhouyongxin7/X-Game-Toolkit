@@ -178,6 +178,22 @@ namespace XGameToolkitApp
             BuildGamingTweakCard(parent, ref y, GamingTweaks.Key.PrioritySeparation, "environmentGtPrioritySeparation", "set.gtweaks.priority", "set.gtweaks.priority.n", OnGtPrioritySeparationToggle, out swGtPrioritySeparation, out cardGtPrioritySeparation);
             BuildGamingTweakCard(parent, ref y, GamingTweaks.Key.NetThrottle, "environmentGtNetThrottle", "set.gtweaks.netthrottle", "set.gtweaks.netthrottle.n", OnGtNetThrottleToggle, out swGtNetThrottle, out cardGtNetThrottle);
             BuildGamingTweakCard(parent, ref y, GamingTweaks.Key.MouseAccel, "environmentGtMouseAccel", "set.gtweaks.mouse", "set.gtweaks.mouse.n", OnGtMouseAccelToggle, out swGtMouseAccel, out cardGtMouseAccel);
+            BuildGamingTweak2Card(parent, ref y, GamingTweaks2.Key.Qos, "environmentGt2Qos", "set.gtweaks2.qos", "set.gtweaks2.qos.n", OnGt2QosToggle, out swGt2Qos, out cardGt2Qos);
+            BuildGamingTweak2Card(parent, ref y, GamingTweaks2.Key.NicPowerSave, "environmentGt2NicPowerSave", "set.gtweaks2.nicpowersave", "set.gtweaks2.nicpowersave.n", OnGt2NicPowerSaveToggle, out swGt2NicPowerSave, out cardGt2NicPowerSave);
+            BuildGamingTweak2Card(parent, ref y, GamingTweaks2.Key.Dns, "environmentGt2Dns", "set.gtweaks2.dns", "set.gtweaks2.dns.n", OnGt2DnsToggle, out swGt2Dns, out cardGt2Dns);
+            btnGt2DnsRepair = new PillButton(Lang.T("set.gtweaks2.dnsrepair.btn"));
+            btnGt2DnsRepair.Name = "environmentGt2DnsRepair";
+            btnGt2DnsRepair.Bg = Theme.Card;
+            btnGt2DnsRepair.Size = new Size(Theme.S(136), Theme.S(40));
+            btnGt2DnsRepair.Click += OnGt2DnsRepairClick;
+            int usedDnsRepair;
+            MakeAutoCard(parent, 6, y, ScrollContentW, FullTextCardHeight(Lang.T("set.gtweaks2.dnsrepair.n"), ScrollContentW, btnGt2DnsRepair, 88), Lang.T("set.gtweaks2.dnsrepair"), Lang.T("set.gtweaks2.dnsrepair.n"), btnGt2DnsRepair, out usedDnsRepair);
+            y += usedDnsRepair + 8;
+            BuildGamingTweak2Card(parent, ref y, GamingTweaks2.Key.ForegroundLock, "environmentGt2ForegroundLock", "set.gtweaks2.foregroundlock", "set.gtweaks2.foregroundlock.n", OnGt2ForegroundLockToggle, out swGt2ForegroundLock, out cardGt2ForegroundLock);
+            BuildGamingTweak2Card(parent, ref y, GamingTweaks2.Key.VisualFx, "environmentGt2VisualFx", "set.gtweaks2.visualfx", "set.gtweaks2.visualfx.n", OnGt2VisualFxToggle, out swGt2VisualFx, out cardGt2VisualFx);
+            BuildGamingTweak2Card(parent, ref y, GamingTweaks2.Key.DiagTrack, "environmentGt2DiagTrack", "set.gtweaks2.diagtrack", "set.gtweaks2.diagtrack.n", OnGt2DiagTrackToggle, out swGt2DiagTrack, out cardGt2DiagTrack);
+            BuildGamingTweak2Card(parent, ref y, GamingTweaks2.Key.MsiPriority, "environmentGt2MsiPriority", "set.gtweaks2.msi", "set.gtweaks2.msi.n", OnGt2MsiPriorityToggle, out swGt2MsiPriority, out cardGt2MsiPriority);
+            BuildGamingTweak2Card(parent, ref y, GamingTweaks2.Key.TcpAutotune, "environmentGt2TcpAutotune", "set.gtweaks2.tcpautotune", "set.gtweaks2.tcpautotune.n", OnGt2TcpAutotuneToggle, out swGt2TcpAutotune, out cardGt2TcpAutotune);
             PillButton restoreButton = new PillButton(Lang.T("set.gtweaks.restore.btn"));
             restoreButton.Name = "environmentGtRestore";
             restoreButton.Bg = Theme.Card;
@@ -191,6 +207,17 @@ namespace XGameToolkitApp
         private void BuildGamingTweakCard(Control parent, ref int y, GamingTweaks.Key key, string name, string titleKey, string descKey, EventHandler handler, out Toggle toggle, out SettingCard card)
         {
             toggle = MakeSwitch(GamingTweaks.IsEnabled(key), handler);
+            toggle.Name = name;
+            toggle.AccessibleName = Lang.T(titleKey);
+            string desc = Lang.T(descKey);
+            toggle.AccessibleDescription = desc;
+            int used;
+            card = MakeAutoCard(parent, 6, y, ScrollContentW, FullTextCardHeight(desc, ScrollContentW, toggle, 88), Lang.T(titleKey), desc, toggle, out used);
+            y += used + 8;
+        }
+        private void BuildGamingTweak2Card(Control parent, ref int y, GamingTweaks2.Key key, string name, string titleKey, string descKey, EventHandler handler, out Toggle toggle, out SettingCard card)
+        {
+            toggle = MakeSwitch(GamingTweaks2.IsEnabled(key), handler);
             toggle.Name = name;
             toggle.AccessibleName = Lang.T(titleKey);
             string desc = Lang.T(descKey);
@@ -220,6 +247,42 @@ namespace XGameToolkitApp
             if (swGtMouseAccel != null)
             {
                 swGtMouseAccel.SetSilently(GamingTweaks.IsEnabled(GamingTweaks.Key.MouseAccel));
+            }
+            SyncGamingTweaks2();
+        }
+        private void SyncGamingTweaks2()
+        {
+            if (swGt2Qos != null)
+            {
+                swGt2Qos.SetSilently(GamingTweaks2.IsEnabled(GamingTweaks2.Key.Qos));
+            }
+            if (swGt2NicPowerSave != null)
+            {
+                swGt2NicPowerSave.SetSilently(GamingTweaks2.IsEnabled(GamingTweaks2.Key.NicPowerSave));
+            }
+            if (swGt2Dns != null)
+            {
+                swGt2Dns.SetSilently(GamingTweaks2.IsEnabled(GamingTweaks2.Key.Dns));
+            }
+            if (swGt2ForegroundLock != null)
+            {
+                swGt2ForegroundLock.SetSilently(GamingTweaks2.IsEnabled(GamingTweaks2.Key.ForegroundLock));
+            }
+            if (swGt2VisualFx != null)
+            {
+                swGt2VisualFx.SetSilently(GamingTweaks2.IsEnabled(GamingTweaks2.Key.VisualFx));
+            }
+            if (swGt2DiagTrack != null)
+            {
+                swGt2DiagTrack.SetSilently(GamingTweaks2.IsEnabled(GamingTweaks2.Key.DiagTrack));
+            }
+            if (swGt2MsiPriority != null)
+            {
+                swGt2MsiPriority.SetSilently(GamingTweaks2.IsEnabled(GamingTweaks2.Key.MsiPriority));
+            }
+            if (swGt2TcpAutotune != null)
+            {
+                swGt2TcpAutotune.SetSilently(GamingTweaks2.IsEnabled(GamingTweaks2.Key.TcpAutotune));
             }
         }
         private void BuildPerformanceTuningEnvironment(Control parent, ref int y)
