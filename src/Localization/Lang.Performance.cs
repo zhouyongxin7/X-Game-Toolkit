@@ -198,6 +198,10 @@ namespace XGameToolkitApp
             messages.Add("log.gamedvr.2", new string[2] { "Game DVR 已关闭 后台捕获项写入失败 下轮重试", "Game DVR disabled; background capture entry write failed, will retry next round" });
             messages.Add("log.gamedvr.3", new string[2] { "Game DVR 写入或回读失败 本轮未关闭", "Game DVR write or read-back failed; not disabled this round" });
             messages.Add("log.gamedvr.4", new string[2] { "Game DVR 设置已还原", "Game DVR settings restored" });
+            messages.Add("log.gtweaks.1", new string[2] { "游戏优化已开启：{0}", "Gaming tweak enabled: {0}" });
+            messages.Add("log.gtweaks.2", new string[2] { "游戏优化已关闭并还原：{0}", "Gaming tweak disabled and restored: {0}" });
+            messages.Add("log.gtweaks.3", new string[2] { "游戏优化写入或回读失败，本轮未开启：{0}", "Gaming tweak write or read-back failed; not enabled this round: {0}" });
+            messages.Add("log.gtweaks.4", new string[2] { "游戏优化还原失败，请核对注册表：{0}", "Gaming tweak restore failed; check the registry: {0}" });
             messages.Add("log.adlxapi.1", new string[2] { "ADLX 初始化失败 (ADLX_RESULT ", "ADLX initialization failed (ADLX_RESULT " });
             messages.Add("log.adlxapi.2", new string[2] { ")，AMD 调优不可用", "), AMD tuning unavailable" });
             messages.Add("log.adlxtweaks.11", new string[2] { "AMD 流体运动帧：本机驱动或 GPU 不支持", "AMD Fluid Motion Frames: not supported by this machine's driver or GPU" });

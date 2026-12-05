@@ -16,7 +16,7 @@ Author: Zhou Yongxin
 
 Contact: zhouyongxin777@gmail.com
 
-**Source version 1.0.1 · Intelligent background · Game configuration · Diagnostic logs**
+**Source version 1.1 · Intelligent background · Game configuration · Diagnostic logs**
 
 </div>
 
@@ -63,7 +63,7 @@ The output is `build\XGameToolkit.exe`. It imports only KERNEL32 and mscoree and
 
 ## Complete feature list
 
-The following lists the features and sub-capabilities in the current 1.0.1 source. Availability depends on Windows, hardware, drivers, and the game.
+The following lists the features and sub-capabilities in the current 1.1 source. Availability depends on Windows, hardware, drivers, and the game.
 
 <details>
 <summary>View the complete feature list</summary>
@@ -82,6 +82,7 @@ The following lists the features and sub-capabilities in the current 1.0.1 sourc
 | **Memory and caches** | Turn Standby memory cleanup on or off in Environment. Open Parameters to choose Default, Conservative, Aggressive, or Custom and adjust the standby-list size threshold, available-memory threshold, and polling interval. Other features include manual deep cleanup, reclaiming X Game Toolkit's own memory during play, and a display of changes in available physical memory. |
 | **Graphics and presentation** | NVIDIA maximum-performance preference and shader-cache size; disabling background game recording. |
 | **System performance** | System enhancements opens an Adjust dialog with 11 individual switches: VBS, memory integrity, hypervisor launch, basic and extended CPU software mitigations, keeping audio awake on AC power, and five multimedia scheduling items. Extended mitigations are available only on supported processors. Upgrading preserves existing choices. Enabling it reduces protection and can affect Hyper-V and WSL2. Restart Windows after applying or restoring these settings. Windows Update services can be paused separately when a match begins and are restored when the session ends. |
+| **Gaming tweaks** | The Performance page's Gaming tweaks section offers five persistent switches, all off by default: hardware-accelerated GPU scheduling (HwSchMode set to 2), Game Mode (AutoGameModeEnabled set to 1), foreground program priority scheduling (Win32PrioritySeparation set to 38), network throttling 10 (NetworkThrottlingIndex set to 10, keeping only minimal throttling), and disabling mouse acceleration (MouseSpeed set to 0). Originals are backed up before first use and restored when switched off; GPU scheduling, processor scheduling, network throttling and mouse acceleration need a PC restart to take effect. The other multimedia scheduling values (background CPU reserve, Games task scheduling category / priority / GPU priority / disk I/O priority) are switched individually in System enhancements → Adjust → Multimedia scheduling; TcpAckFrequency / TCPNoDelay are left untouched. |
 | **Audio** | Keeping audio awake on AC power; original audio setting restoration. |
 | **Performance laboratory** | EPP power yielding, maximum GPU clock requests (raise the clock floor on supported AMD GPUs or request a clock lock on NVIDIA), maximum power limits on supported AMD and NVIDIA discrete GPUs, CPU idle policy (original policy or higher idle threshold), and laboratory-state checks and restoration. |
 | **GPU spoofing** | In Environment, choose a GPU model from the list to change the names of eligible discrete PCI GPUs in Windows. The model names depend on the GPU vendor and device type. Intel discrete GPUs use NVIDIA names. Laptops and handhelds use laptop names. Desktops and unknown device types use desktop names. The card shows the original and visible names for each GPU. All apps can see the new names. Confirm to restart the graphics drivers when switching models or choosing No spoofing to restore the original names. The selection is disabled while a game is preparing or running. Pending changes offer Retry unless Windows requires a PC restart. A driver update may restore the original names. |

@@ -364,6 +364,48 @@ namespace XGameToolkitApp
                 XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
             }
         }
+        private void OnGtHagsToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak(GamingTweaks.Key.Hags, swGtHags);
+        }
+        private void OnGtGameModeToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak(GamingTweaks.Key.GameMode, swGtGameMode);
+        }
+        private void OnGtPrioritySeparationToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak(GamingTweaks.Key.PrioritySeparation, swGtPrioritySeparation);
+        }
+        private void OnGtNetThrottleToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak(GamingTweaks.Key.NetThrottle, swGtNetThrottle);
+        }
+        private void OnGtMouseAccelToggle(object sender, EventArgs e)
+        {
+            ApplyGamingTweak(GamingTweaks.Key.MouseAccel, swGtMouseAccel);
+        }
+        private void OnGtRestoreDefaults(object sender, EventArgs e)
+        {
+            bool restoreAllSucceeded = GamingTweaks.RestoreAll();
+            SyncGamingTweaks();
+            if (!restoreAllSucceeded)
+            {
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
+            }
+        }
+        private void ApplyGamingTweak(GamingTweaks.Key key, Toggle toggle)
+        {
+            if (toggle == null)
+            {
+                return;
+            }
+            bool setEnabledSucceeded = GamingTweaks.SetEnabled(key, toggle.Checked);
+            SyncGamingTweaks();
+            if (!setEnabledSucceeded)
+            {
+                XGameToolkitDialog.Warn(this, "X Game Toolkit", Lang.T("env.performance.savefail"));
+            }
+        }
         private void OnIrqRestore(object sender, EventArgs e)
         {
             if (!Native.IsElevated())

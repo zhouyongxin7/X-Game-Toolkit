@@ -889,6 +889,26 @@ namespace XGameToolkitApp
 
         private SettingCard cardEnvironmentGameDvr;
 
+        private Toggle swGtHags;
+
+        private SettingCard cardGtHags;
+
+        private Toggle swGtGameMode;
+
+        private SettingCard cardGtGameMode;
+
+        private Toggle swGtPrioritySeparation;
+
+        private SettingCard cardGtPrioritySeparation;
+
+        private Toggle swGtNetThrottle;
+
+        private SettingCard cardGtNetThrottle;
+
+        private Toggle swGtMouseAccel;
+
+        private SettingCard cardGtMouseAccel;
+
         private GameCardDetailsButton systemEnhancementAdjust;
 
         private SystemEnhancementDialog systemEnhancementDialog;

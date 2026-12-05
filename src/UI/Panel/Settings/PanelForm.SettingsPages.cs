@@ -171,6 +171,57 @@ namespace XGameToolkitApp
             y += used + 17 + 8;
             SyncEnvironmentGameDvr();
         }
+        private void BuildGamingTweaksOptions(Control parent, ref int y)
+        {
+            BuildGamingTweakCard(parent, ref y, GamingTweaks.Key.Hags, "environmentGtHags", "set.gtweaks.hags", "set.gtweaks.hags.n", OnGtHagsToggle, out swGtHags, out cardGtHags);
+            BuildGamingTweakCard(parent, ref y, GamingTweaks.Key.GameMode, "environmentGtGameMode", "set.gtweaks.gamemode", "set.gtweaks.gamemode.n", OnGtGameModeToggle, out swGtGameMode, out cardGtGameMode);
+            BuildGamingTweakCard(parent, ref y, GamingTweaks.Key.PrioritySeparation, "environmentGtPrioritySeparation", "set.gtweaks.priority", "set.gtweaks.priority.n", OnGtPrioritySeparationToggle, out swGtPrioritySeparation, out cardGtPrioritySeparation);
+            BuildGamingTweakCard(parent, ref y, GamingTweaks.Key.NetThrottle, "environmentGtNetThrottle", "set.gtweaks.netthrottle", "set.gtweaks.netthrottle.n", OnGtNetThrottleToggle, out swGtNetThrottle, out cardGtNetThrottle);
+            BuildGamingTweakCard(parent, ref y, GamingTweaks.Key.MouseAccel, "environmentGtMouseAccel", "set.gtweaks.mouse", "set.gtweaks.mouse.n", OnGtMouseAccelToggle, out swGtMouseAccel, out cardGtMouseAccel);
+            PillButton restoreButton = new PillButton(Lang.T("set.gtweaks.restore.btn"));
+            restoreButton.Name = "environmentGtRestore";
+            restoreButton.Bg = Theme.Card;
+            restoreButton.Size = new Size(Theme.S(136), Theme.S(40));
+            restoreButton.Click += OnGtRestoreDefaults;
+            int used;
+            MakeAutoCard(parent, 6, y, ScrollContentW, FullTextCardHeight(Lang.T("set.gtweaks.restore.n"), ScrollContentW, restoreButton, 88), Lang.T("set.gtweaks.restore"), Lang.T("set.gtweaks.restore.n"), restoreButton, out used);
+            y += used + 8;
+            SyncGamingTweaks();
+        }
+        private void BuildGamingTweakCard(Control parent, ref int y, GamingTweaks.Key key, string name, string titleKey, string descKey, EventHandler handler, out Toggle toggle, out SettingCard card)
+        {
+            toggle = MakeSwitch(GamingTweaks.IsEnabled(key), handler);
+            toggle.Name = name;
+            toggle.AccessibleName = Lang.T(titleKey);
+            string desc = Lang.T(descKey);
+            toggle.AccessibleDescription = desc;
+            int used;
+            card = MakeAutoCard(parent, 6, y, ScrollContentW, FullTextCardHeight(desc, ScrollContentW, toggle, 88), Lang.T(titleKey), desc, toggle, out used);
+            y += used + 8;
+        }
+        private void SyncGamingTweaks()
+        {
+            if (swGtHags != null)
+            {
+                swGtHags.SetSilently(GamingTweaks.IsEnabled(GamingTweaks.Key.Hags));
+            }
+            if (swGtGameMode != null)
+            {
+                swGtGameMode.SetSilently(GamingTweaks.IsEnabled(GamingTweaks.Key.GameMode));
+            }
+            if (swGtPrioritySeparation != null)
+            {
+                swGtPrioritySeparation.SetSilently(GamingTweaks.IsEnabled(GamingTweaks.Key.PrioritySeparation));
+            }
+            if (swGtNetThrottle != null)
+            {
+                swGtNetThrottle.SetSilently(GamingTweaks.IsEnabled(GamingTweaks.Key.NetThrottle));
+            }
+            if (swGtMouseAccel != null)
+            {
+                swGtMouseAccel.SetSilently(GamingTweaks.IsEnabled(GamingTweaks.Key.MouseAccel));
+            }
+        }
         private void BuildPerformanceTuningEnvironment(Control parent, ref int y)
         {
             string title = Lang.T("env.enhance.title");
