@@ -16,7 +16,7 @@ Author: Zhou Yongxin
 
 Contact: zhouyongxin777@gmail.com
 
-**Source version 1.2 · Intelligent background · Game configuration · Diagnostic logs**
+**Source version 26.12.5 · Intelligent background · Game configuration · Diagnostic logs**
 
 </div>
 
@@ -63,7 +63,7 @@ The output is `build\XGameToolkit.exe`. It imports only KERNEL32 and mscoree and
 
 ## Complete feature list
 
-The following lists the features and sub-capabilities in the current 1.2 source. Availability depends on Windows, hardware, drivers, and the game.
+The following lists the features and sub-capabilities in the current 26.12.5 source. Availability depends on Windows, hardware, drivers, and the game.
 
 <details>
 <summary>View the complete feature list</summary>

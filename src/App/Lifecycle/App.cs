@@ -4,7 +4,7 @@ namespace XGameToolkitApp
     {
         public const string DisplayName = "X Game Toolkit";
 
-        public const string Version = "1.2.0.0";
+        public const string Version = "26.12.5.0";
 
         public const string Author = "Zhou Yongxin";
 

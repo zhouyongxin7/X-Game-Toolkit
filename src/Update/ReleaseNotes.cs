@@ -101,13 +101,13 @@ namespace XGameToolkitApp
                         "The Chinese and English READMEs are updated to 1.1." },
                 }),
 
-            new ReleaseNote("1.2.0.0", "2026-12-05",
+            new ReleaseNote("26.12.5.0", "2026-12-05",
                 new string[][]
                 {
                     new[] { "「维护」页并入「常规」页。",
                         "The Maintenance tab is merged into General." },
-                    new[] { "版本号升至 1.2.0。",
-                        "Version bumped to 1.2.0." },
+                    new[] { "版本号升至 26.12.5。",
+                        "Version bumped to 26.12.5." },
                     new[] { "性能页「游戏优化」区新增 8 项持久开关：按游戏 QoS 标记、网卡节能全关、阿里公共 DNS、前台锁定超时归零、关视觉特效、禁用 DiagTrack 服务、MSI 中断优先级与 TCP 自动调谐，默认全部关闭，首次开启前备份原值，关闭恢复原值。",
                         "The Performance page Gaming tweaks section gains eight more persistent switches: per-game QoS marking, NIC power saving off, Alibaba public DNS, foreground lock timeout, visual effects off, DiagTrack service disable, MSI interrupt priority and TCP auto-tuning. All are off by default; originals are backed up before first use and restored when switched off." },
                     new[] { "按游戏 QoS 标记为无畏契约、堡垒之夜、三角洲行动、永劫无间、英雄联盟、PUBG、CS2、Apex 的流量打 DSCP 46 标记；标记出局域网后一般会被运营商忽略。",
@@ -126,8 +126,8 @@ namespace XGameToolkitApp
                         "TCP auto-tuning is set to normal (the Windows default); the benefit is limited, as it mainly repairs systems where auto-tuning was turned off." },
                     new[] { "这次新增的 8 项同样是持久开关而非对局期策略；开关的每次改动都会记录日志。",
                         "These eight new items are also persistent switches rather than per-match policies; every switch change is logged." },
-                    new[] { "精简系统、显卡伪装、查挂工具、动 Vanguard 服务、捆绑第三方工具、注册表清理与本地账号登录均未加入；显卡改名软件里已有（环境页）。",
-                        "Slimmed-system playbooks, GPU spoofing, cheat scanners, Vanguard service changes, bundled third-party tools, registry cleanup and local account login are not included; GPU renaming is already in the app under Environment." },
+                    new[] { "「恢复默认」一键还原全部 13 项游戏优化开关。",
+                        "Restore defaults reverts all thirteen Gaming tweaks switches at once." },
                     new[] { "中英文 README 已同步更新到 1.2。",
                         "The Chinese and English READMEs are updated to 1.2." },
                 }),
