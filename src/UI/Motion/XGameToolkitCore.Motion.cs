@@ -103,14 +103,23 @@ namespace XGameToolkitApp
             try {TextRenderer.DrawText(g,CoreMotionCatalog.Name(SelectedMotion),Font,ClientRectangle,color,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.NoPrefix);}
             catch(ArgumentException){}catch(ExternalException){}
         }
-        // v6 壁纸里大 X 的 12 点轮廓（图上相对坐标 0..1，略向内收，保证光只落在 X 里面）
+        // v9 壁纸里大 X 的 12 点轮廓（图上相对坐标 0..1，略向内收，保证光只落在 X 里面；
+        // v9 是 1824×1376 的 4:3 图，X 更大更居中，仪表盘指针已去掉；按 v9 实测画面重新量的，
+        // v6 的坐标已作废）。顺序为顺时针：左上尖 → 上内凹 → 右上尖 → 右内凹 → 右下尖 →
+        // 下内凹 → 左下尖 → 左内凹。
         private static readonly PointF[] BackdropXShape = new PointF[]
         {
-            new PointF(0.335f, 0.27f), new PointF(0.425f, 0.27f), new PointF(0.48f, 0.42f),
-            new PointF(0.60f, 0.27f), new PointF(0.70f, 0.27f), new PointF(0.58f, 0.51f),
-            new PointF(0.64f, 0.75f), new PointF(0.55f, 0.75f), new PointF(0.48f, 0.60f),
-            new PointF(0.37f, 0.75f), new PointF(0.28f, 0.75f), new PointF(0.42f, 0.51f)
+            new PointF(0.145f, 0.125f), new PointF(0.360f, 0.130f), new PointF(0.505f, 0.345f),
+            new PointF(0.625f, 0.195f), new PointF(0.745f, 0.215f), new PointF(0.665f, 0.465f),
+            new PointF(0.825f, 0.675f), new PointF(0.610f, 0.660f), new PointF(0.505f, 0.545f),
+            new PointF(0.375f, 0.755f), new PointF(0.145f, 0.810f), new PointF(0.335f, 0.465f)
         };
+
+        // v9 壁纸右下 "Game Toolkit" 文字的范围（图上相对坐标 0..1），文字微光只画在这个框里。
+        private const float BackdropTextLeft = 0.435f;
+        private const float BackdropTextTop = 0.715f;
+        private const float BackdropTextRight = 0.860f;
+        private const float BackdropTextBottom = 0.825f;
 
         private bool TryGetXPath(out GraphicsPath path, out PointF center)
         {
@@ -131,8 +140,10 @@ namespace XGameToolkitApp
             return true;
         }
 
-        // 背景壁纸动效（收着的）：光只在 X 轮廓内呼吸、流光只沿 X 边缘走、粒子只在画面上半部分；
-        // 画布本身在菜单栏上方，底部文字/菜单栏区域不在此控件内，不会被任何光效碰到。
+        // 背景壁纸动效（收着的）：光只在 X 轮廓内呼吸、流光只沿 X 边缘走、粒子只在画面上半部分、
+        // "Game Toolkit" 文字微光只在文字框内；画布本身在菜单栏上方，底部文字/菜单栏区域不在此控件内，
+        // 不会被任何光效碰到。无缝循环：壁纸每帧都先画满画布，所有动效相位都是 t 的连续周期函数，
+        // 没有任何全局淡入淡出，任何一帧壁纸都完整可见，绝不出现黑屏。
         // 任何一步失败都静默跳过，绝不让动效拖垮主界面。
         private void DrawBackdropPulse(Graphics g, double seconds, Color accent)
         {
@@ -165,7 +176,8 @@ namespace XGameToolkitApp
                         {
                             g.DrawPath(edge, xPath);
                         }
-                        // 2) 流光沿 X 边缘走（彗星沿多边形周长移动，带短拖尾）
+                        // 2) 流光沿 X 边缘走（彗星沿多边形周长移动，带短拖尾；多边形闭合，
+                        // 绕完一圈回到起点位置连续，无跳变）
                         DrawXPathComet(g, xPath, t, accent, dim);
                     }
                 }
@@ -186,8 +198,8 @@ namespace XGameToolkitApp
                         }
                     }
                 }
-                // 3) 仪表盘指针扫动（壁纸右上仪表盘，映射不到时跳过）
-                DrawBackdropNeedle(g, t, accent, dim);
+                // 3) "Game Toolkit" 文字微光（只在文字框内呼吸，不扩散；v9 壁纸右下）
+                DrawBackdropTextGlow(g, t, accent, dim);
                 // 4) 粒子只在画面上半部分飘动
                 DrawBackdropParticles(g, t, accent, dim);
                 // 5) 两侧游戏符号闪烁（上半部分）
@@ -196,6 +208,39 @@ namespace XGameToolkitApp
             catch (ArgumentException) { }
             catch (ExternalException) { }
             catch (InvalidOperationException) { }
+        }
+
+        // "Game Toolkit" 文字微光：径向渐变只画在文字框内，中心亮、边缘归零，不向外扩散；
+        // 呼吸是 t 的纯正弦，循环无缝。
+        private void DrawBackdropTextGlow(Graphics g, double t, Color accent, float dim)
+        {
+            PointF topLeft, bottomRight;
+            if (!Backdrop.TryImagePoint(this, BackdropTextLeft, BackdropTextTop, out topLeft))
+            {
+                return;
+            }
+            if (!Backdrop.TryImagePoint(this, BackdropTextRight, BackdropTextBottom, out bottomRight))
+            {
+                return;
+            }
+            RectangleF rect = RectangleF.FromLTRB(topLeft.X, topLeft.Y, bottomRight.X, bottomRight.Y);
+            if (rect.Width < 10 || rect.Height < 4)
+            {
+                return;
+            }
+            double breathe = 0.5 + 0.5 * Math.Sin(t * 0.9 + 1.3);
+            int alpha = (int)((10 + 18 * breathe) * dim);
+            using (GraphicsPath path = new GraphicsPath())
+            {
+                path.AddRectangle(rect);
+                using (PathGradientBrush glow = new PathGradientBrush(path))
+                {
+                    glow.CenterPoint = new PointF(rect.X + rect.Width / 2f, rect.Y + rect.Height / 2f);
+                    glow.CenterColor = Color.FromArgb(alpha, accent);
+                    glow.SurroundColors = new Color[] { Color.FromArgb(0, accent) };
+                    g.FillPath(glow, path);
+                }
+            }
         }
 
         private void DrawXPathComet(Graphics g, GraphicsPath xPath, double t, Color accent, float dim)
@@ -249,40 +294,6 @@ namespace XGameToolkitApp
             }
         }
 
-        private void DrawBackdropNeedle(Graphics g, double t, Color accent, float dim)
-        {
-            PointF pivot, right;
-            if (!Backdrop.TryImagePoint(this, 0.64f, 0.28f, out pivot))
-            {
-                return;
-            }
-            if (!Backdrop.TryImagePoint(this, 1f, 0.28f, out right))
-            {
-                return;
-            }
-            // 指针长约等于图宽的 13%
-            float len = (right.X - pivot.X) / 0.36f * 0.13f;
-            if (len < 8f)
-            {
-                return;
-            }
-            // 在 -55 度到 +55 度（以向上为 0 度）之间缓慢扫动，约 14 秒一个来回
-            double sweep = 0.5 - 0.5 * Math.Cos(t * 0.45);
-            double ang = (-55 + 110 * sweep) * Math.PI / 180.0;
-            float x2 = pivot.X + (float)(Math.Sin(ang) * len);
-            float y2 = pivot.Y - (float)(Math.Cos(ang) * len);
-            using (Pen needle = new Pen(Color.FromArgb((int)(170 * dim), accent), Math.Max(1.5f, Theme.S(2))))
-            {
-                needle.StartCap = LineCap.Round;
-                needle.EndCap = LineCap.Round;
-                g.DrawLine(needle, pivot, new PointF(x2, y2));
-            }
-            using (SolidBrush dot = new SolidBrush(Color.FromArgb((int)(200 * dim), accent)))
-            {
-                g.FillEllipse(dot, pivot.X - 3f, pivot.Y - 3f, 6f, 6f);
-            }
-        }
-
         private void DrawBackdropParticles(Graphics g, double t, Color accent, float dim)
         {
             int count = 26;
@@ -307,10 +318,11 @@ namespace XGameToolkitApp
         private void DrawBackdropSymbols(Graphics g, double t, Color accent, float dim)
         {
             float size = Math.Max(8f, Math.Min(Width, Height) * 0.022f);
-            float[] ys = { 0.16f, 0.28f, 0.40f };
+            // v9 壁纸两侧的 A/B/X/Y 按键符号列：左列约 x=0.065，右列约 x=0.925
+            float[] ys = { 0.30f, 0.46f, 0.62f };
             for (int side = 0; side < 2; side++)
             {
-                float x = (side == 0) ? Width * 0.045f : Width * 0.955f - size;
+                float x = (side == 0) ? Width * 0.065f : Width * 0.925f - size;
                 for (int i = 0; i < 3; i++)
                 {
                     double phase = Math.Sin(t * 1.2 + (side * 3 + i) * 1.15);

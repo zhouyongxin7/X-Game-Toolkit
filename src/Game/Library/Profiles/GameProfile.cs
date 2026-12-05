@@ -18,6 +18,10 @@ namespace XGameToolkitApp
 
         public string DiscoverySourcePath;
 
+        // 扫描来源平台（如 "WeGame"；未知为 null）。ACE 压制只给 WeGame 的游戏。
+        // 老库条目没有这个字段时，用 exe/根目录是否在 WeGameApps 下判断（见 AntiCheatSuppressionPolicy.IsWeGameGame）。
+        public string Platform;
+
         internal string SourceFor(string executablePath)
         {
             return !string.IsNullOrEmpty(executablePath)
@@ -98,6 +102,7 @@ namespace XGameToolkitApp
             gameProfile.ExecutablePath = ExecutablePath;
             gameProfile.DiscoverySource = DiscoverySource;
             gameProfile.DiscoverySourcePath = DiscoverySourcePath;
+            gameProfile.Platform = Platform;
             gameProfile.ForceTrigger = ForceTrigger;
             GameProfile gameProfile2 = gameProfile;
             foreach (string entry in Entries)

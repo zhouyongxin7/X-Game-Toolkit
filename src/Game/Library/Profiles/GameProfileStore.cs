@@ -254,6 +254,10 @@ namespace XGameToolkitApp
                 {
                     list3.Add("D|" + B64(profile.Id) + "|" + B64(profile.DiscoverySource) + "|" + B64(profile.DiscoverySourcePath));
                 }
+                if (profile.Platform != null)
+                {
+                    list3.Add("W|" + B64(profile.Id) + "|" + B64(profile.Platform));
+                }
                 foreach (KeyValuePair<string, string> @override in profile.Overrides)
                 {
                     string key = UseLolOptimizationStorage && @override.Key == PolicyCatalog.KeySuppressFamily ? LolOptimizationStorageKey : @override.Key;
@@ -498,6 +502,7 @@ namespace XGameToolkitApp
                 HashSet<string> hashSet2 = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 Dictionary<string, Dictionary<string, string>> dictionary3 = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
                 Dictionary<string, string[]> sources = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+                Dictionary<string, string> platforms = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 int processedCount = 0;
                 for (int i = 1; i < allLines.Length; i++)
                 {
@@ -586,6 +591,16 @@ namespace XGameToolkitApp
                         sources.Add(id, new[] { source, executablePath });
                         continue;
                     }
+                    if (parts[0] == "W")
+                    {
+                        if (parts.Length != 3) throw new FormatException("invalid W record");
+                        string id = Decode(parts[1]);
+                        string platform = Decode(parts[2]);
+                        if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(platform) || platforms.ContainsKey(id))
+                            throw new FormatException("invalid or duplicate W record");
+                        platforms.Add(id, platform);
+                        continue;
+                    }
                     if (parts[0] == "O")
                     {
                         if (parts.Length != 4)
@@ -660,6 +675,13 @@ namespace XGameToolkitApp
                     if (!dictionary.TryGetValue(source.Key, out profile)) throw new FormatException("dangling D record");
                     profile.DiscoverySource = source.Value[0];
                     profile.DiscoverySourcePath = source.Value[1];
+                }
+                // 旧文件没有 W 记录时平台未知，ACE 是否显示改由路径判断（WeGameApps 目录）。
+                foreach (KeyValuePair<string, string> platform in platforms)
+                {
+                    GameProfile profile;
+                    if (!dictionary.TryGetValue(platform.Key, out profile)) throw new FormatException("dangling W record");
+                    profile.Platform = platform.Value;
                 }
                 foreach (KeyValuePair<string, Dictionary<string, string>> item3 in dictionary3)
                 {

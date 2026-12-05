@@ -181,6 +181,11 @@ namespace XGameToolkitApp
             {
                 return;
             }
+            // ACE 只给 WeGame 的游戏：不是 WeGame 的不接受开关（行本身也不显示，这里是兜底）。
+            if (!AntiCheatSuppressionPolicy.IsWeGameGame(item.Profile))
+            {
+                return;
+            }
             string id = item.Profile.Id;
             GameProfile current = FindLibraryProfile(id);
             if (current == null)

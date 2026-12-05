@@ -509,8 +509,12 @@ namespace XGameToolkitApp
                     // 亲和性下面接这款游戏的性能优先级和游戏线程提优 三项同属“调度与优先级”
                     performance.SetBounds(0, owner.criticalThreadEditor.Bottom + Theme.S(8), schedulingWidth, Theme.S(40));
                     threadBoost.SetBounds(0, performance.Bottom + Theme.S(8), schedulingWidth, Theme.S(40));
+                    // ACE 压制只给 WeGame 的游戏：不是 WeGame 的不显示这一行，下面的行顶上来。
+                    bool showAce = AntiCheatSuppressionPolicy.IsWeGameGame(item != null ? item.Profile : null);
+                    antiCheat.Visible = showAce;
                     antiCheat.SetBounds(0, threadBoost.Bottom + Theme.S(8), schedulingWidth, Theme.S(40));
-                    int otherTop = twoColumns ? cpuTitle.Top : antiCheat.Bottom + Theme.S(12);
+                    int aceBottom = showAce ? antiCheat.Bottom : threadBoost.Bottom;
+                    int otherTop = twoColumns ? cpuTitle.Top : aceBottom + Theme.S(12);
                     otherTitle.SetBounds(otherLeft + Theme.S(4), otherTop, Math.Max(1, otherWidth - Theme.S(8)), Theme.S(22));
                     int rowTop = otherTitle.Bottom + Theme.S(4);
                     foreach (FamilySuppressionSwitch row in otherRows)
@@ -518,7 +522,7 @@ namespace XGameToolkitApp
                         row.SetBounds(otherLeft, rowTop, otherWidth, Theme.S(40));
                         rowTop = row.Bottom + Theme.S(8);
                     }
-                    int uOffset = Dpi.U(Math.Max(antiCheat.Bottom, controlFlowGuard.Bottom)) + 8;
+                    int uOffset = Dpi.U(Math.Max(aceBottom, controlFlowGuard.Bottom)) + 8;
                     extensionTitle.Visible = extension != null;
                     if (extension != null)
                     {
@@ -1271,6 +1275,8 @@ namespace XGameToolkitApp
 
         private ModeButton modeButton;
 
+        private WorkspaceBrand brandBlock;
+
         private TechSelect powerButton;
 
         private StrategyFlyout modeFlyout;
@@ -1423,7 +1429,8 @@ namespace XGameToolkitApp
         {
             get
             {
-                return 1600;
+                // 默认窗口 4:3（1200×900），与 v9 的 4:3 壁纸同比例；壁纸 cover 铺图不拉伸。
+                return 1200;
             }
         }
 

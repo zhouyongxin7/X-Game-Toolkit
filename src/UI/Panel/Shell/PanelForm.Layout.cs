@@ -904,7 +904,22 @@ namespace XGameToolkitApp
                 modeButton.SetBounds(Math.Max(0, remainingWidth - width3), rowY, width3, Theme.S(44));
             }
             Control control4 = ((coreBackBar != null && coreBackBar.Visible) ? coreBackBar : ((overviewBackBar != null && overviewBackBar.Visible) ? overviewBackBar : null));
+            // 左上角品牌块（红 X 图标 + 标语）：返回栏出现时（钻进子页）让位，避免和返回栏重叠。
+            if (brandBlock != null)
+            {
+                brandBlock.Visible = control4 == null;
+                if (brandBlock.Visible)
+                {
+                    brandBlock.SetState(Theme.CurrentMode, true);
+                    // 块高 46：图标 = min(40, 46-6) = 40px，字号 10pt，图标明显大于文字。
+                    brandBlock.SetBounds(Theme.S(16), (bar.Height - Theme.S(46)) / 2, brandBlock.MeasureWidth(), Theme.S(46));
+                }
+            }
             int floor = (tallHeader ? Theme.S(24) : ((control4 != null) ? (control4.Right + Theme.S(20)) : Theme.S(196)));
+            if (brandBlock != null && brandBlock.Visible)
+            {
+                floor = Math.Max(floor, brandBlock.Right + Theme.S(12));
+            }
             int headerRight = (modeButton != null) ? modeButton.Left : remainingWidth;
             LayoutHeaderLinks(headerRight, rowY, scaledDimension2, floor);
         }

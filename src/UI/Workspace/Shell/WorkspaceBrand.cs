@@ -1,14 +1,18 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace XGameToolkitApp
 {
+    // 窗口左上角品牌块：左边是红 X 图标，右边是一句话标语。
+    // 图标 40px，字号 10pt，图标明显比文字大。标语是用户自己的话，原样写中文，
+    // 不跟随界面语言切换（与壁纸上的标语同一句）。
     internal sealed class WorkspaceBrand : Control
     {
+        internal const string Tagline = "为每个游戏玩家 给予优质的体验 ---周永鑫";
+
         private Bitmap logo;
 
         private PerformancePreset mode = Theme.CurrentMode;
@@ -17,75 +21,15 @@ namespace XGameToolkitApp
 
         private Color logoColor = Color.Empty;
 
-        private Font versionFont;
-
-        private GraphicsPath wordmarkPath;
-
-        private float typographyScale = -1f;
-
         private bool paintFallback;
 
         private string paintStage = "logo";
 
-        private readonly StringFormat brandTextFormat = new StringFormat(StringFormat.GenericTypographic)
-        {
-            Alignment = StringAlignment.Near,
-            LineAlignment = StringAlignment.Center,
-            FormatFlags = StringFormatFlags.NoWrap,
-            Trimming = StringTrimming.None
-        };
-
-        internal Rectangle WordmarkBounds { get; private set; }
-
-        internal Rectangle VersionBounds { get; private set; }
-
-        internal GraphicsPath WordmarkPath
-        {
-            get
-            {
-                EnsureTypography();
-                if (wordmarkPath == null)
-                {
-                    wordmarkPath = XGameToolkitWordmark.Create(WordmarkBounds);
-                }
-                return wordmarkPath;
-            }
-        }
-
-        internal RectangleF WordmarkInkBounds
-        {
-            get
-            {
-                return WordmarkPath.GetBounds();
-            }
-        }
-
-        internal Font VersionFont
-        {
-            get
-            {
-                EnsureTypography();
-                return versionFont;
-            }
-        }
-
-        internal string VersionText
-        {
-            get
-            {
-                if (base.Width < Theme.S(210))
-                {
-                    return App.Version;
-                }
-                return "AUTO GUARD " + App.Version;
-            }
-        }
-
         internal WorkspaceBrand()
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
-            base.AccessibleName = "X Game Toolkit " + App.Version;
-            base.AccessibleDescription = "AUTO GUARD " + App.Version;
+            base.AccessibleName = "X Game Toolkit " + Tagline;
+            base.AccessibleDescription = Tagline;
             base.AccessibleRole = AccessibleRole.StaticText;
             BackColor = Theme.Bg;
             base.TabStop = false;
@@ -103,6 +47,16 @@ namespace XGameToolkitApp
             }
         }
 
+        // 图标 + 间隙 + 标语宽 + 两端留白，供顶栏布局定宽。图标按 40px 算，
+        // 与绘制时一致（绘制时图标 = min(40, 高度-6)，顶栏高 60，正好 40）。
+        internal int MeasureWidth()
+        {
+            int icon = Theme.S(40);
+            int textWidth = TextRenderer.MeasureText(Tagline, Theme.UI(10f, false), Size.Empty,
+                TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding).Width;
+            return Theme.S(8) + icon + Theme.S(10) + textWidth + Theme.S(8);
+        }
+
         private void DropLogo()
         {
             if (logo != null)
@@ -112,59 +66,11 @@ namespace XGameToolkitApp
             }
         }
 
-        private void EnsureTypography()
-        {
-            if (typographyScale != Dpi.Scale || versionFont == null)
-            {
-                DropTypography();
-                typographyScale = Dpi.Scale;
-                float ratio = Math.Max(0.01f, typographyScale) * 96f / 72f;
-                versionFont = new Font("Consolas", 7.5f * ratio, FontStyle.Regular, GraphicsUnit.Pixel);
-            }
-        }
-
-        private void DropTypography()
-        {
-            DropWordmark();
-            if (versionFont != null)
-            {
-                versionFont.Dispose();
-                versionFont = null;
-            }
-        }
-
-        private void DropWordmark()
-        {
-            if (wordmarkPath != null)
-            {
-                wordmarkPath.Dispose();
-                wordmarkPath = null;
-            }
-        }
-
-        private void ArrangeWordmark()
-        {
-            int minLimit = Math.Max(1, Math.Min(Theme.S(46), base.Height - Theme.S(6)));
-            int minLimitOffset = minLimit + Theme.S(12);
-            WordmarkBounds = new Rectangle(minLimitOffset, Theme.S(2), Math.Max(1, base.Width - minLimitOffset), Theme.S(29));
-            VersionBounds = new Rectangle(minLimitOffset + Theme.S(1), Theme.S(30), Math.Max(1, base.Width - minLimitOffset - Theme.S(1)), Theme.S(16));
-            DropWordmark();
-        }
-
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-            ArrangeWordmark();
-            paintFallback = false;
-        }
-
         protected override void Dispose(bool disposing)
         {
             if (disposing)
             {
                 DropLogo();
-                DropTypography();
-                brandTextFormat.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -192,7 +98,7 @@ namespace XGameToolkitApp
                 {
                     try
                     {
-                        PaintPreservingState(e.Graphics, false, attempt > 0);
+                        PaintBrand(e.Graphics);
                         return;
                     }
                     catch (Exception error)
@@ -207,12 +113,11 @@ namespace XGameToolkitApp
                         }
                         catch { }
                         DropLogo();
-                        DropTypography();
                     }
                 }
                 paintFallback = true;
             }
-            try { PaintPreservingState(e.Graphics, true, true); }
+            try { PaintSimple(e.Graphics); }
             catch (Exception error) { if (!RecoverablePaintError(error)) throw; }
         }
 
@@ -222,59 +127,43 @@ namespace XGameToolkitApp
                 || error is InvalidOperationException || error is OutOfMemoryException;
         }
 
-        private void PaintPreservingState(Graphics graphics, bool basic, bool repaintBackground)
-        {
-            GraphicsState saved = graphics.Save();
-            try
-            {
-                if (repaintBackground) OnPaintBackground(new PaintEventArgs(graphics, ClientRectangle));
-                if (basic)
-                {
-                    // GDI 文字使用控件字体 与三个 GDI+ 缓存分别管理
-                    TextRenderer.DrawText(graphics, "X GAME TOOLKIT", Font, WordmarkBounds, Theme.Fg,
-                        TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
-                    TextRenderer.DrawText(graphics, VersionText, Font, VersionBounds, Theme.Dim,
-                        TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
-                }
-                else PaintBrand(graphics);
-            }
-            finally { graphics.Restore(saved); }
-        }
-
         private void PaintBrand(Graphics graphics)
         {
             paintStage = "logo";
             graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            int minLimit = Math.Max(1, Math.Min(Theme.S(46), base.Height - Theme.S(6)));
+            int icon = Math.Max(1, Math.Min(Theme.S(40), base.Height - Theme.S(6)));
             Color color = Theme.ModeColor(mode);
-            if (logo == null || logo.Width != minLimit || logoColor != color)
+            if (logo == null || logo.Width != icon || logoColor != color)
             {
                 DropLogo();
-                logo = IconArt.Render(minLimit, mode, enabled);
+                logo = IconArt.Render(icon, mode, enabled);
                 logoColor = color;
             }
-            graphics.DrawImageUnscaled(logo, 0, (base.Height - minLimit) / 2);
-            paintStage = "typography";
-            EnsureTypography();
-            GraphicsState gstate = graphics.Save();
-            try
+            int iconX = Theme.S(8);
+            int iconY = (base.Height - icon) / 2;
+            graphics.DrawImageUnscaled(logo, iconX, iconY);
+            paintStage = "tagline";
+            Rectangle textRect = new Rectangle(iconX + icon + Theme.S(10), 0,
+                Math.Max(1, base.Width - (iconX + icon + Theme.S(10)) - Theme.S(8)), base.Height);
+            TextRenderer.DrawText(graphics, Tagline, Theme.UI(10f, false), textRect, Theme.Fg,
+                TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+        }
+
+        private void PaintSimple(Graphics graphics)
+        {
+            // 简化绘制：红 X 两笔 + 标语文字，保证任何情况下左上角都有东西。
+            int icon = Math.Max(1, Math.Min(Theme.S(40), base.Height - Theme.S(6)));
+            int iconX = Theme.S(8);
+            int iconY = (base.Height - icon) / 2;
+            using (Pen pen = new Pen(Theme.Accent, Math.Max(2f, Theme.S(3))))
             {
-                graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-                using (SolidBrush brush = new SolidBrush(Theme.LightMode ? Theme.Fg : Color.White))
-                {
-                    paintStage = "wordmark";
-                    graphics.FillPath(brush, WordmarkPath);
-                }
-                using (SolidBrush brush2 = new SolidBrush(Theme.Dim))
-                {
-                    paintStage = "version";
-                    graphics.DrawString(VersionText, versionFont, brush2, VersionBounds, brandTextFormat);
-                }
+                graphics.DrawLine(pen, iconX, iconY, iconX + icon, iconY + icon);
+                graphics.DrawLine(pen, iconX + icon, iconY, iconX, iconY + icon);
             }
-            finally
-            {
-                graphics.Restore(gstate);
-            }
+            Rectangle textRect = new Rectangle(iconX + icon + Theme.S(10), 0,
+                Math.Max(1, base.Width - (iconX + icon + Theme.S(10)) - Theme.S(8)), base.Height);
+            TextRenderer.DrawText(graphics, Tagline, Theme.UI(10f, false), textRect, Theme.Fg,
+                TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
         }
     }
 }

@@ -61,6 +61,8 @@ namespace XGameToolkitApp
 
         // 把壁纸图上的相对点（fx/fy：0..1）换算成指定控件内的坐标；没有壁纸时返回 false。
         // 与 DrawCover 同一套 cover 缩放：图按 max(宽比, 高比) 放大后居中裁切。
+        // 换算用控件的可见位置：祖先滚动容器滚过多少，控件在窗体上就实际偏了多少；
+        // 不算滚动偏移时，滚过的卡片会把旧位置的壁纸切片带在身上（标语等图案重复出现）。
         internal static bool TryImagePoint(Control c, float fx, float fy, out PointF point)
         {
             point = PointF.Empty;
@@ -81,13 +83,30 @@ namespace XGameToolkitApp
             float h = source.Height * scale;
             float x = (size.Width - w) / 2f + fx * w;
             float y = (size.Height - h) / 2f + fy * h;
-            for (Control parent = c; parent != null && !(parent is Form); parent = parent.Parent)
-            {
-                x -= parent.Left;
-                y -= parent.Top;
-            }
-            point = new PointF(x, y);
+            Point visible = VisibleOffsetToForm(c);
+            point = new PointF(x - visible.X, y - visible.Y);
             return true;
+        }
+
+        // 控件在窗体客户区里的可见偏移：沿父链累加 Left/Top，再加每个祖先滚动容器的
+        // 滚动偏移（AutoScrollPosition 在滚过后为负值，正好是可见位置相对逻辑位置的位移）。
+        // 滚动容器本身不在滚动链里时偏移为 (0,0)，结果与旧算法完全一致。
+        private static Point VisibleOffsetToForm(Control c)
+        {
+            int x = 0;
+            int y = 0;
+            for (Control control = c; control != null && !(control is Form); control = control.Parent)
+            {
+                x += control.Left;
+                y += control.Top;
+                ScrollableControl scroll = control.Parent as ScrollableControl;
+                if (scroll != null && scroll.AutoScroll)
+                {
+                    x += scroll.AutoScrollPosition.X;
+                    y += scroll.AutoScrollPosition.Y;
+                }
+            }
+            return new Point(x, y);
         }
 
         public static int Dim
@@ -223,13 +242,11 @@ namespace XGameToolkitApp
             }
             int paintValue = 0;
             int paintValue2 = 0;
-            Control control = c;
-            while (control != null && !(control is Form))
-            {
-                paintValue += control.Left;
-                paintValue2 += control.Top;
-                control = control.Parent;
-            }
+            // 按可见位置取切片：滚动容器里的控件逻辑位置不动，但屏幕上已经偏了滚动量；
+            // 不算滚动偏移，切片就错位，同一图案会在每张卡片里各出现一次。
+            Point visible = VisibleOffsetToForm(c);
+            paintValue = visible.X;
+            paintValue2 = visible.Y;
             Rectangle srcRect = new Rectangle(client.X + paintValue, client.Y + paintValue2, client.Width, client.Height);
             if (srcRect.X < bitmap.Width && srcRect.Y < bitmap.Height)
             {

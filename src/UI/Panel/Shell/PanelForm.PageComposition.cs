@@ -482,7 +482,10 @@ namespace XGameToolkitApp
             {
                 BeginOutro();
             };
-            topBar.Controls.AddRange(new Control[5] { lblSub, headerWebsite, modeButton, captionButton, captionButton4 });
+            // 左上角品牌块：红 X 图标在左，标语在右；位置与显隐由 LayoutWorkspaceHeader 定。
+            brandBlock = new WorkspaceBrand();
+            brandBlock.Name = "TopBarBrand";
+            topBar.Controls.AddRange(new Control[6] { brandBlock, lblSub, headerWebsite, modeButton, captionButton, captionButton4 });
             pages = new DBPanel[(int)PageId.Count];
             pages[0] = (pageOverview = MakePage());
             pages[1] = (pageLibrary = MakePage());

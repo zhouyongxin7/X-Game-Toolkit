@@ -235,7 +235,7 @@ namespace XGameToolkitApp
                     if (hit != null && !string.IsNullOrEmpty(hit.Exe))
                     {
                         string error;
-                        if (StageGameExecutable(hit.Name, hit.Exe, hit.Root, next, nextIgnore, out error, true))
+                        if (StageGameExecutable(hit.Name, hit.Exe, hit.Root, next, nextIgnore, out error, true, hit.Platform))
                         {
                             processedCount++;
                         }

@@ -187,7 +187,7 @@ namespace XGameToolkitApp
             string error;
             return AddGameExecutableCore(name, executablePath, null, out error);
         }
-        private bool StageGameExecutable(string name, string executablePath, string preferredRoot, List<GameProfile> next, HashSet<string> nextIgnore, out string error, bool manuallySelected = false)
+        private bool StageGameExecutable(string name, string executablePath, string preferredRoot, List<GameProfile> next, HashSet<string> nextIgnore, out string error, bool manuallySelected = false, string platform = null)
         {
             string executablePath2;
             string suggestedName;
@@ -222,12 +222,14 @@ namespace XGameToolkitApp
                     item2.ExecutablePath = executablePath2;
                     item2.Root = rootValue;
                     item2.Name = name2;
+                    if (item2.Platform == null) item2.Platform = platform;
                     item2.RecordSource(executablePath2, manuallySelected);
                     nextIgnore.Remove(executablePath2);
                     return true;
                 }
             }
             GameProfile gameProfile = GameProfileStore.NewProfile(name2, rootValue, executablePath2);
+            gameProfile.Platform = platform;
             gameProfile.RecordSource(executablePath2, manuallySelected);
             gameProfile.Entries.Clear();
             gameProfile.Entries.Add(item);

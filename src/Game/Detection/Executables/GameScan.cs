@@ -238,7 +238,7 @@ namespace XGameToolkitApp
             return false;
         }
 
-        internal static void AddManifestHit(string root, List<ScanHit> hits, HashSet<string> roots, string name, string dir, string exePath)
+        internal static void AddManifestHit(string root, List<ScanHit> hits, HashSet<string> roots, string name, string dir, string exePath, string platform = null)
         {
             dir = CleanDir(dir);
             if (dir == null || !UnderRoot(dir, root) || !Directory.Exists(dir) || roots.Contains(dir))
@@ -278,7 +278,7 @@ namespace XGameToolkitApp
             bool hasExecutable = executablePath != null;
             if (executablePath != null)
             {
-                AddUniqueManifestEntry(hits, name, dir, executablePath, false);
+                AddUniqueManifestEntry(hits, name, dir, executablePath, false, platform);
             }
             else
             {
@@ -287,7 +287,7 @@ namespace XGameToolkitApp
                     if (ExecutableCandidateProbe.Rank(item) > 0)
                     {
                         hasExecutable = true;
-                        AddUniqueManifestEntry(hits, name, dir, item.Path, true);
+                        AddUniqueManifestEntry(hits, name, dir, item.Path, true, platform);
                     }
                 }
             }
@@ -297,12 +297,17 @@ namespace XGameToolkitApp
             }
         }
 
-        private static void AddUniqueManifestEntry(List<ScanHit> hits, string name, string dir, string exe, bool needsChoice)
+        private static void AddUniqueManifestEntry(List<ScanHit> hits, string name, string dir, string exe, bool needsChoice, string platform = null)
         {
             foreach (ScanHit hit in hits)
             {
                 if (string.Equals(hit.Exe, exe, StringComparison.OrdinalIgnoreCase))
                 {
+                    // 同一个 exe 被多个来源扫到时，WeGame 的标记优先保留（ACE 只给 WeGame）。
+                    if (hit.Platform == null && platform != null)
+                    {
+                        hit.Platform = platform;
+                    }
                     return;
                 }
             }
@@ -312,6 +317,7 @@ namespace XGameToolkitApp
                 Proc = Path.GetFileNameWithoutExtension(exe),
                 Root = dir,
                 Exe = exe,
+                Platform = platform,
                 NeedsChoice = needsChoice
             });
         }
@@ -1392,7 +1398,8 @@ namespace XGameToolkitApp
                             string fileName = Path.GetFileName(entryText.TrimEnd('\\'));
                             if (fileName.Length != 0 && fileName[0] != '.')
                             {
-                                AddManifestHit(root, hits, roots, fileName, entryText, null);
+                                // WeGame 的游戏都在 WeGameApps 目录下；来源平台记下来，ACE 只给 WeGame。
+                                AddManifestHit(root, hits, roots, fileName, entryText, null, "WeGame");
                             }
                         }
                         catch
