@@ -24,8 +24,8 @@ jobs:
         run: |
           Compress-Archive -Path build/XGameToolkit.exe,build/XGameToolkit.exe.config,build/LICENSE,build/NOTICE,build/Uninstall-Rtss.ps1 -DestinationPath build/XGameToolkit-windows.zip
           $notes = @"
-          X Game Toolkit v1.0.0 正式版。
+          X Game Toolkit v1.0.1 正式版。
           从 main 分支构建。下载下面的 XGameToolkit-windows.zip，解压后以管理员身份运行 XGameToolkit.exe。需要 Windows 10/11 + .NET Framework 4.x。
           Release build from main. Download XGameToolkit-windows.zip, extract, and run XGameToolkit.exe as administrator. Requires Windows 10/11 + .NET Framework 4.x.
           "@
-          gh release create v1.0.0 --title "X Game Toolkit v1.0.0（正式版）" --notes $notes build/XGameToolkit-windows.zip
+          gh release create v1.0.1 --title "X Game Toolkit v1.0.1（正式版）" --notes $notes build/XGameToolkit-windows.zip
