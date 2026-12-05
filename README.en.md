@@ -16,7 +16,7 @@ Author: Zhou Yongxin
 
 Contact: zhouyongxin777@gmail.com
 
-**Source version 1.0 · Intelligent background · Game configuration · Diagnostic logs**
+**Source version 1.0.1 · Intelligent background · Game configuration · Diagnostic logs**
 
 </div>
 
@@ -63,7 +63,7 @@ The output is `build\XGameToolkit.exe`. It imports only KERNEL32 and mscoree and
 
 ## Complete feature list
 
-The following lists the features and sub-capabilities in the current 1.0 source. Availability depends on Windows, hardware, drivers, and the game.
+The following lists the features and sub-capabilities in the current 1.0.1 source. Availability depends on Windows, hardware, drivers, and the game.
 
 <details>
 <summary>View the complete feature list</summary>
@@ -98,8 +98,6 @@ The following lists the features and sub-capabilities in the current 1.0 source.
 | **Checkup: GPU interrupts and drivers** | GPU interrupt inspection; ISR/DPC placement and P99 sampling; interrupt placement; post-restart verification; rollback on regression; original GPU interrupt configuration restoration; separate GPU MSI repair and restoration; driver latency diagnosis; maximum duration, P99, and device clues. |
 | **Checkup: repair and restoration** | Memory compression; network throttling; wired-network preference; Fault Tolerant Heap (FTH); separate repair and restore actions. |
 | **General and maintenance** | Startup at sign-in; automatic hiding when a game begins; exit grace period (0, 2, 5, 8, 15, or 30 seconds); shader-cache cleanup; settings reset; restoration-record protection; automatic restoration on the next start after an abnormal exit. |
-| **Window and appearance** | Adjust UI scale at the top of Appearance. Choose the language, light or dark theme, separate Smart and Competitive colors, and background intensity. Drag or minimize the window, or open, hide, or exit from the tray. |
-| **5 interface animations** | Choose a static thumbnail for each mode in Appearance to apply it immediately, or restore the default. Choices include Original Smart, Original Esports, Original Extreme, Astral Whale, and Event Horizon. |
 | **Logs and AI tuning** | In the diagnostic log, **Issues** shows warnings and errors. **Information** shows informational and success entries. Refresh or clear the log, copy selected entries, or choose a location and filename to export the complete raw log from either tab. Entries cover scheduling role identification, actual CPU placement, priority verification, and restoration. Log writing can be switched off. The AI tuning prompt summarizes this PC's hardware, features, and current settings. You can enter a tuning goal, preview the prompt, and copy it. |
 | **Updates, about, and support** | Version information and release notes; source links; in-app update checks; signature verification; download, verification, and installation progress; cancelling checks or downloads; rollback on failure; manual updates; GitHub and Quark alternatives; preserving personal data during upgrades; restore and uninstall. |
 
