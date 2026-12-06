@@ -212,6 +212,7 @@ namespace XGameToolkitApp
                     {
                         if (grid != this) grid.Reflow();
                         grid.ScrollControlIntoView(target);
+                        grid.RepaintBackdropTree();
                         break;
                     }
                 }
@@ -576,7 +577,9 @@ namespace XGameToolkitApp
                     }
                 }
                 arrangedViewport = base.ClientSize;
-                Invalidate();
+                // 重排里会改 AutoScrollPosition（不触发 Scroll 事件），壁纸开启时子树要一起重画
+                if (Backdrop.Active) Invalidate(true);
+                else Invalidate();
             }
             finally
             {

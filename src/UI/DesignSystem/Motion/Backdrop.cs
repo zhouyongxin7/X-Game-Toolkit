@@ -61,8 +61,7 @@ namespace XGameToolkitApp
 
         // 把壁纸图上的相对点（fx/fy：0..1）换算成指定控件内的坐标；没有壁纸时返回 false。
         // 与 DrawCover 同一套 cover 缩放：图按 max(宽比, 高比) 放大后居中裁切。
-        // 换算用控件的可见位置：祖先滚动容器滚过多少，控件在窗体上就实际偏了多少；
-        // 不算滚动偏移时，滚过的卡片会把旧位置的壁纸切片带在身上（标语等图案重复出现）。
+        // 换算用控件的可见位置（Left/Top 沿父链累加，已包含滚动量）。
         internal static bool TryImagePoint(Control c, float fx, float fy, out PointF point)
         {
             point = PointF.Empty;
@@ -88,9 +87,10 @@ namespace XGameToolkitApp
             return true;
         }
 
-        // 控件在窗体客户区里的可见偏移：沿父链累加 Left/Top，再加每个祖先滚动容器的
-        // 滚动偏移（AutoScrollPosition 在滚过后为负值，正好是可见位置相对逻辑位置的位移）。
-        // 滚动容器本身不在滚动链里时偏移为 (0,0)，结果与旧算法完全一致。
+        // 控件在窗体客户区里的可见偏移：沿父链累加 Left/Top。
+        // 注意：WinForms 滚动容器滚动后，子控件的 Left/Top 已经是滚过之后的屏幕位置
+        // （逻辑位置 = Bounds 减去 AutoScrollPosition），所以这里不能再加一次
+        // AutoScrollPosition，否则滚动量会被算两遍，壁纸切片越滚越错位、图案重叠。
         private static Point VisibleOffsetToForm(Control c)
         {
             int x = 0;
@@ -99,12 +99,6 @@ namespace XGameToolkitApp
             {
                 x += control.Left;
                 y += control.Top;
-                ScrollableControl scroll = control.Parent as ScrollableControl;
-                if (scroll != null && scroll.AutoScroll)
-                {
-                    x += scroll.AutoScrollPosition.X;
-                    y += scroll.AutoScrollPosition.Y;
-                }
             }
             return new Point(x, y);
         }
@@ -243,8 +237,8 @@ namespace XGameToolkitApp
             }
             int paintValue = 0;
             int paintValue2 = 0;
-            // 按可见位置取切片：滚动容器里的控件逻辑位置不动，但屏幕上已经偏了滚动量；
-            // 不算滚动偏移，切片就错位，同一图案会在每张卡片里各出现一次。
+            // 按可见位置取切片：Left/Top 已是滚动后的屏幕位置，直接用即可；
+            // 配合 DBPanel 滚动后整树重画，切片才会跟着卡片的真实位置走。
             Point visible = VisibleOffsetToForm(c);
             paintValue = visible.X;
             paintValue2 = visible.Y;
