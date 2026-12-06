@@ -3,6 +3,9 @@
 ; 安装到 Program Files 下的 X Game Toolkit，创建桌面快捷方式 + 开始菜单快捷方式，
 ; 带卸载程序，装完可勾选立即运行。安装程序需要管理员权限（软件本身就是 requireAdministrator）。
 ; 未签名：安装包和 exe 一样会被 Smart App Control / SmartScreen 拦截，这是已知限制。
+; 中文语言文件随仓库提供（installer/Languages/ChineseSimplified.isl，来自 Inno Setup
+; 官方仓库 jrsoftware/issrc，Inno Setup 许可证），因 CI runner 上的 Inno Setup
+; 缺少该语言文件（compiler:Languages\ChineseSimplified.isl 找不到）。
 
 #define MyAppName "X Game Toolkit"
 #define MyAppVersion "26.12.6"
@@ -37,7 +40,7 @@ VersionInfoVersion=26.12.6.0
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
-Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+Name: "chinesesimplified"; MessagesFile: "Languages\ChineseSimplified.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
