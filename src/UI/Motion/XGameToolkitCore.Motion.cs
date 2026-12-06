@@ -10,6 +10,10 @@ namespace XGameToolkitApp
     internal sealed partial class XGameToolkitCore
     {
         private int motionPreview = -1;
+
+        // 启动画面进度（0..1；<0 表示不是启动画面，主界面的控件实例不画叠加层）
+        private double splashProgress = -1;
+        internal void SetSplashProgress(double value) { splashProgress = value; }
         private PerformancePreset artworkMode;
         private bool previewAppearance, motionPaintFailed;
         private CoreMotionScene motionScene;
@@ -204,6 +208,109 @@ namespace XGameToolkitApp
                 DrawBackdropParticles(g, t, accent, dim);
                 // 5) 两侧游戏符号闪烁（上半部分）
                 DrawBackdropSymbols(g, t, accent, dim);
+                // 6) 启动画面叠加层（只在启动画面的控件实例上画，主界面 splashProgress < 0，不画）
+                if (splashProgress >= 0)
+                {
+                    DrawSplashOverlay(g, splashProgress, accent, dim);
+                }
+            }
+            catch (ArgumentException) { }
+            catch (ExternalException) { }
+            catch (InvalidOperationException) { }
+        }
+
+        // 启动画面叠加层（全部收敛在画面内，不扩散）：黑场淡出、HUD 角框划入、
+        // "Game Toolkit" 文字逐字点亮、底部细红条加载。progress 0..1 由启动画面按
+        // 约 3.5 秒推进；任何一步失败都静默跳过，绝不拖垮主界面。
+        private void DrawSplashOverlay(Graphics g, double progress, Color accent, float dim)
+        {
+            try
+            {
+                int w = Width, h = Height;
+                if (w < 120 || h < 120)
+                {
+                    return;
+                }
+                // 1) HUD 角框：前 18% 从 0 长到满长，四角各一个 L 形红框
+                double hud = Math.Min(1.0, progress / 0.18);
+                if (hud > 0)
+                {
+                    float inset = Math.Max(10f, Math.Min(w, h) * 0.02f);
+                    float len = (float)(Math.Max(18f, Math.Min(w, h) * 0.06f) * hud);
+                    int alpha = (int)(200 * hud * dim);
+                    if (alpha > 0)
+                    {
+                        using (Pen pen = new Pen(Color.FromArgb(alpha, accent), 2f))
+                        {
+                            g.DrawLine(pen, inset, inset + len, inset, inset);
+                            g.DrawLine(pen, inset, inset, inset + len, inset);
+                            g.DrawLine(pen, w - inset - len, inset, w - inset, inset);
+                            g.DrawLine(pen, w - inset, inset, w - inset, inset + len);
+                            g.DrawLine(pen, inset, h - inset - len, inset, h - inset);
+                            g.DrawLine(pen, inset, h - inset, inset + len, h - inset);
+                            g.DrawLine(pen, w - inset - len, h - inset, w - inset, h - inset);
+                            g.DrawLine(pen, w - inset, h - inset - len, w - inset, h - inset);
+                        }
+                    }
+                }
+                // 2) "Game Toolkit" 逐字点亮：亮光从文字框左端扫到右端，只画在框内
+                PointF textTopLeft, textBottomRight;
+                if (Backdrop.TryImagePoint(this, BackdropTextLeft, BackdropTextTop, out textTopLeft)
+                    && Backdrop.TryImagePoint(this, BackdropTextRight, BackdropTextBottom, out textBottomRight))
+                {
+                    RectangleF textRect = RectangleF.FromLTRB(textTopLeft.X, textTopLeft.Y, textBottomRight.X, textBottomRight.Y);
+                    if (textRect.Width >= 10 && textRect.Height >= 4)
+                    {
+                        double sweep = (progress - 0.14) / 0.57;
+                        if (sweep > 0)
+                        {
+                            if (sweep > 1) sweep = 1;
+                            float litRight = textRect.X + (float)(textRect.Width * sweep);
+                            RectangleF lit = RectangleF.FromLTRB(textRect.X, textRect.Y, litRight, textRect.Bottom);
+                            using (SolidBrush litBrush = new SolidBrush(Color.FromArgb((int)(36 * dim), accent)))
+                            {
+                                g.FillRectangle(litBrush, lit);
+                            }
+                            if (sweep < 1)
+                            {
+                                using (Pen edge = new Pen(Color.FromArgb((int)(220 * dim), Color.White), 2f))
+                                {
+                                    g.DrawLine(edge, litRight, textRect.Y, litRight, textRect.Bottom);
+                                }
+                            }
+                        }
+                    }
+                }
+                // 3) 底部细红条加载：居中，宽 42%，3px 高，按进度填满
+                float barW = w * 0.42f;
+                float barX = (w - barW) / 2f;
+                float barY = h - Math.Max(24f, h * 0.038f);
+                using (SolidBrush track = new SolidBrush(Color.FromArgb((int)(40 * dim), accent)))
+                {
+                    g.FillRectangle(track, barX, barY, barW, 3f);
+                }
+                float filled = barW * (float)Math.Min(1.0, progress);
+                if (filled > 0)
+                {
+                    using (SolidBrush fill = new SolidBrush(Color.FromArgb((int)(230 * dim), accent)))
+                    {
+                        g.FillRectangle(fill, barX, barY, filled, 3f);
+                    }
+                    using (SolidBrush head = new SolidBrush(Color.FromArgb((int)(220 * dim), Color.White)))
+                    {
+                        g.FillEllipse(head, barX + filled - 2f, barY - 1.5f, 4f, 6f);
+                    }
+                }
+                // 4) 黑场淡出：前 25% 从纯黑底淡到全亮，盖在最上层，X 像通电一样亮起
+                double fadeIn = Math.Min(1.0, progress / 0.25);
+                int blackAlpha = (int)((1.0 - fadeIn) * 255);
+                if (blackAlpha > 0)
+                {
+                    using (SolidBrush black = new SolidBrush(Color.FromArgb(blackAlpha, Theme.Bg)))
+                    {
+                        g.FillRectangle(black, 0, 0, w, h);
+                    }
+                }
             }
             catch (ArgumentException) { }
             catch (ExternalException) { }

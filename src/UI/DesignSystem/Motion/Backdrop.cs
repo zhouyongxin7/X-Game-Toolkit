@@ -142,7 +142,8 @@ namespace XGameToolkitApp
                 }
                 if (control2 is Form)
                 {
-                    return control2 is PanelForm;
+                    // 启动画面也是壁纸 + 动效的宿主（主窗体之外的唯一例外）
+                    return control2 is PanelForm || control2 is SplashForm;
                 }
             }
             return false;

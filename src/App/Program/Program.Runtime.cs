@@ -383,6 +383,9 @@ namespace XGameToolkitApp
                 GC.KeepAlive(panel.Handle);
                 if (shouldShowStartupPanel)
                 {
+                    // 先播约 3.5 秒启动动画（点一下或按任意键跳过），再淡入主界面；
+                    // 动画任何一步出错都不挡启动，ShowSplash 内部兜底后仍正常显示主界面。
+                    SplashForm.ShowSplash(panel, gameMode.ActivePreset, gameMode.Enabled);
                     panel.ShowPanel();
                 }
                 if (elevated)
