@@ -6,7 +6,7 @@ namespace XGameToolkitApp
     {
         private const string SeenKey = "LastSeenNotesVersion";
 
-        public static readonly ReleaseNote[] All = new ReleaseNote[5]
+        public static readonly ReleaseNote[] All = new ReleaseNote[6]
         {
             new ReleaseNote("1.0.0.0", "2026-12-01",
                 new string[][]
@@ -161,6 +161,39 @@ namespace XGameToolkitApp
                         "TCP auto-tuning is set to normal (the Windows default); the benefit is limited, as it mainly repairs systems where auto-tuning was turned off." },
                     new[] { "「恢复默认」一键还原全部 13 项游戏优化开关。",
                         "Restore defaults reverts all thirteen Gaming tweaks switches at once." },
+                }),
+
+            new ReleaseNote("26.12.6.1", "2026-12-06",
+                new string[][]
+                {
+                    new[] { "「维护」页并入「常规」页。",
+                        "The Maintenance tab is merged into General." },
+                    new[] { "版本号升至 26.12.6.1。",
+                        "Version bumped to 26.12.6.1." },
+                    new[] { "启动时新增开场动画：黑场中红色 HUD 边框划入，大 X 通电亮起，「Game Toolkit」逐字点亮，底部细红条加载，约 3.5 秒后淡入主界面；点一下或按任意键立即跳过。",
+                        "Startup now opens with a splash animation: red HUD corner brackets draw in from black, the big X powers on, \"Game Toolkit\" lights up letter by letter, and a thin red loading bar fills at the bottom before fading into the main window in about 3.5 seconds; click or press any key to skip it." },
+                    new[] { "新增安装包 XGameToolkit-setup.exe：装到 Program Files 下的 X Game Toolkit，自动创建桌面快捷方式和开始菜单快捷方式，带卸载程序，装完可勾选立即运行；便携版 zip 继续提供。",
+                        "A new installer XGameToolkit-setup.exe is available: it installs to X Game Toolkit under Program Files, creates desktop and Start menu shortcuts, includes an uninstaller, and offers to run the app right after installing; the portable zip is still provided." },
+                    new[] { "性能页「游戏优化」区新增 8 项持久开关：按游戏 QoS 标记、网卡节能全关、阿里公共 DNS、前台锁定超时归零、关视觉特效、禁用 DiagTrack 服务、MSI 中断优先级与 TCP 自动调谐，默认全部关闭，首次开启前备份原值，关闭恢复原值。",
+                        "The Performance page Gaming tweaks section gains eight more persistent switches: per-game QoS marking, NIC power saving off, Alibaba public DNS, foreground lock timeout, visual effects off, DiagTrack service disable, MSI interrupt priority and TCP auto-tuning. All are off by default; originals are backed up before first use and restored when switched off." },
+                    new[] { "按游戏 QoS 标记为无畏契约、堡垒之夜、三角洲行动、永劫无间、英雄联盟、PUBG、CS2、Apex 的流量打 DSCP 46 标记；标记出局域网后一般会被运营商忽略。",
+                        "Per-game QoS marking tags traffic from Valorant, Fortnite, Delta Force, Naraka: Bladepoint, League of Legends, PUBG, CS2 and Apex with DSCP 46; ISPs usually ignore the mark outside the LAN." },
+                    new[] { "网卡节能全关关闭约 20 项节能、休眠与唤醒特性，需重启电脑（或禁用再启用网卡）才生效。",
+                        "Turning off NIC power saving disables about 20 power-saving, sleep and wake features and takes effect after a PC restart (or after disabling and re-enabling the adapter)." },
+                    new[] { "阿里公共 DNS 将已连接网卡的 DNS 改为 223.5.5.5 / 223.6.6.6，只改 DNS，不动 IP、网关等其他网络设置；「DNS 一键修复」另可清理 DNS 缓存、重置 Winsock 与 TCP/IP、释放并重新获取 IP。",
+                        "Alibaba public DNS sets connected adapters to 223.5.5.5 / 223.6.6.6 and changes only DNS, not IP, gateway or other network settings; One-click DNS repair also flushes the DNS cache, resets Winsock and TCP/IP, and releases and renews the IP address." },
+                    new[] { "前台锁定超时归零将 ForegroundLockTimeout 设为 0；关视觉特效将 VisualFXSetting 设为 2（最佳性能），需注销并重新登录才生效。",
+                        "Foreground lock timeout sets ForegroundLockTimeout to 0; disabling visual effects sets VisualFXSetting to 2 (best performance) and takes effect after logging out and back in." },
+                    new[] { "禁用 DiagTrack 服务停止诊断跟踪服务并将其启动类型设为禁用；关闭恢复原来的启动类型，服务在下次开机时按原设置启动。",
+                        "Disabling the DiagTrack service stops the diagnostics tracking service and sets its start type to disabled; turning it off restores the original start type, and the service starts at next boot as before." },
+                    new[] { "MSI 中断优先级只改显卡与网卡，把中断优先级设为高（DevicePriority=3），需重启电脑才生效；其他设备不动。",
+                        "MSI interrupt priority only touches the GPU and network adapter, setting their interrupt priority to High (DevicePriority=3); it takes effect after a PC restart and leaves other devices alone." },
+                    new[] { "TCP 自动调谐设为 normal（Windows 默认值），收益有限：主要修复自动调谐被关掉的系统。",
+                        "TCP auto-tuning is set to normal (the Windows default); the benefit is limited, as it mainly repairs systems where auto-tuning was turned off." },
+                    new[] { "「恢复默认」一键还原全部 13 项游戏优化开关。",
+                        "Restore defaults reverts all thirteen Gaming tweaks switches at once." },
+                    new[] { "修复「环境」页上下滚动时壁纸图案重叠、错位的问题：滚轮、拖动滚动条、键盘切换焦点滚动后，壁纸都会按真实位置重新绘制。",
+                        "Fixed the wallpaper overlapping and drifting when scrolling the Environment page: after scrolling with the mouse wheel, the scrollbar or keyboard focus, the wallpaper is now redrawn at its true position." },
                 }),
 
         };

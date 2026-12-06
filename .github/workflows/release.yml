@@ -31,17 +31,15 @@ jobs:
         run: |
           Compress-Archive -Path build/XGameToolkit.exe,build/XGameToolkit.exe.config,build/LICENSE,build/NOTICE,build/Uninstall-Rtss.ps1 -DestinationPath build/XGameToolkit-windows.zip
           $notes = @"
-          X Game Toolkit V26.12.6 正式版。
+          X Game Toolkit V26.12.6.1 正式版。
           从 main 分支构建。推荐下载下面的 XGameToolkit-setup.exe 安装（装到 Program Files 下的 X Game Toolkit，自动创建桌面快捷方式和开始菜单快捷方式，带卸载程序，装完可勾选立即运行）；也可以下载 XGameToolkit-windows.zip 便携版，解压后以管理员身份运行 XGameToolkit.exe。需要 Windows 10/11 + .NET Framework 4.x。
 
           本次更新：
-          1. 启动动画：启动时先播约 3.5 秒开场动画——黑场中红色 HUD 边框划入，大 X 通电亮起，「Game Toolkit」逐字点亮，底部细红条加载，播完淡入主界面；点一下或按任意键立即跳过。
-          2. 安装包：新增 XGameToolkit-setup.exe 安装包，装完桌面就有快捷方式，不用再去文件夹里找；便携版 zip 继续提供。
+          1. 修复「环境」页上下滚动时壁纸图案重叠、错位的问题：滚轮、拖动滚动条、键盘切换焦点滚动后，壁纸都会按真实位置重新绘制。
 
           Release build from main. Download XGameToolkit-setup.exe to install (installs to X Game Toolkit under Program Files, creates desktop and Start menu shortcuts, includes an uninstaller, and offers to run the app right after installing), or download XGameToolkit-windows.zip for the portable build, extract it, and run XGameToolkit.exe as administrator. Requires Windows 10/11 + .NET Framework 4.x.
 
-          What is new in V26.12.6:
-          1. Splash animation: startup now opens with a splash of about 3.5 seconds — red HUD corner brackets draw in from black, the big X powers on, "Game Toolkit" lights up letter by letter, and a thin red loading bar fills at the bottom before fading into the main window; click or press any key to skip it.
-          2. Installer: a new XGameToolkit-setup.exe puts a shortcut on the desktop, so there is no need to open the folder to launch it; the portable zip is still provided.
+          What is new in V26.12.6.1:
+          1. Fixed the wallpaper overlapping and drifting when scrolling the Environment page: after scrolling with the mouse wheel, the scrollbar or keyboard focus, the wallpaper is now redrawn at its true position.
           "@
-          gh release create V26.12.6 --title "X Game Toolkit V26.12.6（正式版）" --notes $notes build/XGameToolkit-windows.zip build/XGameToolkit-setup.exe
+          gh release create V26.12.6.1 --title "X Game Toolkit V26.12.6.1（正式版）" --notes $notes build/XGameToolkit-windows.zip build/XGameToolkit-setup.exe
