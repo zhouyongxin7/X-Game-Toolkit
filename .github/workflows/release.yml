@@ -17,6 +17,13 @@ jobs:
       - name: Build without starting X Game Toolkit
         shell: cmd
         run: build.cmd -b prod
+      - name: Build installer with Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "iscc" }
+          & $iscc "installer/XGameToolkit.iss" /O"build"
       - name: Package and publish release
         shell: pwsh
         env:
@@ -24,31 +31,17 @@ jobs:
         run: |
           Compress-Archive -Path build/XGameToolkit.exe,build/XGameToolkit.exe.config,build/LICENSE,build/NOTICE,build/Uninstall-Rtss.ps1 -DestinationPath build/XGameToolkit-windows.zip
           $notes = @"
-          X Game Toolkit V26.12.5 正式版。
-          从 main 分支构建。下载下面的 XGameToolkit-windows.zip，解压后以管理员身份运行 XGameToolkit.exe。需要 Windows 10/11 + .NET Framework 4.x。
+          X Game Toolkit V26.12.6 正式版。
+          从 main 分支构建。推荐下载下面的 XGameToolkit-setup.exe 安装（装到 Program Files 下的 X Game Toolkit，自动创建桌面快捷方式和开始菜单快捷方式，带卸载程序，装完可勾选立即运行）；也可以下载 XGameToolkit-windows.zip 便携版，解压后以管理员身份运行 XGameToolkit.exe。需要 Windows 10/11 + .NET Framework 4.x。
 
-          本次更新：性能页「游戏优化」区新增 8 项持久开关，默认全部关闭（与 1.1.0 的 5 项合计 13 项）：
-          1. 按游戏 QoS 标记（无畏契约、堡垒之夜、三角洲行动、永劫无间、英雄联盟、PUBG、CS2、Apex 的流量打 DSCP 46 标记；标记出局域网后一般会被运营商忽略）
-          2. 网卡节能全关（约 20 项节能、休眠与唤醒特性，需重启电脑才生效）
-          3. 阿里公共 DNS（223.5.5.5 / 223.6.6.6，只改 DNS，不动 IP、网关等其他网络设置；另有「DNS 一键修复」按钮：清理 DNS 缓存、重置 Winsock 与 TCP/IP、释放并重新获取 IP）
-          4. 前台锁定超时归零（ForegroundLockTimeout=0）
-          5. 关视觉特效（VisualFXSetting=2，最佳性能，需注销并重新登录才生效）
-          6. 禁用 DiagTrack 服务（停服务 + 禁用启动，关闭恢复原启动类型）
-          7. MSI 中断优先级（只改 GPU 与网卡，DevicePriority=3，需重启电脑才生效）
-          8. TCP 自动调谐（normal，Windows 默认值，收益有限，主要修复自动调谐被关掉的系统）
-          首次开启前备份原值，关闭恢复原值；另有「恢复默认」一键还原全部 13 项。
+          本次更新：
+          1. 启动动画：启动时先播约 3.5 秒开场动画——黑场中红色 HUD 边框划入，大 X 通电亮起，「Game Toolkit」逐字点亮，底部细红条加载，播完淡入主界面；点一下或按任意键立即跳过。
+          2. 安装包：新增 XGameToolkit-setup.exe 安装包，装完桌面就有快捷方式，不用再去文件夹里找；便携版 zip 继续提供。
 
-          Release build from main. Download XGameToolkit-windows.zip, extract, and run XGameToolkit.exe as administrator. Requires Windows 10/11 + .NET Framework 4.x.
+          Release build from main. Download XGameToolkit-setup.exe to install (installs to X Game Toolkit under Program Files, creates desktop and Start menu shortcuts, includes an uninstaller, and offers to run the app right after installing), or download XGameToolkit-windows.zip for the portable build, extract it, and run XGameToolkit.exe as administrator. Requires Windows 10/11 + .NET Framework 4.x.
 
-          What is new in V26.12.5: the Performance page Gaming tweaks section gains eight more persistent switches, all off by default (13 in total with the five from v1.1.0):
-          1. Per-game QoS marking (DSCP 46 for Valorant, Fortnite, Delta Force, Naraka: Bladepoint, League of Legends, PUBG, CS2 and Apex; ISPs usually ignore the mark outside the LAN)
-          2. NIC power saving off (about 20 power-saving, sleep and wake features; needs a PC restart)
-          3. Alibaba public DNS (223.5.5.5 / 223.6.6.6; changes only DNS, not IP, gateway or other network settings; a One-click DNS repair button flushes the DNS cache, resets Winsock and TCP/IP, and releases and renews the IP address)
-          4. Foreground lock timeout zero (ForegroundLockTimeout=0)
-          5. Visual effects off (VisualFXSetting=2, best performance; needs a log-out and log-in)
-          6. DiagTrack service disable (stops the service and disables its start type; restores the original start type when switched off)
-          7. MSI interrupt priority (GPU and NIC only, DevicePriority=3; needs a PC restart)
-          8. TCP auto-tuning (normal, the Windows default; limited benefit, mainly repairs systems where auto-tuning was turned off)
-          Originals are backed up before first use and restored when switched off; a Restore defaults button reverts all thirteen.
+          What is new in V26.12.6:
+          1. Splash animation: startup now opens with a splash of about 3.5 seconds — red HUD corner brackets draw in from black, the big X powers on, "Game Toolkit" lights up letter by letter, and a thin red loading bar fills at the bottom before fading into the main window; click or press any key to skip it.
+          2. Installer: a new XGameToolkit-setup.exe puts a shortcut on the desktop, so there is no need to open the folder to launch it; the portable zip is still provided.
           "@
-          gh release create V26.12.5 --title "X Game Toolkit V26.12.5（正式版）" --notes $notes build/XGameToolkit-windows.zip
+          gh release create V26.12.6 --title "X Game Toolkit V26.12.6（正式版）" --notes $notes build/XGameToolkit-windows.zip build/XGameToolkit-setup.exe
