@@ -73,10 +73,14 @@ namespace XGameToolkitApp
         {
             if (Backdrop.AppliesTo(control))
             {
-                using (GraphicsPath glassPath = Theme.TechPath(r, cut))
+                int radius = Math.Max(cut, Theme.S(14));
+                using (GraphicsPath glassPath = GlassRim.RoundPath(r, radius))
                 {
                     Backdrop.PaintGlassClipped(g, control, glassPath);
+                    using (SolidBrush brush = new SolidBrush(fill)) g.FillPath(brush, glassPath);
+                    GlassRim.Draw(g, glassPath, r, radius, Theme.LightMode);
                 }
+                return;
             }
             TechFrame(g, r, cut, fill, stroke);
         }

@@ -33,26 +33,14 @@ namespace XGameToolkitApp
             {
                 return;
             }
-            using (GraphicsPath path = Theme.TechPath(r, Theme.S(12)))
+            using (GraphicsPath path = GlassRim.RoundPath(r, Theme.S(16)))
             {
                 Backdrop.PaintGlassClipped(graphics, this, path);
                 using (SolidBrush brush = new SolidBrush(Backdrop.CardFill(this, Theme.Card)))
                 {
-                    using (Pen pen = new Pen((FrameTop > 0) ? Theme.Stroke : Col.Alpha(Theme.Accent, 165)))
-                    {
-                        graphics.FillPath(brush, path);
-                        graphics.DrawPath(pen, path);
-                    }
+                    graphics.FillPath(brush, path);
                 }
-            }
-            if (FrameTop > 0)
-            {
-                using (Pen pen2 = new Pen(Theme.Accent))
-                {
-                    int scaledDimension = Theme.S(12);
-                    graphics.DrawLine(pen2, r.Left, r.Top + scaledDimension, r.Left + scaledDimension, r.Top);
-                    graphics.DrawLine(pen2, r.Right - scaledDimension, r.Bottom, r.Right, r.Bottom - scaledDimension);
-                }
+                GlassRim.Draw(graphics, path, r, Theme.S(16), Theme.LightMode);
             }
             using (Pen pen3 = new Pen(Theme.Stroke))
             {

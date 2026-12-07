@@ -45,7 +45,8 @@ namespace XGameToolkitApp
             Graphics graphics = e.Graphics;
             graphics.SmoothingMode = SmoothingMode.AntiAlias;
             Rectangle rectangle = new Rectangle(0, 0, base.Width - 1, base.Height - 1);
-            using (GraphicsPath graphicsPath = Theme.TechPath(rectangle, Math.Max(Theme.S(5), Radius / 2)))
+            int glassRadius = Math.Max(Theme.S(10), Radius);
+            using (GraphicsPath graphicsPath = GlassRim.RoundPath(rectangle, glassRadius))
             {
                 // 液态玻璃：先在卡片外形内垫磨砂壁纸，下面的半透明渐变再盖上去；
                 // 切角之外仍是背景里清晰的壁纸，卡片边缘不会出现一块模糊的方角
@@ -91,26 +92,8 @@ namespace XGameToolkitApp
                         graphics.DrawPath(pen, graphicsPath);
                     }
                 }
-                using (Pen pen2 = new Pen(Theme.LightMode ? Col.Alpha(Theme.Accent, 24) : Col.Alpha(Color.White, 13)))
-                {
-                    graphics.DrawLine(pen2, Theme.S(1), Theme.S(1), Math.Max(Theme.S(2), base.Width - Radius), Theme.S(1));
-                }
-                if (!Theme.LightMode)
-                {
-                    // 细腻高光边：整圈 1px 低 alpha 白 rim
-                    using (Pen rim = new Pen(Col.Alpha(Color.White, 22), 1f))
-                    {
-                        graphics.DrawPath(rim, graphicsPath);
-                    }
-                }
-                if (Theme.LightMode)
-                {
-                    using (Pen pen3 = new Pen(Col.Alpha(Theme.StrokeHi, 34)))
-                    {
-                        graphics.DrawLine(pen3, Theme.S(8), base.Height - Theme.S(2), base.Width - Theme.S(8), base.Height - Theme.S(2));
-                        graphics.DrawLine(pen3, base.Width - Theme.S(2), Theme.S(10), base.Width - Theme.S(2), base.Height - Theme.S(10));
-                    }
-                }
+                // 液态玻璃光边：渐变轮廓 + 内侧柔光 + 顶部镜面高光
+                GlassRim.Draw(graphics, graphicsPath, rectangle, glassRadius, Theme.LightMode);
             }
             if (!AccentEdge)
             {
@@ -119,7 +102,6 @@ namespace XGameToolkitApp
             using (Pen pen4 = new Pen(Theme.Accent, Math.Max(1f, Theme.S(1))))
             {
                 graphics.DrawLine(pen4, Theme.S(1), Theme.S(1), Math.Min(base.Width - Theme.S(8), Theme.S(58)), Theme.S(1));
-                graphics.DrawLine(pen4, base.Width - Theme.S(13), Theme.S(2), base.Width - Theme.S(2), Theme.S(13));
             }
         }
     }

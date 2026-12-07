@@ -50,22 +50,14 @@ namespace XGameToolkitApp
             {
                 graphics.SmoothingMode = SmoothingMode.AntiAlias;
                 Rectangle r = new Rectangle(bounds.X, bounds.Y, bounds.Width - 1, bounds.Height - 1);
-                using (GraphicsPath path = Theme.TechPath(r, Theme.S(10)))
+                using (GraphicsPath path = GlassRim.RoundPath(r, Theme.S(16)))
                 {
                     if (owner != null) Backdrop.PaintGlassClipped(graphics, owner, path);
                     using (SolidBrush brush2 = new SolidBrush(owner != null ? Backdrop.CardFill(owner, Theme.Card) : Theme.Card))
                     {
                         graphics.FillPath(brush2, path);
                     }
-                    using (Pen pen = new Pen(Col.Lerp(Theme.Card, Theme.StrokeHi, 0.68f)))
-                    {
-                        graphics.DrawPath(pen, path);
-                    }
-                }
-                using (Pen pen2 = new Pen(Col.Alpha(Theme.Accent, 155), Math.Max(1, Theme.S(1))))
-                {
-                    graphics.DrawLine(pen2, r.Left + Theme.S(1), r.Top, Math.Min(r.Right, r.Left + Theme.S(54)), r.Top);
-                    graphics.DrawLine(pen2, Math.Max(r.Left, r.Right - Theme.S(10)), r.Top, r.Right, Math.Min(r.Bottom, r.Top + Theme.S(10)));
+                    GlassRim.Draw(graphics, path, r, Theme.S(16), Theme.LightMode);
                 }
             }
             finally
