@@ -6,7 +6,7 @@ namespace XGameToolkitApp
     {
         private const string SeenKey = "LastSeenNotesVersion";
 
-        public static readonly ReleaseNote[] All = new ReleaseNote[6]
+        public static readonly ReleaseNote[] All = new ReleaseNote[7]
         {
             new ReleaseNote("1.0.0.0", "2026-12-01",
                 new string[][]
@@ -194,6 +194,17 @@ namespace XGameToolkitApp
                         "Restore defaults reverts all thirteen Gaming tweaks switches at once." },
                     new[] { "修复「环境」页上下滚动时壁纸图案重叠、错位的问题：滚轮、拖动滚动条、键盘切换焦点滚动后，壁纸都会按真实位置重新绘制。",
                         "Fixed the wallpaper overlapping and drifting when scrolling the Environment page: after scrolling with the mouse wheel, the scrollbar or keyboard focus, the wallpaper is now redrawn at its true position." },
+                }),
+
+            new ReleaseNote("26.12.7.0", "2026-12-07",
+                new string[][]
+                {
+                    new[] { "界面升级为液态玻璃风格：卡片和面板背后是磨砂模糊的壁纸，边框改为大圆角加渐变光边、内侧柔光和顶部镜面高光。",
+                        "The interface moves to a liquid-glass style: cards and panels sit on frosted, blurred wallpaper, with large rounded corners, a gradient light edge, an inner glow and a top specular highlight." },
+                    new[] { "壁纸的磨砂层只在设置了壁纸时生效，且缓存复用，滚动和切换页面不会反复模糊；无壁纸时界面保持原样。",
+                        "The frosted layer only applies when a wallpaper is set and is cached, so scrolling and switching pages do not re-blur; without a wallpaper the interface is unchanged." },
+                    new[] { "版本号升至 26.12.7。",
+                        "Version bumped to 26.12.7." },
                 }),
 
         };

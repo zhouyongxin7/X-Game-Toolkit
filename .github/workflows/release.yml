@@ -31,15 +31,17 @@ jobs:
         run: |
           Compress-Archive -Path build/XGameToolkit.exe,build/XGameToolkit.exe.config,build/LICENSE,build/NOTICE,build/Uninstall-Rtss.ps1 -DestinationPath build/XGameToolkit-windows.zip
           $notes = @"
-          X Game Toolkit V26.12.6.1 正式版。
+          X Game Toolkit V26.12.7 正式版。
           从 main 分支构建。推荐下载下面的 XGameToolkit-setup.exe 安装（装到 Program Files 下的 X Game Toolkit，自动创建桌面快捷方式和开始菜单快捷方式，带卸载程序，装完可勾选立即运行）；也可以下载 XGameToolkit-windows.zip 便携版，解压后以管理员身份运行 XGameToolkit.exe。需要 Windows 10/11 + .NET Framework 4.x。
 
           本次更新：
-          1. 修复「环境」页上下滚动时壁纸图案重叠、错位的问题：滚轮、拖动滚动条、键盘切换焦点滚动后，壁纸都会按真实位置重新绘制。
+          1. 界面升级为液态玻璃风格：卡片和面板背后是磨砂模糊的壁纸，边框改为大圆角加渐变光边、内侧柔光和顶部镜面高光；未设置壁纸时界面保持原样。
+          2. 如果觉得不习惯，可以回退到上一版 V26.12.6.1。
 
           Release build from main. Download XGameToolkit-setup.exe to install (installs to X Game Toolkit under Program Files, creates desktop and Start menu shortcuts, includes an uninstaller, and offers to run the app right after installing), or download XGameToolkit-windows.zip for the portable build, extract it, and run XGameToolkit.exe as administrator. Requires Windows 10/11 + .NET Framework 4.x.
 
-          What is new in V26.12.6.1:
-          1. Fixed the wallpaper overlapping and drifting when scrolling the Environment page: after scrolling with the mouse wheel, the scrollbar or keyboard focus, the wallpaper is now redrawn at its true position.
+          What is new in V26.12.7:
+          1. The interface moves to a liquid-glass style: cards and panels sit on frosted, blurred wallpaper with rounded corners, a gradient light edge, an inner glow and a top specular highlight; without a wallpaper nothing changes.
+          2. If it does not suit you, the previous release V26.12.6.1 remains available.
           "@
-          gh release create V26.12.6.1 --title "X Game Toolkit V26.12.6.1（正式版）" --notes $notes build/XGameToolkit-windows.zip build/XGameToolkit-setup.exe
+          gh release create V26.12.7 --title "X Game Toolkit V26.12.7（正式版）" --notes $notes build/XGameToolkit-windows.zip build/XGameToolkit-setup.exe
