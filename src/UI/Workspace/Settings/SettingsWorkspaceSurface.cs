@@ -35,6 +35,7 @@ namespace XGameToolkitApp
             }
             using (GraphicsPath path = Theme.TechPath(r, Theme.S(12)))
             {
+                Backdrop.PaintGlassClipped(graphics, this, path);
                 using (SolidBrush brush = new SolidBrush(Backdrop.CardFill(this, Theme.Card)))
                 {
                     using (Pen pen = new Pen((FrameTop > 0) ? Theme.Stroke : Col.Alpha(Theme.Accent, 165)))

@@ -106,7 +106,7 @@ namespace XGameToolkitApp
                 Rectangle consoleBounds = ConsoleBounds;
                 consoleBounds.Offset(base.AutoScrollPosition);
                 graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                DsPaint.TechFrame(graphics, consoleBounds, Theme.S(12), Backdrop.CardFill(this, Theme.Card), Theme.Stroke);
+                DsPaint.TechGlassFrame(graphics, this, consoleBounds, Theme.S(12), Backdrop.CardFill(this, Theme.Card), Theme.Stroke);
                 int scaledDimension = Theme.S(12);
                 int scaledDimension2 = Theme.S(24);
                 using (Pen pen = new Pen(Col.Alpha(Theme.Accent, 205), Math.Max(1, Theme.S(1))))

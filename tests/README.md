@@ -25,6 +25,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Run-PublicTests.ps
 | `ConsumerRecovery` | 各调用方的恢复路由、失败边界和持有状态 | 完整产品源码，恢复接口使用内存回调 |
 | `TimerRetryBoundary` | 计时器请求、取消、启动身份与有限恢复 | 临时内存设置与模拟计时器接口 |
 | `SecurityStartup` | 一次性安全软件检查、缓存、超时与子进程退出失败 | 系统提供程序由固定输入替代，子进程由夹具持有 |
+| `FrostBlur` | 磨砂玻璃模糊：纯色不变、边缘软化且单调、通道互不串色、输出不透明、小图不越界 | 只编译 FrostBlur.cs，不涉及界面和应用入口 |
 | `SourceCleanup` | 自动动作状态翻译、键盘导航与动画准入 | 产品源码、内存设置与未显示的控件，不启动应用入口 |
 | `ChineseLogs` | 中、英和巴西葡萄牙语界面下的日志写入约定、新旧格式兼容、会话归属、告警级别和进程名及路径保留 | 产品源码、临时内存设置与测试目录日志，不启动应用或原生工作线程 |
 | `PortugueseLanguage` | 巴西葡萄牙语选择与恢复、界面翻译和格式占位符 | 本地化源码和内存设置 |

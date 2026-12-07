@@ -52,6 +52,7 @@ namespace XGameToolkitApp
                 Rectangle r = new Rectangle(bounds.X, bounds.Y, bounds.Width - 1, bounds.Height - 1);
                 using (GraphicsPath path = Theme.TechPath(r, Theme.S(10)))
                 {
+                    if (owner != null) Backdrop.PaintGlassClipped(graphics, owner, path);
                     using (SolidBrush brush2 = new SolidBrush(owner != null ? Backdrop.CardFill(owner, Theme.Card) : Theme.Card))
                     {
                         graphics.FillPath(brush2, path);

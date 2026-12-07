@@ -11,8 +11,16 @@ namespace XGameToolkitApp
         {
             if (Backdrop.AppliesTo(control))
             {
-                Backdrop.Paint(g, control, control.ClientRectangle);
+                // 液态玻璃：卡片背后是磨砂（模糊）壁纸，再盖半透明底色和顶部一道细高光
+                Backdrop.PaintGlass(g, control, control.ClientRectangle);
                 using (var brush = new SolidBrush(Backdrop.CardFill(control, fill))) g.FillRectangle(brush, control.ClientRectangle);
+                if (!Theme.LightMode)
+                {
+                    using (var pen = new Pen(Col.Alpha(Color.White, 16), 1f))
+                    {
+                        g.DrawLine(pen, control.ClientRectangle.Left, control.ClientRectangle.Top, control.ClientRectangle.Right, control.ClientRectangle.Top);
+                    }
+                }
             }
             else
             {
@@ -57,6 +65,20 @@ namespace XGameToolkitApp
             {
                 g.FillRectangle(brush, control.ClientRectangle);
             }
+        }
+
+        // 切角面板的玻璃版：先在切角范围内垫一层磨砂壁纸，再画半透明底色和描边。
+        // 壁纸没开启时和 TechFrame 完全一样。
+        public static void TechGlassFrame(Graphics g, Control control, Rectangle r, int cut, Color fill, Color stroke)
+        {
+            if (Backdrop.AppliesTo(control))
+            {
+                using (GraphicsPath glassPath = Theme.TechPath(r, cut))
+                {
+                    Backdrop.PaintGlassClipped(g, control, glassPath);
+                }
+            }
+            TechFrame(g, r, cut, fill, stroke);
         }
 
         public static void TechFrame(Graphics g, Rectangle r, int cut, Color fill, Color stroke)

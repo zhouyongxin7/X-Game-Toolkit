@@ -4,6 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace XGameToolkitApp
@@ -25,6 +26,14 @@ namespace XGameToolkitApp
 
         private const int SourceMaxEdge = 2560;
 
+        // 磨砂玻璃：在 1/4 分辨率上模糊再放大回来，成本约为全尺寸的 1/16；
+        // 模糊图每次壁纸缓存重建时才算一次，之后卡片重绘只是一次贴图。
+        private const int FrostDownscale = 4;
+
+        private const int FrostRadiusPx = 16; // 模糊半径（96 DPI 下的像素，按界面缩放放大）
+
+        private const int FrostPasses = 3;
+
         private static readonly int[] DimDark = new int[3] { 120, 170, 214 };
 
         private static readonly float[] LightFloorMix = new float[3] { 0.9f, 0.94f, 0.97f };
@@ -32,6 +41,12 @@ namespace XGameToolkitApp
         private static Bitmap source;
 
         private static Bitmap fitted;
+
+        // fitted 的磨砂（模糊）版本，尺寸相同；frostedFrom 记录它是由哪张 fitted 算出来的。
+        // 模糊失败时 frosted 为 null 且 frostedFrom 已记下，同一张 fitted 不会重复尝试。
+        private static Bitmap frosted;
+
+        private static Bitmap frostedFrom;
 
         private static Size fittedFor;
 
@@ -235,6 +250,50 @@ namespace XGameToolkitApp
             {
                 return;
             }
+            Blit(g, c, client, bitmap);
+        }
+
+        // 液态玻璃：卡片背后的壁纸切片取"磨砂"（模糊）版本，
+        // 壁纸里的大字和图案不再穿透到卡片文字后面。
+        // 模糊图拿不到时（内存不足等）退回清晰切片，卡片照常显示。
+        public static void PaintGlass(Graphics g, Control c, Rectangle client)
+        {
+            if (!AppliesTo(c) || client.Width <= 0 || client.Height <= 0)
+            {
+                return;
+            }
+            Bitmap bitmap = Fit(c);
+            if (bitmap == null)
+            {
+                return;
+            }
+            Bitmap glass = Frosted(bitmap);
+            Blit(g, c, client, (glass != null) ? glass : bitmap);
+        }
+
+        // 同上，但只画在 path 圈出的范围内（科技切角的卡片外形）；path 之外保持调用方已经画好的内容。
+        public static void PaintGlassClipped(Graphics g, Control c, GraphicsPath path)
+        {
+            if (path == null || !AppliesTo(c))
+            {
+                return;
+            }
+            Rectangle bounds = Rectangle.Ceiling(path.GetBounds());
+            bounds.Inflate(1, 1);
+            GraphicsState state = g.Save();
+            try
+            {
+                g.SetClip(path, CombineMode.Intersect);
+                PaintGlass(g, c, bounds);
+            }
+            finally
+            {
+                g.Restore(state);
+            }
+        }
+
+        private static void Blit(Graphics g, Control c, Rectangle client, Bitmap bitmap)
+        {
             int paintValue = 0;
             int paintValue2 = 0;
             // 按可见位置取切片：Left/Top 已是滚动后的屏幕位置，直接用即可；
@@ -571,8 +630,112 @@ namespace XGameToolkitApp
             }
         }
 
+        private static Bitmap Frosted(Bitmap from)
+        {
+            if (object.ReferenceEquals(frostedFrom, from))
+            {
+                return frosted;
+            }
+            DropFrosted();
+            frostedFrom = from;
+            try
+            {
+                frosted = BuildFrosted(from);
+            }
+            catch (Exception error)
+            {
+                DropFrosted();
+                frostedFrom = from;
+                Logger.RepeatedWarn("backdrop-glass", "backdrop glass blur failed: " + error.GetType().Name + " - " + error.Message);
+            }
+            return frosted;
+        }
+
+        private static Bitmap BuildFrosted(Bitmap from)
+        {
+            int w = Math.Max(1, from.Width / FrostDownscale);
+            int h = Math.Max(1, from.Height / FrostDownscale);
+            int radius = Math.Max(2, Theme.S(FrostRadiusPx) / FrostDownscale);
+            Bitmap small = null;
+            Bitmap result = null;
+            try
+            {
+                small = new Bitmap(w, h, PixelFormat.Format32bppArgb);
+                using (Graphics graphics = Graphics.FromImage(small))
+                {
+                    using (ImageAttributes edge = new ImageAttributes())
+                    {
+                        // 镜像延伸边缘，缩放时窗口边缘不会混进半透明的黑边
+                        edge.SetWrapMode(WrapMode.TileFlipXY);
+                        graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                        graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                        graphics.DrawImage(from, new Rectangle(0, 0, w, h), 0, 0, from.Width, from.Height, GraphicsUnit.Pixel, edge);
+                    }
+                }
+                BlurSmall(small, radius);
+                result = new Bitmap(from.Width, from.Height, PixelFormat.Format32bppPArgb);
+                using (Graphics graphics2 = Graphics.FromImage(result))
+                {
+                    using (ImageAttributes edge2 = new ImageAttributes())
+                    {
+                        edge2.SetWrapMode(WrapMode.TileFlipXY);
+                        graphics2.InterpolationMode = InterpolationMode.HighQualityBilinear;
+                        graphics2.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                        graphics2.DrawImage(small, new Rectangle(0, 0, from.Width, from.Height), 0, 0, w, h, GraphicsUnit.Pixel, edge2);
+                    }
+                }
+                Bitmap done = result;
+                result = null;
+                return done;
+            }
+            finally
+            {
+                if (small != null)
+                {
+                    small.Dispose();
+                }
+                if (result != null)
+                {
+                    result.Dispose();
+                }
+            }
+        }
+
+        private static void BlurSmall(Bitmap bitmap, int radius)
+        {
+            int w = bitmap.Width;
+            int h = bitmap.Height;
+            BitmapData data = bitmap.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadWrite, PixelFormat.Format32bppArgb);
+            try
+            {
+                if (data.Stride != w * 4)
+                {
+                    throw new InvalidOperationException("unexpected bitmap stride");
+                }
+                int[] pixels = new int[w * h];
+                Marshal.Copy(data.Scan0, pixels, 0, pixels.Length);
+                FrostBlur.Apply(pixels, w, h, radius, FrostPasses);
+                Marshal.Copy(pixels, 0, data.Scan0, pixels.Length);
+            }
+            finally
+            {
+                bitmap.UnlockBits(data);
+            }
+        }
+
+        private static void DropFrosted()
+        {
+            if (frosted != null)
+            {
+                frosted.Dispose();
+                frosted = null;
+            }
+            frostedFrom = null;
+        }
+
         private static void DropFitted()
         {
+            DropFrosted();
             if (fitted != null)
             {
                 fitted.Dispose();
@@ -599,16 +762,18 @@ namespace XGameToolkitApp
             {
                 return;
             }
-            Paint(g, c, rect);
             for (Control parent = c.Parent; parent != null && !(parent is Form); parent = parent.Parent)
             {
                 RoundPanel panel = parent as RoundPanel;
                 if (panel != null || object.Equals(parent.Tag, "backdrop-card"))
                 {
+                    // 在卡片里面：和卡片本身一样取磨砂切片，否则子控件的底会和卡片对不上
+                    PaintGlass(g, c, rect);
                     using (SolidBrush brush = new SolidBrush(CardFill(c, panel != null ? panel.Fill : Theme.Card))) g.FillRectangle(brush, rect);
                     return;
                 }
             }
+            Paint(g, c, rect);
         }
     }
 }

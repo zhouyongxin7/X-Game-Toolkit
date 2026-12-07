@@ -47,6 +47,9 @@ namespace XGameToolkitApp
             Rectangle rectangle = new Rectangle(0, 0, base.Width - 1, base.Height - 1);
             using (GraphicsPath graphicsPath = Theme.TechPath(rectangle, Math.Max(Theme.S(5), Radius / 2)))
             {
+                // 液态玻璃：先在卡片外形内垫磨砂壁纸，下面的半透明渐变再盖上去；
+                // 切角之外仍是背景里清晰的壁纸，卡片边缘不会出现一块模糊的方角
+                Backdrop.PaintGlassClipped(graphics, this, graphicsPath);
                 if (Theme.LightMode)
                 {
                     Color color = Backdrop.CardFill(this, Col.Lerp(Fill, Theme.Accent, 0.035f));
