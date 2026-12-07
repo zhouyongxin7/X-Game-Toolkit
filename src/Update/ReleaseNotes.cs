@@ -6,7 +6,7 @@ namespace XGameToolkitApp
     {
         private const string SeenKey = "LastSeenNotesVersion";
 
-        public static readonly ReleaseNote[] All = new ReleaseNote[7]
+        public static readonly ReleaseNote[] All = new ReleaseNote[8]
         {
             new ReleaseNote("1.0.0.0", "2026-12-01",
                 new string[][]
@@ -194,6 +194,15 @@ namespace XGameToolkitApp
                         "Restore defaults reverts all thirteen Gaming tweaks switches at once." },
                     new[] { "修复「环境」页上下滚动时壁纸图案重叠、错位的问题：滚轮、拖动滚动条、键盘切换焦点滚动后，壁纸都会按真实位置重新绘制。",
                         "Fixed the wallpaper overlapping and drifting when scrolling the Environment page: after scrolling with the mouse wheel, the scrollbar or keyboard focus, the wallpaper is now redrawn at its true position." },
+                }),
+
+            new ReleaseNote("26.12.8.0", "2026-12-07",
+                new string[][]
+                {
+                    new[] { "整个界面统一为液态玻璃：所有控件的切角外形改为圆角，主窗口和全部弹窗改为大圆角，联系弹窗和导航栏同步。",
+                        "The whole interface is now liquid glass: every control's cut-corner shape becomes rounded, and the main window and all dialogs get large rounded corners, with the contact dialog and navigation rail following." },
+                    new[] { "版本号升至 26.12.8。",
+                        "Version bumped to 26.12.8." },
                 }),
 
             new ReleaseNote("26.12.7.0", "2026-12-07",

@@ -60,13 +60,13 @@ namespace XGameToolkitApp {
             Check(threadBoost.Contains("reserva uma sessão de rastreamento do sistema ao iniciar")
                 && threadBoost.Contains("coleta leve em primeiro plano"),
                 "Portuguese thread boost catalog must describe reserved lightweight foreground sampling");
-            string[] currentNotes = { "界面升级为液态玻璃风格：卡片和面板背后是磨砂模糊的壁纸，边框改为大圆角加渐变光边、内侧柔光和顶部镜面高光。", "The interface moves to a liquid-glass style: cards and panels sit on frosted, blurred wallpaper, with large rounded corners, a gradient light edge, an inner glow and a top specular highlight.", "A interface adota o estilo vidro líquido: cartões e painéis ficam sobre um papel de parede fosco e desfocado, com cantos bem arredondados, borda de luz em gradiente, brilho interno e realce especular no topo." };
+            string[] currentNotes = { "整个界面统一为液态玻璃：所有控件的切角外形改为圆角，主窗口和全部弹窗改为大圆角，联系弹窗和导航栏同步。", "The whole interface is now liquid glass: every control's cut-corner shape becomes rounded, and the main window and all dialogs get large rounded corners, with the contact dialog and navigation rail following.", "A interface inteira agora é vidro líquido: todos os controles passam de cantos cortados para arredondados, e a janela principal e todos os diálogos ganham cantos bem arredondados, com o diálogo de contato e a barra de navegação acompanhando." };
             int[] noteLanguages = { Lang.Chinese, Lang.English, Lang.Portuguese };
             for (int i = 0; i < noteLanguages.Length; i++)
                 using (Lang.Override(noteLanguages[i]))
                 {
                     ReleaseNote current = ReleaseNotes.Current;
-                    Check(current.Count == 3 && Enumerable.Range(0, current.Count).Any(item => current.Item(item) == currentNotes[i]), "The current release note is missing a translation");
+                    Check(current.Count == 2 && Enumerable.Range(0, current.Count).Any(item => current.Item(item) == currentNotes[i]), "The current release note is missing a translation");
                     for (int item = 0; noteLanguages[i] != Lang.Chinese && item < current.Count; item++)
                         Check(!current.Item(item).Any(c => c >= '一' && c <= '鿿'), "The current release note is missing a translation: " + item);
                 }

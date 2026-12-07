@@ -8,7 +8,7 @@
 ; 缺少该语言文件（compiler:Languages\ChineseSimplified.isl 找不到）。
 
 #define MyAppName "X Game Toolkit"
-#define MyAppVersion "26.12.7"
+#define MyAppVersion "26.12.8"
 #define MyAppPublisher "Zhou Yongxin"
 #define MyAppURL "https://github.com/zhouyongxin7/X-Game-Toolkit"
 
@@ -36,7 +36,7 @@ WizardStyle=modern
 PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64
 MinVersion=10.0
-VersionInfoVersion=26.12.7.0
+VersionInfoVersion=26.12.8.0
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
