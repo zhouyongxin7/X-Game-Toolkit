@@ -94,6 +94,7 @@ namespace XGameToolkitApp
             this.getGovernedPids = getGovernedPids;
             Text = titleText ?? Lang.T("white.pick.title");
             base.FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             base.StartPosition = FormStartPosition.CenterParent;
             base.ShowInTaskbar = false;
             base.ClientSize = new Size(Theme.S(700), Theme.S(540));

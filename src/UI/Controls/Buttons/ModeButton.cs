@@ -163,21 +163,7 @@ namespace XGameToolkitApp
 
         private static GraphicsPath CompactFrame(Rectangle bounds, int bevel)
         {
-            int minLimit = Math.Max(0, Math.Min(bevel, Math.Min(bounds.Width, bounds.Height) / 2));
-            GraphicsPath graphicsPath = new GraphicsPath();
-            graphicsPath.AddPolygon(new Point[8]
-            {
-                new Point(bounds.Left + minLimit, bounds.Top),
-                new Point(bounds.Right - minLimit, bounds.Top),
-                new Point(bounds.Right, bounds.Top + minLimit),
-                new Point(bounds.Right, bounds.Bottom - minLimit),
-                new Point(bounds.Right - minLimit, bounds.Bottom),
-                new Point(bounds.Left + minLimit, bounds.Bottom),
-                new Point(bounds.Left, bounds.Bottom - minLimit),
-                new Point(bounds.Left, bounds.Top + minLimit)
-            });
-            graphicsPath.CloseFigure();
-            return graphicsPath;
+            return Theme.Rounded(bounds, Math.Max(2, bevel + bevel / 2));
         }
 
         private void PaintCompact(Graphics g, Rectangle bounds)

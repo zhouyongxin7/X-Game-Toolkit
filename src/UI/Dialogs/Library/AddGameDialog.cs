@@ -186,6 +186,7 @@ namespace XGameToolkitApp
                 }
             }
             base.FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             base.StartPosition = FormStartPosition.CenterParent;
             base.ShowInTaskbar = false;
             base.ClientSize = new Size(Theme.S(620), Theme.S(560));

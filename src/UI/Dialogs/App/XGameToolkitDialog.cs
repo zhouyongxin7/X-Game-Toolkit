@@ -224,6 +224,7 @@ namespace XGameToolkitApp
             kind = dlgKind;
             cancellable = cancelText != null;
             base.FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             base.StartPosition = FormStartPosition.CenterParent;
             base.MaximizeBox = false;
             base.MinimizeBox = false;

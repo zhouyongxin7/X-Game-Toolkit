@@ -94,6 +94,7 @@ namespace XGameToolkitApp
         {
             Text = Lang.T("contact.title");
             base.FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             base.StartPosition = FormStartPosition.CenterParent;
             base.MaximizeBox = false;
             base.MinimizeBox = false;
@@ -229,14 +230,8 @@ namespace XGameToolkitApp
                 return;
             }
             int scaledDimension = Theme.S(26);
-            using (GraphicsPath graphicsPath = new GraphicsPath())
+            using (GraphicsPath graphicsPath = Theme.Rounded(new Rectangle(0, 0, width, height), Theme.S(18)))
             {
-                graphicsPath.AddLine(scaledDimension, 0, width, 0);
-                graphicsPath.AddLine(width, 0, width, height - scaledDimension);
-                graphicsPath.AddLine(width, height - scaledDimension, width - scaledDimension, height);
-                graphicsPath.AddLine(width - scaledDimension, height, 0, height);
-                graphicsPath.AddLine(0, height, 0, scaledDimension);
-                graphicsPath.CloseFigure();
                 base.Region = new Region(graphicsPath);
             }
         }
@@ -249,14 +244,8 @@ namespace XGameToolkitApp
             int width = base.ClientSize.Width;
             int height = base.ClientSize.Height;
             int scaledDimension = Theme.S(26);
-            using (GraphicsPath graphicsPath = new GraphicsPath())
+            using (GraphicsPath graphicsPath = Theme.Rounded(new Rectangle(0, 0, width - 1, height - 1), Theme.S(18)))
             {
-                graphicsPath.AddLine(scaledDimension, 0, width, 0);
-                graphicsPath.AddLine(width, 0, width, height - scaledDimension);
-                graphicsPath.AddLine(width, height - scaledDimension, width - scaledDimension, height);
-                graphicsPath.AddLine(width - scaledDimension, height, 0, height);
-                graphicsPath.AddLine(0, height, 0, scaledDimension);
-                graphicsPath.CloseFigure();
                 using (SolidBrush brush = new SolidBrush(Theme.Bg))
                 {
                     graphics.FillPath(brush, graphicsPath);
@@ -268,17 +257,21 @@ namespace XGameToolkitApp
             }
             int left = Theme.S(190);
             int scaledDimension2 = Theme.S(RailSlant);
+            using (GraphicsPath frame = Theme.Rounded(new Rectangle(0, 0, width - 1, height - 1), Theme.S(18)))
             using (GraphicsPath graphicsPath2 = new GraphicsPath())
             {
-                graphicsPath2.AddLine(scaledDimension, 0, left, 0);
+                graphicsPath2.AddLine(0, 0, left, 0);
                 graphicsPath2.AddLine(left, 0, left - scaledDimension2, height);
                 graphicsPath2.AddLine(left - scaledDimension2, height, 0, height);
-                graphicsPath2.AddLine(0, height, 0, scaledDimension);
                 graphicsPath2.CloseFigure();
+                GraphicsState clipState = graphics.Save();
+                graphics.SetClip(frame);
                 using (SolidBrush brush2 = new SolidBrush(Theme.Nav))
                 {
                     graphics.FillPath(brush2, graphicsPath2);
                 }
+                graphics.Restore(clipState);
+                GlassRim.Draw(graphics, frame, new Rectangle(0, 0, width - 1, height - 1), Theme.S(18), Theme.LightMode);
             }
             using (Pen pen2 = new Pen(Theme.Accent, Theme.S(2)))
             {

@@ -663,21 +663,10 @@ namespace XGameToolkitApp
             return graphicsPath;
         }
 
+        // 液态玻璃：原来的切角改为圆角，所有用 TechPath 的控件整体变成圆润的玻璃外形
         public static GraphicsPath TechPath(Rectangle r, int cut)
         {
-            GraphicsPath graphicsPath = new GraphicsPath();
-            cut = Math.Max(1, Math.Min(cut, Math.Min(r.Width, r.Height) / 3));
-            graphicsPath.AddPolygon(new Point[6]
-            {
-                new Point(r.Left, r.Top),
-                new Point(r.Right - cut, r.Top),
-                new Point(r.Right, r.Top + cut),
-                new Point(r.Right, r.Bottom),
-                new Point(r.Left + cut, r.Bottom),
-                new Point(r.Left, r.Bottom - cut)
-            });
-            graphicsPath.CloseFigure();
-            return graphicsPath;
+            return Rounded(r, Math.Max(2, cut + cut / 2 + 1));
         }
 
         public static void FillRound(Graphics g, Rectangle r, int rad, Color c)

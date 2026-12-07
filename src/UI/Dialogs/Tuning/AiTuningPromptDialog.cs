@@ -50,6 +50,7 @@ namespace XGameToolkitApp
             Text = Pick("AI 调优提示词", "AI tuning prompt");
             AccessibleName = Text;
             FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             AutoScaleMode = AutoScaleMode.None;
             StartPosition = FormStartPosition.CenterParent;
             ShowInTaskbar = false;

@@ -235,16 +235,11 @@ namespace XGameToolkitApp
         private static GraphicsPath TechPathF(RectangleF bounds, float cut)
         {
             GraphicsPath graphicsPath = new GraphicsPath();
-            cut = Math.Max(1f, Math.Min(cut, Math.Min(bounds.Width, bounds.Height) / 3f));
-            graphicsPath.AddPolygon(new PointF[6]
-            {
-                new PointF(bounds.Left, bounds.Top),
-                new PointF(bounds.Right - cut, bounds.Top),
-                new PointF(bounds.Right, bounds.Top + cut),
-                new PointF(bounds.Right, bounds.Bottom),
-                new PointF(bounds.Left + cut, bounds.Bottom),
-                new PointF(bounds.Left, bounds.Bottom - cut)
-            });
+            float d = Math.Max(2f, Math.Min((cut * 1.5f + 1f) * 2f, Math.Min(bounds.Width, bounds.Height)));
+            graphicsPath.AddArc(bounds.Left, bounds.Top, d, d, 180f, 90f);
+            graphicsPath.AddArc(bounds.Right - d, bounds.Top, d, d, 270f, 90f);
+            graphicsPath.AddArc(bounds.Right - d, bounds.Bottom - d, d, d, 0f, 90f);
+            graphicsPath.AddArc(bounds.Left, bounds.Bottom - d, d, d, 90f, 90f);
             graphicsPath.CloseFigure();
             return graphicsPath;
         }

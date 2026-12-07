@@ -41,6 +41,7 @@ namespace XGameToolkitApp
         {
             this.work = work;
             base.FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             base.StartPosition = FormStartPosition.CenterParent;
             base.MaximizeBox = false;
             base.MinimizeBox = false;

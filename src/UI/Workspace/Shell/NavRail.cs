@@ -1274,21 +1274,7 @@ namespace XGameToolkitApp
 
         private static GraphicsPath DockPath(Rectangle bounds, int cut)
         {
-            int minLimit = Math.Max(0, Math.Min(cut, Math.Min(bounds.Width, bounds.Height) / 2));
-            GraphicsPath graphicsPath = new GraphicsPath();
-            graphicsPath.AddPolygon(new Point[8]
-            {
-                new Point(bounds.Left + minLimit, bounds.Top),
-                new Point(bounds.Right - minLimit, bounds.Top),
-                new Point(bounds.Right, bounds.Top + minLimit),
-                new Point(bounds.Right, bounds.Bottom - minLimit),
-                new Point(bounds.Right - minLimit, bounds.Bottom),
-                new Point(bounds.Left + minLimit, bounds.Bottom),
-                new Point(bounds.Left, bounds.Bottom - minLimit),
-                new Point(bounds.Left, bounds.Top + minLimit)
-            });
-            graphicsPath.CloseFigure();
-            return graphicsPath;
+            return Theme.Rounded(bounds, Math.Max(2, cut));
         }
 
         private void PaintDock(Graphics g)

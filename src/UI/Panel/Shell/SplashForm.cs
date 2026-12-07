@@ -27,6 +27,7 @@ namespace XGameToolkitApp
         {
             panel = panelForm;
             FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(Theme.S(1200), Theme.S(900));
             BackColor = Theme.Bg;

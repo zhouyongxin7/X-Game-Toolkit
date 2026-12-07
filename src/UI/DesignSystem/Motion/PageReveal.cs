@@ -89,6 +89,7 @@ namespace XGameToolkitApp
         {
             host = owner;
             base.FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             base.ShowInTaskbar = false;
             base.StartPosition = FormStartPosition.Manual;
             base.AutoScaleMode = AutoScaleMode.None;

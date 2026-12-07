@@ -35,6 +35,7 @@ namespace XGameToolkitApp
             AccessibleName = Text;
             AutoScaleMode = AutoScaleMode.None;
             FormBorderStyle = FormBorderStyle.None;
+            GlassWindow.Apply(this);
             StartPosition = FormStartPosition.CenterParent;
             ShowInTaskbar = false;
             MinimizeBox = MaximizeBox = false;
