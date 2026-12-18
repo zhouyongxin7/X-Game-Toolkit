@@ -1,9 +1,10 @@
 namespace XGameToolkitApp
 {
-    // 反作弊压制按游戏开启 默认关闭 对局中仅作用于已核验的 ACE 进程
-    // 退局 游戏退出或关掉开关时撤销本方写入并按回执恢复 Vanguard 只保护 其他反作弊只保护或只记录
-    // ACE 只给 WeGame 的游戏：WeGame 的 ACE（AntiCheatExpert）只随 WeGame 的游戏装，
-    // Steam/Epic 等游戏没有 ACE，开关对它们没有意义，所以判定和显示都只认 WeGame。
+    // 反作弊一律只保护、不压制（借鉴上游 Pavise v3.3.2.2：ACE 压制退役）
+    // ACE、EasyAntiCheat、BattlEye、Vanguard 及游戏自带组件都不纳入后台治理、不改优先级/亲和性
+    // 旧版本保存的逐游戏 ACE 压制开关不再生效；历史写入仍由原有回执在退局/启动时恢复
+    // ACE 行只在 WeGame 游戏的深度调优里显示保护状态：WeGame 的 ACE（AntiCheatExpert）
+    // 只随 WeGame 的游戏装，Steam/Epic 等游戏没有 ACE，所以显示仍只认 WeGame。
     internal static class AntiCheatSuppressionPolicy
     {
         internal const string Key = "GameAntiCheatSuppressionV2";
@@ -41,10 +42,10 @@ namespace XGameToolkitApp
             return lower.Contains("\\wegameapps\\") || lower.EndsWith("\\wegameapps");
         }
 
+        // 压制已退役：无论旧开关保存的是什么，都不再压制任何反作弊进程。
         internal static bool Enabled(GameProfile profile)
         {
-            string value;
-            return profile != null && IsWeGameGame(profile) && profile.Overrides.TryGetValue(Key, out value) && value == On;
+            return false;
         }
     }
 }

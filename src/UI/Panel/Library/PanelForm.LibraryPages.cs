@@ -174,47 +174,9 @@ namespace XGameToolkitApp
                 }
             }
         }
-        // 开启前确认风险 关闭直接保存 对局中改动由反作弊引擎立即撤销并按回执恢复
+        // ACE 压制已退役（只保护不压制）：保留处理函数签名供界面绑定，实际不再切换任何设置
         private void ToggleGameAntiCheatSuppression(GameLibraryItem item)
         {
-            if (antiCheatChangeBusy || item == null || item.Profile == null)
-            {
-                return;
-            }
-            // ACE 只给 WeGame 的游戏：不是 WeGame 的不接受开关（行本身也不显示，这里是兜底）。
-            if (!AntiCheatSuppressionPolicy.IsWeGameGame(item.Profile))
-            {
-                return;
-            }
-            string id = item.Profile.Id;
-            GameProfile current = FindLibraryProfile(id);
-            if (current == null)
-            {
-                RefreshGames();
-                return;
-            }
-            bool enable = !AntiCheatSuppressionPolicy.Enabled(current);
-            if (enable && !XGameToolkitDialog.Confirm(LibraryDialogOwner, Lang.T("lib.ace"), Lang.T("lib.ace.confirm"), DlgKind.Warn))
-            {
-                return;
-            }
-            antiCheatChangeBusy = true;
-            try
-            {
-                if (!gameMode.SetProfileOverride(id, AntiCheatSuppressionPolicy.Key, enable ? AntiCheatSuppressionPolicy.On : AntiCheatSuppressionPolicy.Off) && !gameMode.ProfileStoreSaveFailed)
-                {
-                    XGameToolkitDialog.Warn(LibraryDialogOwner, Lang.T("lib.ace"), Lang.T("lib.ace.failed"));
-                }
-            }
-            finally
-            {
-                antiCheatChangeBusy = false;
-                if (!base.IsDisposed && !base.Disposing)
-                {
-                    RefreshGames();
-                    SelectProfile(id);
-                }
-            }
         }
         // 性能优先级和游戏线程提优只有逐游戏开关 默认开 这里保存这款游戏的开或关 下局生效
         private void ToggleGamePerformancePriority(GameLibraryItem item)

@@ -146,11 +146,61 @@ namespace XGameToolkitApp
             {
                 return 0uL;
             }
-            if (BitCount(squeezeMaskResult) * 2 >= BitCount(allowedMask))
+            // 借鉴上游 Pavise v3.3.2.2：普通后台限制在三个逻辑 CPU 内运行。
+            // 先避开游戏占用的整个物理核，再把选中的范围收/补到正好三个逻辑处理器；
+            // 逻辑核总数不超过 4 个时不收核（与上游一致），安全核不足时不收核。
+            if (BitCount(allowedMask) < 5)
             {
                 return 0uL;
             }
-            return squeezeMaskResult;
+            ulong gamePhysical = 0uL;
+            if (gameMask != 0)
+            {
+                foreach (ulong core in physicalCores)
+                {
+                    if ((core & gameMask) != 0)
+                    {
+                        gamePhysical |= core;
+                    }
+                }
+            }
+            ulong candidates = allowedMask & ~gamePhysical;
+            if (BitCount(candidates) < 3)
+            {
+                return 0uL;
+            }
+            ulong three = squeezeMaskResult & candidates;
+            // 多于三个：保留编号最高的三个逻辑处理器
+            for (int bit = 0; bit < 64 && BitCount(three) > 3; bit++)
+            {
+                three &= ~(1uL << bit);
+            }
+            // 少于三个：从候选里补编号最高的，混合架构优先能效核
+            ulong pool = candidates & ~three;
+            if (hybrid && effMask != 0)
+            {
+                for (int bit = 63; bit >= 0 && BitCount(three) < 3; bit--)
+                {
+                    ulong cpu = 1uL << bit;
+                    if ((pool & effMask & cpu) != 0)
+                    {
+                        three |= cpu;
+                    }
+                }
+            }
+            for (int bit = 63; bit >= 0 && BitCount(three) < 3; bit--)
+            {
+                ulong cpu = 1uL << bit;
+                if ((pool & cpu) != 0)
+                {
+                    three |= cpu;
+                }
+            }
+            if (BitCount(three) != 3 || three == allowedMask)
+            {
+                return 0uL;
+            }
+            return three;
         }
 
         internal static List<ulong> PreferCleanCacheDomain(List<ulong> pool, ulong[] l3Domains, ulong gameMask, int reserve)

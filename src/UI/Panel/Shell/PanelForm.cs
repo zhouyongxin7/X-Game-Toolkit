@@ -363,9 +363,10 @@ namespace XGameToolkitApp
                 rebar.Summary = rebar.Checked ? (corePolicy.NvRebarLarge ? "1.5 GB" : "1 GB") : "";
                 lowLatency.Checked = corePolicy.NvLowLatency;
                 fullscreen.Checked = profile.DisableFullscreenOptimizations;
-                antiCheat.Checked = AntiCheatSuppressionPolicy.Enabled(profile);
-                antiCheat.Summary = Lang.T(antiCheat.Checked ? "lib.ace.on" : "lib.ace.off");
-                antiCheat.Enabled = !owner.antiCheatChangeBusy;
+                // ACE 只保护不压制：这一行只显示保护状态，不再是可开的压制开关
+                antiCheat.Checked = false;
+                antiCheat.Summary = Lang.T("lib.ace.off");
+                antiCheat.Enabled = false;
                 family.Enabled = !owner.familyChangeBusy;
                 rebar.Enabled = !owner.rebarChangeBusy;
                 lowLatency.Enabled = !owner.lowLatencyChangeBusy;

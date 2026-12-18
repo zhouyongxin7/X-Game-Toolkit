@@ -16,7 +16,7 @@ Author: Zhou Yongxin
 
 Contact: zhouyongxin777@gmail.com
 
-**Source version 26.12.8 · Intelligent background · Game configuration · Diagnostic logs**
+**Source version 26.12.18 · Intelligent background · Game configuration · Diagnostic logs**
 
 </div>
 
@@ -63,7 +63,7 @@ The output is `build\XGameToolkit.exe`. It imports only KERNEL32 and mscoree and
 
 ## Complete feature list
 
-The following lists the features and sub-capabilities in the current 26.12.8 source. Availability depends on Windows, hardware, drivers, and the game.
+The following lists the features and sub-capabilities in the current 26.12.18 source. Availability depends on Windows, hardware, drivers, and the game.
 
 <details>
 <summary>View the complete feature list</summary>
@@ -86,7 +86,7 @@ The following lists the features and sub-capabilities in the current 26.12.8 sou
 | **Audio** | Keeping audio awake on AC power; original audio setting restoration. |
 | **Performance laboratory** | EPP power yielding, maximum GPU clock requests (raise the clock floor on supported AMD GPUs or request a clock lock on NVIDIA), maximum power limits on supported AMD and NVIDIA discrete GPUs, CPU idle policy (original policy or higher idle threshold), and laboratory-state checks and restoration. |
 | **GPU spoofing** | In Environment, choose a GPU model from the list to change the names of eligible discrete PCI GPUs in Windows. The model names depend on the GPU vendor and device type. Intel discrete GPUs use NVIDIA names. Laptops and handhelds use laptop names. Desktops and unknown device types use desktop names. The card shows the original and visible names for each GPU. All apps can see the new names. Confirm to restart the graphics drivers when switching models or choosing No spoofing to restore the original names. The selection is disabled while a game is preparing or running. Pending changes offer Retry unless Windows requires a PC restart. A driver update may restore the original names. |
-| **Anti-cheat suppression and protection** | The per-game ACE suppression switch in the Library is off by default. It applies to eligible ACE processes during matches, using a Job to lock Idle priority and one logical processor, and restores settings when the match ends. EasyAntiCheat, BattlEye, Vanguard and game-bundled components receive protection only. Other anti-cheat software is protected or recorded. Anti-cheat software stays outside ordinary background governance. |
+| **Anti-cheat protection** | ACE, EasyAntiCheat, BattlEye, Vanguard and game-bundled components receive protection only and are never suppressed; they stay outside ordinary background governance, with their priority and core range left untouched. Ordinary background programs are limited to three logical CPUs (avoiding the whole physical cores used by the game) with a 10 MiB/s disk I/O cap; background programs started during a match are brought under governance within about 2 seconds. |
 | **Whitelist and dependency protection** | Adding running processes, services, EXEs, or files by drag and drop; path and family protection; name search; scope inspection; removal; restoring platform and preset lists; protection for Windows system processes, gaming network accelerators, GPU drivers, hardware power and cooling tools, anti-cheat and game-protection components (marked protection only or record only), input/audio/peripheral driver chains, and streaming tools; viewing and clearing the process access restriction history. View detected keyboards, mice, and headsets with their connection state. Verified peripheral background programs are exempt during games. |
 | **League of Legends and WeGame** | Dedicated LoL enhancements; auxiliary-process cleanup and restoration; immediate cleanup or restore; headless LoL client; lobby restoration; LoL add-on inspection and removal; overlay-cleanup notices; login and update dependency protection. |
 | **System checkup** | Sampling; cancellation and rerun; findings, evidence levels, and action links; restoration records; one-click repair. |
@@ -137,7 +137,7 @@ Ordinary governance verifies and reapplies EcoQoS, I/O priority 0 and memory pag
 
 Background governance leaves system services and system components in the Windows folder alone: session 0 processes that host services such as diagnostics and search indexing are not governed, and wide scope only adds apps with visible windows, never the Windows folder.
 
-Advanced tuning in the Library offers a per-game ACE suppression switch, off by default. During matches it applies only to eligible ACE services and their verified clients installed in the standard location under Program Files\AntiCheatExpert. It uses the lowest CPU and I/O priorities, memory priority 1, efficiency mode, and ignores timer resolution requests. A separate Job for each process locks Idle priority and the last available logical processor, with per-process settings as fallback when Job assignment fails. The feature runs without CPU or disk caps and keeps processes running. Settings are restored when the match ends, the game exits or the switch is turned off, and at the next start after an abnormal exit. EasyAntiCheat, BattlEye, Vanguard, game-bundled components and components with unreadable paths receive protection only. Anti-cheat software stays outside ordinary background governance. The WeGame main process follows ordinary background governance even when it launches League of Legends.
+Anti-cheat software receives protection only and is never suppressed: ACE, EasyAntiCheat, BattlEye, Vanguard, game-bundled components and components with unreadable paths stay outside ordinary background governance, and X Game Toolkit does not change their priority or core range. The ACE protection row in Library advanced tuning for WeGame games only shows the protection status. The WeGame main process follows ordinary background governance even when it launches League of Legends.
 
 Clear core reclaims a normal game thread's record only after verifying its exit and the updated restoration ledger. New threads can use the released capacity without refilling failure budgets. Live threads, unknown identities, and records with pending restoration are retained. Capacity limits and scan intervals can still leave coverage gaps.
 
