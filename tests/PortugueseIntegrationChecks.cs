@@ -60,7 +60,7 @@ namespace XGameToolkitApp {
             Check(threadBoost.Contains("reserva uma sessão de rastreamento do sistema ao iniciar")
                 && threadBoost.Contains("coleta leve em primeiro plano"),
                 "Portuguese thread boost catalog must describe reserved lightweight foreground sampling");
-            string[] currentNotes = { "整个界面统一为液态玻璃：所有控件的切角外形改为圆角，主窗口和全部弹窗改为大圆角，联系弹窗和导航栏同步。", "The whole interface is now liquid glass: every control's cut-corner shape becomes rounded, and the main window and all dialogs get large rounded corners, with the contact dialog and navigation rail following.", "A interface inteira agora é vidro líquido: todos os controles passam de cantos cortados para arredondados, e a janela principal e todos os diálogos ganham cantos bem arredondados, com o diálogo de contato e a barra de navegação acompanhando." };
+            string[] currentNotes = { "反作弊组件一律只保护、不压制：ACE、EasyAntiCheat、BattlEye、Vanguard 和游戏自带组件不纳入后台治理，优先级和核心范围保持不变。", "Anti-cheat components now receive protection only and are never suppressed: ACE, EasyAntiCheat, BattlEye, Vanguard and game-bundled components stay outside background governance, with their priority and core range untouched.", "Os componentes antitrapaça agora recebem apenas proteção, sem supressão: ACE, EasyAntiCheat, BattlEye, Vanguard e componentes incluídos no jogo ficam fora da governança de segundo plano, sem alteração de prioridade ou núcleos." };
             int[] noteLanguages = { Lang.Chinese, Lang.English, Lang.Portuguese };
             for (int i = 0; i < noteLanguages.Length; i++)
                 using (Lang.Override(noteLanguages[i]))

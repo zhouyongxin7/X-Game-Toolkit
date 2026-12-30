@@ -6,7 +6,7 @@ namespace XGameToolkitApp
     {
         private const string SeenKey = "LastSeenNotesVersion";
 
-        public static readonly ReleaseNote[] All = new ReleaseNote[8]
+        public static readonly ReleaseNote[] All = new ReleaseNote[9]
         {
             new ReleaseNote("1.0.0.0", "2026-12-01",
                 new string[][]
@@ -194,6 +194,15 @@ namespace XGameToolkitApp
                         "Restore defaults reverts all thirteen Gaming tweaks switches at once." },
                     new[] { "修复「环境」页上下滚动时壁纸图案重叠、错位的问题：滚轮、拖动滚动条、键盘切换焦点滚动后，壁纸都会按真实位置重新绘制。",
                         "Fixed the wallpaper overlapping and drifting when scrolling the Environment page: after scrolling with the mouse wheel, the scrollbar or keyboard focus, the wallpaper is now redrawn at its true position." },
+                }),
+
+            new ReleaseNote("26.12.18.0", "2026-12-18",
+                new string[][]
+                {
+                    new[] { "反作弊组件一律只保护、不压制：ACE、EasyAntiCheat、BattlEye、Vanguard 和游戏自带组件不纳入后台治理，优先级和核心范围保持不变。",
+                        "Anti-cheat components now receive protection only and are never suppressed: ACE, EasyAntiCheat, BattlEye, Vanguard and game-bundled components stay outside background governance, with their priority and core range untouched." },
+                    new[] { "普通后台进程限制在三个逻辑 CPU 内运行，并避开游戏占用的整个物理核；安全核不足时不收核。",
+                        "Ordinary background processes are confined to three logical CPUs, avoiding the whole physical cores used by the game; no confinement is applied when safe cores are insufficient." },
                 }),
 
             new ReleaseNote("26.12.8.0", "2026-12-07",
