@@ -60,7 +60,7 @@ namespace XGameToolkitApp {
             Check(threadBoost.Contains("reserva uma sessão de rastreamento do sistema ao iniciar")
                 && threadBoost.Contains("coleta leve em primeiro plano"),
                 "Portuguese thread boost catalog must describe reserved lightweight foreground sampling");
-            string[] currentNotes = { "反作弊组件一律只保护、不压制：ACE、EasyAntiCheat、BattlEye、Vanguard 和游戏自带组件不纳入后台治理，优先级和核心范围保持不变。", "Anti-cheat components now receive protection only and are never suppressed: ACE, EasyAntiCheat, BattlEye, Vanguard and game-bundled components stay outside background governance, with their priority and core range untouched.", "Os componentes antitrapaça agora recebem apenas proteção, sem supressão: ACE, EasyAntiCheat, BattlEye, Vanguard e componentes incluídos no jogo ficam fora da governança de segundo plano, sem alteração de prioridade ou núcleos." };
+            string[] currentNotes = { "反作弊文案全界面统一为只保护、不压制：游戏库、AI 调优目录与葡萄牙语界面口径一致，历史压制设置不再生效。", "Anti-cheat wording is now consistently protection-only across the interface: Library, the AI tuning catalog and the Portuguese UI agree, and historical suppression settings no longer take effect.", "Os textos do antitrapaça agora são consistentes em toda a interface, apenas proteção, sem supressão: a Biblioteca, o catálogo de ajuste por IA e a interface em português concordam, e configurações históricas de supressão não têm mais efeito." };
             int[] noteLanguages = { Lang.Chinese, Lang.English, Lang.Portuguese };
             for (int i = 0; i < noteLanguages.Length; i++)
                 using (Lang.Override(noteLanguages[i]))

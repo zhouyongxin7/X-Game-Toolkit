@@ -196,6 +196,15 @@ namespace XGameToolkitApp
                         "Fixed the wallpaper overlapping and drifting when scrolling the Environment page: after scrolling with the mouse wheel, the scrollbar or keyboard focus, the wallpaper is now redrawn at its true position." },
                 }),
 
+            new ReleaseNote("26.12.30.0", "2026-12-30",
+                new string[][]
+                {
+                    new[] { "反作弊文案全界面统一为只保护、不压制：游戏库、AI 调优目录与葡萄牙语界面口径一致，历史压制设置不再生效。",
+                        "Anti-cheat wording is now consistently protection-only across the interface: Library, the AI tuning catalog and the Portuguese UI agree, and historical suppression settings no longer take effect." },
+                    new[] { "版本号升至 26.12.30。",
+                        "Version bumped to 26.12.30." },
+                }),
+
             new ReleaseNote("26.12.18.0", "2026-12-18",
                 new string[][]
                 {
