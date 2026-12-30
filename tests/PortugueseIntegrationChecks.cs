@@ -4,18 +4,18 @@ using System.Text.RegularExpressions;
 namespace XGameToolkitApp {
     internal static class PortugueseIntegrationChecks {
         private static void Check(bool ok, string message) { if (!ok) throw new Exception(message); }
-        private static void CheckAntiCheatCopy(int language, string summary, string aceScope, string protectedServices,
+        private static void CheckAntiCheatCopy(int language, string summary, string protectedServices,
             string cadence)
         {
             using (Lang.Override(language))
             {
-                Check(Lang.T("lib.ace.off").Contains(summary) && Lang.T("lib.ace.on").Contains("ACE"),
-                    "Deep tuning summaries must describe ACE");
+                Check(Lang.T("lib.ace.off").Contains(summary) && Lang.T("lib.ace.on").Contains(summary),
+                    "Deep tuning summaries must describe protection-only anti-cheat handling");
                 foreach (string key in new[] { "lib.ace.tip", "lib.ace.confirm" })
                 {
                     string copy = Lang.T(key);
-                    Check(copy.Contains(aceScope) && copy.Contains(protectedServices) && copy.Contains("Job") && !copy.Contains(cadence),
-                        "Anti-cheat option must describe ACE-only suppression and protection-only services: " + key);
+                    Check(copy.Contains(protectedServices) && !copy.Contains("Job") && !copy.Contains(cadence),
+                        "Anti-cheat copy must describe protection only, never suppression: " + key);
                 }
             }
         }
@@ -60,7 +60,7 @@ namespace XGameToolkitApp {
             Check(threadBoost.Contains("reserva uma sessão de rastreamento do sistema ao iniciar")
                 && threadBoost.Contains("coleta leve em primeiro plano"),
                 "Portuguese thread boost catalog must describe reserved lightweight foreground sampling");
-            string[] currentNotes = { "整个界面统一为液态玻璃：所有控件的切角外形改为圆角，主窗口和全部弹窗改为大圆角，联系弹窗和导航栏同步。", "The whole interface is now liquid glass: every control's cut-corner shape becomes rounded, and the main window and all dialogs get large rounded corners, with the contact dialog and navigation rail following.", "A interface inteira agora é vidro líquido: todos os controles passam de cantos cortados para arredondados, e a janela principal e todos os diálogos ganham cantos bem arredondados, com o diálogo de contato e a barra de navegação acompanhando." };
+            string[] currentNotes = { "反作弊文案全界面统一为只保护、不压制：游戏库、AI 调优目录与葡萄牙语界面口径一致，历史压制设置不再生效。", "Anti-cheat wording is now consistently protection-only across the interface: Library, the AI tuning catalog and the Portuguese UI agree, and historical suppression settings no longer take effect.", "Os textos do antitrapaça agora são consistentes em toda a interface, apenas proteção, sem supressão: a Biblioteca, o catálogo de ajuste por IA e a interface em português concordam, e configurações históricas de supressão não têm mais efeito." };
             int[] noteLanguages = { Lang.Chinese, Lang.English, Lang.Portuguese };
             for (int i = 0; i < noteLanguages.Length; i++)
                 using (Lang.Override(noteLanguages[i]))
@@ -71,18 +71,18 @@ namespace XGameToolkitApp {
                         Check(!current.Item(item).Any(c => c >= '一' && c <= '鿿'), "The current release note is missing a translation: " + item);
                 }
             string feature = features.Split('\n').Single(line => line.Contains("[" + AntiCheatSuppressionPolicy.Key + "]"));
-            Check(feature.Contains("somente aos processos ACE") && feature.Contains("EasyAntiCheat, BattlEye")
-                && feature.Contains("recebem apenas proteção") && !feature.Contains("a cada segundo")
+            Check(feature.Contains("Proteção do anti-cheat ACE por jogo") && feature.Contains("EasyAntiCheat, BattlEye")
+                && feature.Contains("recebem apenas proteção, sem supressão") && !feature.Contains("a cada segundo")
                 && !feature.Contains("bloqueia aumentos temporários de prioridade"),
-                "Feature catalog must describe ACE-only suppression and protection for EasyAntiCheat and BattlEye");
+                "Feature catalog must describe protection-only handling for ACE, EasyAntiCheat and BattlEye");
             Check(Lang.T("ac.pergame") == "Supressão por jogo na Biblioteca · Ajuste avançado",
                 "Whitelist anti-cheat scope must use PT-BR");
-            CheckAntiCheatCopy(Lang.Portuguese, "somente ACE", "somente aos processos ACE instalados",
-                "EasyAntiCheat, BattlEye, Vanguard e componentes incluídos na pasta do jogo recebem apenas proteção", "a cada segundo");
-            CheckAntiCheatCopy(Lang.English, "ACE only", "only to ACE processes installed",
-                "EasyAntiCheat, BattlEye, Vanguard and game-bundled components receive protection only", "every second");
-            CheckAntiCheatCopy(Lang.Chinese, "仅适用于 ACE", "只在本游戏对局中压制装在正式位置的 ACE 进程",
-                "EasyAntiCheat、BattlEye、Vanguard 和游戏目录自带的组件仅保护", "每秒核验");
+            CheckAntiCheatCopy(Lang.Portuguese, "Somente proteção · sem supressão",
+                "ACE, EasyAntiCheat, BattlEye, Vanguard e componentes incluídos na pasta do jogo recebem apenas proteção, sem supressão", "a cada segundo");
+            CheckAntiCheatCopy(Lang.English, "Protection only · no suppression",
+                "ACE, EasyAntiCheat, BattlEye, Vanguard and game-bundled anti-cheat components receive protection only and are never suppressed", "every second");
+            CheckAntiCheatCopy(Lang.Chinese, "只保护 · 不压制",
+                "ACE、EasyAntiCheat、BattlEye、Vanguard 和游戏目录自带的反作弊组件一律只保护、不压制", "每秒核验");
             string prompt = AiTuningPrompt.Build("CPU exemplo", features, "Fazer live em português");
             Check(prompt.Contains("Configuração do computador"), "AI prompt heading must use PT-BR");
             Check(prompt.Contains("Fazer live em português"), "AI prompt must preserve user text");
