@@ -4,18 +4,18 @@ using System.Text.RegularExpressions;
 namespace XGameToolkitApp {
     internal static class PortugueseIntegrationChecks {
         private static void Check(bool ok, string message) { if (!ok) throw new Exception(message); }
-        private static void CheckAntiCheatCopy(int language, string summary, string aceScope, string protectedServices,
+        private static void CheckAntiCheatCopy(int language, string summary, string protectedServices,
             string cadence)
         {
             using (Lang.Override(language))
             {
-                Check(Lang.T("lib.ace.off").Contains(summary) && Lang.T("lib.ace.on").Contains("ACE"),
-                    "Deep tuning summaries must describe ACE");
+                Check(Lang.T("lib.ace.off").Contains(summary) && Lang.T("lib.ace.on").Contains(summary),
+                    "Deep tuning summaries must describe protection-only anti-cheat handling");
                 foreach (string key in new[] { "lib.ace.tip", "lib.ace.confirm" })
                 {
                     string copy = Lang.T(key);
-                    Check(copy.Contains(aceScope) && copy.Contains(protectedServices) && copy.Contains("Job") && !copy.Contains(cadence),
-                        "Anti-cheat option must describe ACE-only suppression and protection-only services: " + key);
+                    Check(copy.Contains(protectedServices) && !copy.Contains("Job") && !copy.Contains(cadence),
+                        "Anti-cheat copy must describe protection only, never suppression: " + key);
                 }
             }
         }
@@ -71,18 +71,18 @@ namespace XGameToolkitApp {
                         Check(!current.Item(item).Any(c => c >= '一' && c <= '鿿'), "The current release note is missing a translation: " + item);
                 }
             string feature = features.Split('\n').Single(line => line.Contains("[" + AntiCheatSuppressionPolicy.Key + "]"));
-            Check(feature.Contains("somente aos processos ACE") && feature.Contains("EasyAntiCheat, BattlEye")
-                && feature.Contains("recebem apenas proteção") && !feature.Contains("a cada segundo")
+            Check(feature.Contains("Proteção do anti-cheat ACE por jogo") && feature.Contains("EasyAntiCheat, BattlEye")
+                && feature.Contains("recebem apenas proteção, sem supressão") && !feature.Contains("a cada segundo")
                 && !feature.Contains("bloqueia aumentos temporários de prioridade"),
-                "Feature catalog must describe ACE-only suppression and protection for EasyAntiCheat and BattlEye");
+                "Feature catalog must describe protection-only handling for ACE, EasyAntiCheat and BattlEye");
             Check(Lang.T("ac.pergame") == "Supressão por jogo na Biblioteca · Ajuste avançado",
                 "Whitelist anti-cheat scope must use PT-BR");
-            CheckAntiCheatCopy(Lang.Portuguese, "somente ACE", "somente aos processos ACE instalados",
-                "EasyAntiCheat, BattlEye, Vanguard e componentes incluídos na pasta do jogo recebem apenas proteção", "a cada segundo");
-            CheckAntiCheatCopy(Lang.English, "ACE only", "only to ACE processes installed",
-                "EasyAntiCheat, BattlEye, Vanguard and game-bundled components receive protection only", "every second");
-            CheckAntiCheatCopy(Lang.Chinese, "仅适用于 ACE", "只在本游戏对局中压制装在正式位置的 ACE 进程",
-                "EasyAntiCheat、BattlEye、Vanguard 和游戏目录自带的组件仅保护", "每秒核验");
+            CheckAntiCheatCopy(Lang.Portuguese, "Somente proteção · sem supressão",
+                "ACE, EasyAntiCheat, BattlEye, Vanguard e componentes incluídos na pasta do jogo recebem apenas proteção, sem supressão", "a cada segundo");
+            CheckAntiCheatCopy(Lang.English, "Protection only · no suppression",
+                "ACE, EasyAntiCheat, BattlEye, Vanguard and game-bundled components receive protection only and are never suppressed", "every second");
+            CheckAntiCheatCopy(Lang.Chinese, "只保护 · 不压制",
+                "ACE、EasyAntiCheat、BattlEye、Vanguard 和游戏目录自带的反作弊组件一律只保护、不压制", "每秒核验");
             string prompt = AiTuningPrompt.Build("CPU exemplo", features, "Fazer live em português");
             Check(prompt.Contains("Configuração do computador"), "AI prompt heading must use PT-BR");
             Check(prompt.Contains("Fazer live em português"), "AI prompt must preserve user text");
