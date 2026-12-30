@@ -80,7 +80,7 @@ namespace XGameToolkitApp {
             CheckAntiCheatCopy(Lang.Portuguese, "Somente proteção · sem supressão",
                 "ACE, EasyAntiCheat, BattlEye, Vanguard e componentes incluídos na pasta do jogo recebem apenas proteção, sem supressão", "a cada segundo");
             CheckAntiCheatCopy(Lang.English, "Protection only · no suppression",
-                "ACE, EasyAntiCheat, BattlEye, Vanguard and game-bundled components receive protection only and are never suppressed", "every second");
+                "ACE, EasyAntiCheat, BattlEye, Vanguard and game-bundled anti-cheat components receive protection only and are never suppressed", "every second");
             CheckAntiCheatCopy(Lang.Chinese, "只保护 · 不压制",
                 "ACE、EasyAntiCheat、BattlEye、Vanguard 和游戏目录自带的反作弊组件一律只保护、不压制", "每秒核验");
             string prompt = AiTuningPrompt.Build("CPU exemplo", features, "Fazer live em português");

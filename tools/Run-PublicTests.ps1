@@ -41,13 +41,11 @@ foreach ($suite in $suites) {
         $passed = $child.ExitCode -eq 0
         $results.Add([pscustomobject]@{Name=$suite.Name;Passed=$passed;ExitCode=$child.ExitCode;Seconds=$watch.Elapsed.TotalSeconds})
         Write-Output ('[' + $suite.Name + '] ' + $text.Trim())
-        if (-not $passed) { Write-Output ('::error title=Suite failed ' + $suite.Name + '::' + ($text.Trim() -replace "`r?`n", ' | ')) }
+        if (-not $passed) { throw ('Public test failed; results retained without a retry: ' + $suite.Name) }
     } finally {
         $watch.Stop(); $child.Dispose()
         [pscustomobject]@{Version='3.3.1.5';Passed=$results.Count -eq $suites.Count -and @($results | Where-Object { -not $_.Passed }).Count -eq 0;Suites=$results.ToArray();ProductStarted=$false;ResultsAreGameBenchmarks=$false} |
             ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'summary.json') -Encoding UTF8
     }
 }
-$failed = @($results | Where-Object { -not $_.Passed })
-if ($failed.Count -gt 0) { throw ('Public tests failed: ' + (($failed | ForEach-Object { $_.Name }) -join ', ')) }
 Write-Output ('PASS ' + $results.Count + ' public suites; OUTPUT ' + $output)
