@@ -6,7 +6,7 @@ namespace XGameToolkitApp
     {
         private const string SeenKey = "LastSeenNotesVersion";
 
-        public static readonly ReleaseNote[] All = new ReleaseNote[9]
+        public static readonly ReleaseNote[] All = new ReleaseNote[10]
         {
             new ReleaseNote("1.0.0.0", "2026-12-01",
                 new string[][]

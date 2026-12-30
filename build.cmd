@@ -59,11 +59,8 @@ set MANIFEST=build\XGameToolkit.manifest.tmp
 >> "%MANIFEST%" echo ^</assembly^>
 if /i "%~4"=="--il-only" goto ilonly
 rem 原生代码直接链进 exe 需要 MSVC 的 link.exe 和 Windows SDK 细节见 tools\Build-MixedExe.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Build-MixedExe.ps1" -Output "%OUT%" -Manifest "%MANIFEST%" -Icon src\Assets\XGame.ico -Define XGAMETOOLKIT_STABILITY_COMPARISON -ProductResources > build\build-diag.log 2>&1
-if errorlevel 1 (
-powershell.exe -NoProfile -Command "Get-Content build\build-diag.log -Tail 15 | ForEach-Object { Write-Host ('::error::DIAG ' + $_) }"
-goto err
-)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Build-MixedExe.ps1" -Output "%OUT%" -Manifest "%MANIFEST%" -Icon src\Assets\XGame.ico -Define XGAMETOOLKIT_STABILITY_COMPARISON -ProductResources
+if errorlevel 1 goto err
 goto identity
 :ilonly
 rem 同一份源码编出的纯 IL 版本 原生代码从 DLL 镜像加载 只给要用反射加载程序的测试和发布检查用
@@ -71,11 +68,8 @@ rem 同一份源码编出的纯 IL 版本 原生代码从 DLL 镜像加载 只�
 if errorlevel 1 goto err
 :identity
 echo [2/2] checking implementation and version identity...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Verify-BuildIdentity.ps1" -Executable "%OUT%" > build\identity-diag.log 2>&1
-if errorlevel 1 (
-powershell.exe -NoProfile -Command "Get-Content build\identity-diag.log -Tail 15 | ForEach-Object { Write-Host ('::error::DIAGID ' + $_) }"
-goto err
-)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Verify-BuildIdentity.ps1" -Executable "%OUT%"
+if errorlevel 1 goto err
 
 copy /y "XGameToolkit.exe.config" "%OUT%.config" >nul
 if errorlevel 1 goto err
